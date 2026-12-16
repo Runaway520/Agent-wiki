@@ -8,6 +8,19 @@
 
 [企业架构与权限](docs/architecture.md) · [私有化部署](docs/deploy.md) · [入库与取材实操](docs/field-guide.md) · [智能体操作手册](AGENTS.md) · [下载交互指南](https://raw.githubusercontent.com/Runaway520/docx-wiki-immich/main/docs/index.html)
 
+## 先选角色，再开始使用
+
+| 角色 | 需要的权限 | 从哪里开始 | 验收结果 |
+| --- | --- | --- | --- |
+| **知识库统一维护人员** | 授权项目的目录写入、上传专用 MCP | [部署服务](docs/deploy.md) → [预检、入库、发布与交接](docs/field-guide.md) | 交接有效版本、允许用途、测试关键词、索引键和图片块号。更新时维护有效清单，撤回时检查旧索引、缓存及原图引用 |
+| **知识库使用人员** | Wiki 项目读取、只读 MCP，必要时另配原图读取权限 | [安装读者端并连接 Wiki 和 Immich](docs/reader.md) | 在没有导入缓存的目录检索原文、取到原图并校验摘要。发现问题向维护人员反馈，不持有写入凭据 |
+
+**Codex 用户**打开完整仓库，使用项目自带的 [`$enterprise-wiki` Skill](.agents/skills/enterprise-wiki/SKILL.md)。一个 Skill 调用本地客户端，先查 Wiki，再按图片编号从 Immich 取图。它不负责安装服务器或分配权限。请在配置只读连接后试用以下任务。
+
+> $enterprise-wiki 检查知识库连接，检索“主机监控”，核对有效版本，导出相关原文、表格和一张原图，并注明出处。缺少资料时列出缺项。
+
+单独运行 `python dwi.py doctor` 只检查 Wiki 和索引目录。要验证真实取图，请运行 `python dwi.py doctor KEY --image N`，将 KEY 和 N 替换为索引键和图片块号。看到 `Immich OK` 才表示该图通过校验。项目角色属于操作分工，实际权限由服务端落实。
+
 ## 企业为什么要建这套知识库
 
 企业可以把查找、核对和复用资料的工作分开。资料负责人维护经审核的原件，业务团队按任务选择内容，审核人沿着来源记录复核。产品改版后，团队可以用同一套依据检查不同交付物，减少各部门反复找图、抄表和确认版本的工作。

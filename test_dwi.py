@@ -15,7 +15,7 @@ from urllib.parse import unquote
 
 from docx import Document
 from demo import fixture
-from dwi import batch, publish, render, markdown, parse_source, load_index, excerpts, bundle
+from dwi import batch, publish, render, markdown, parse_source, load_index, excerpts, bundle, doctor
 from bridge import Wiki, endpoint, session
 
 
@@ -41,6 +41,8 @@ class Handler(BaseHTTPRequestHandler):
             return self.send({"projects": [{"id": "test"}]})
         if self.path == "/api/assets/" + self.server.asset + "/original":
             return self.send(self.server.png, raw=True)
+        if self.path.startswith("/api/v1/projects/test/files?root=sources"):
+            return self.send({"files": [{"path": "raw/sources/" + self.server.src.name}]})
         if self.path.startswith("/api/v1/projects/test/files/content?path="):
             path = unquote(self.path.split("=", 1)[1])
             if path == "raw/sources/" + self.server.src.name:
@@ -187,13 +189,22 @@ class Tests(unittest.TestCase):
             wiki = Wiki()
             wiki.rescan()
             key = Path(wiki.search("采样")[0]).stem
+            self.assertEqual(wiki.source_keys(), [key])
+            doctor()
+            with self.assertRaisesRegex(ValueError, "image block"):
+                doctor(key, 1)
             bundle(self.root / "absent", key, self.root / "materials", [1, 2, 3, 4], True)
             self.assertTrue((self.root / "materials/bundle.json").exists())
             for mode in [True, False]:
                 server.inline = mode
+                doctor(key, 4)
                 out = self.root / f"read-{mode}.docx"
                 render(self.root / "absent", key, out, [1, 2, 3, 4], remote=True)
                 self.assertEqual(len(Document(out).inline_shapes), 1)
+            self.assertEqual(server.uploads, 1)
+            server.png += b"changed"
+            with self.assertRaisesRegex(ValueError, "checksum mismatch"):
+                doctor(key, 4)
             server.src.write_bytes(server.src.read_bytes() + b"changed")
             with self.assertRaises(ValueError):
                 render(self.root, key, self.root / "fail.docx", remote=True)

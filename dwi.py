@@ -363,6 +363,32 @@ def render(root, key, out, selected=None, remote=False, title=None):
     print("DOCX OK", len(word.tables), "tables,", len(word.inline_shapes), "image references")
 
 
+def doctor(key=None, image=None):
+    """Verify reader access without publishing, printing content or saving images."""
+    if image is not None and (not key or image < 1):
+        raise ValueError("Supply an index key and a positive image block number")
+    print("Checking Wiki API and project", flush=True)
+    wiki = Wiki()
+    print("Wiki OK")
+    if not key:
+        print("Visible DWI indexes:", len(wiki.source_keys()))
+        print("Image NOT checked. Use doctor KEY --image BLOCK.")
+        return
+    doc = check_wiki(key, wiki)
+    print("Index OK")
+    if image is None:
+        print("Image NOT checked. Use --image BLOCK.")
+        return
+    if image > len(doc["blocks"]) or "assetId" not in doc["blocks"][image - 1]:
+        raise ValueError("Choose an image block from inspect --wiki")
+    if os.getenv("MCP_MODE", "static") not in ("static", "gateway"):
+        raise ValueError("Expected static or gateway for MCP_MODE")
+    print("Checking Immich MCP and original", flush=True)
+    with session() as client:
+        original(doc["blocks"][image - 1], None, client)
+    print("Immich OK - original SHA-256 verified")
+
+
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     sub = cli.add_subparsers(dest="action", required=True)
@@ -390,13 +416,18 @@ def main():
     for cmd in (p, q, r, i, b):
         cmd.add_argument("--data", type=Path, default=Path("data"))
     sub.add_parser("search").add_argument("query")
+    diag = sub.add_parser("doctor", help="Check Wiki and optionally one linked Immich image")
+    diag.add_argument("key", nargs="?")
+    diag.add_argument("--image", type=int, help="Image block number from inspect")
     catalog = sub.add_parser("catalog", help="List raw index keys or scan a bounded set by keyword")
     catalog.add_argument("keyword", nargs="?")
     catalog.add_argument("--limit", type=int, default=20)
     catalog.add_argument("--offset", type=int, default=0)
     sub.add_parser("rescan")
     a = cli.parse_args()
-    if a.action == "import":
+    if a.action == "doctor":
+        doctor(a.key, a.image)
+    elif a.action == "import":
         batch(a.input, a.data, a.upload)
     elif a.action == "publish":
         publish(a.data, a.target)

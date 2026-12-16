@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="用主机监控样例理解 LLM Wiki、Immich 和 AI Agent 的分工，再动手从共享资料中检索图文、生成多种材料。">
-<title>企业图文知识库 · 架构与使用指南</title>
+<meta name="description" content="从企业应用场景、试点价值到知识库架构，分别了解维护人员与使用人员的实操流程。">
+<title>企业专有数据知识库 · 私有化部署与使用指南</title>
 <style>
 :root{--blue:#145df2;--deep:#103276;--ink:#0c2144;--gray:#526683;--line:#dae6f8;--pale:#f4f8ff;--mono:Consolas,"SFMono-Regular",monospace;--sans:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
 *{box-sizing:border-box}
@@ -139,6 +139,33 @@ pre{font-size:13px;padding:14px}.docs{font-size:14px;gap:13px}.sectionhead{gap:1
 .choices button[aria-pressed=true]{background:#ebf3ff;border-color:#69a1ff;color:#145df2}
 #formatTip{padding:15px 18px;border-left:3px solid #2577f6;background:#f7faff;font-size:15px}
 @media(max-width:800px){.route-map{flex-direction:column;gap:6px}.route-map>div{width:100%;grid-auto-flow:column;grid-auto-columns:1fr}.route-map .icon{transform:rotate(90deg)}.choices button{padding:5px 11px}}
+#nav{gap:clamp(16px,2.2vw,38px)}.lead h1{font-size:clamp(38px,4.1vw,60px);letter-spacing:-.035em}.lead p{max-width:28em}
+.biznav{display:flex;gap:3%;border-bottom:1px solid #cbdcf5;margin-top:32px}
+.biznav button{position:relative;color:#526b8a;font-weight:600;padding:14px 4px;flex:1;white-space:nowrap;font-size:17px}
+.biznav span{font:14px var(--mono);margin-right:12px;color:#7394bc}
+.biznav [aria-pressed=true],.biznav button:hover,.biznav [aria-pressed=true] span{color:var(--blue)}
+.biznav [aria-pressed=true]:after{content:"";position:absolute;bottom:-1px;left:0;right:0;height:3px;background:var(--blue)}
+.bizbody{display:grid;grid-template-columns:1.32fr 1fr;align-items:center;gap:6%;margin-top:34px}
+.bizbody h3{font-size:clamp(21px,2vw,28px);margin-bottom:20px}
+.bizbody p{margin:9px 0}.bizbody b{color:#0b4dac;font-size:14px;margin-right:16px}
+.proof{background:linear-gradient(115deg,#0b3689,#075be4);color:white;padding:30px 34px;border-radius:14px;position:relative;overflow:hidden}
+.proof:after{content:"";position:absolute;top:-85px;right:-75px;width:180px;height:180px;border:1px solid #ffffff38;transform:rotate(45deg);box-shadow:0 0 0 16px #ffffff0c,0 0 0 34px #ffffff0a,0 0 0 55px #ffffff0a}
+.proof p{color:#d9efff;font-size:14px;margin:0 0 5px}.proof strong{font-size:21px}.proof hr{border:none;border-top:1px solid #ffffff40;margin:18px 0}
+.valuegrid{display:grid;grid-template-columns:1fr 1.2fr;gap:7%;align-items:center}
+.facts{background:white;border:1px solid #d4e5ff;border-radius:16px;padding:28px 32px;box-shadow:0 14px 40px #2558a709}
+.stats{display:flex;justify-content:space-between;padding:14px 0 22px;gap:14px;text-align:left}.stats strong{display:block;color:#105be3;font:600 clamp(32px,3.8vw,50px)/1.3 var(--mono)}.stats span{font-size:14px;color:#455f83}
+.valuegrid p{margin-top:14px}.facts p{border-top:1px solid var(--line);padding-top:16px;margin:0;font-size:15px}
+#value details{margin-top:24px}.archpair{display:grid;grid-template-columns:1fr 1.03fr;gap:6%;align-items:center}
+.archpair figure>svg{width:100%;height:auto;display:block;max-width:510px;margin:auto}.archpair h3{font-size:20px;margin-top:22px}
+.archpair p{margin-top:8px}.archpair .callout{margin-top:24px}.archpair .callout p{margin:0}
+#skill{margin-bottom:25px}#skill a{font-weight:600}.bizbody .label,#value .label,.archpair .label,#scenes .label{justify-content:flex-start}
+@media(max-width:960px){.brand{font-size:17px}.github{padding:6px 10px}#nav{gap:13px}.biznav span{display:none}.bizbody{gap:3%}}
+@media(max-width:800px){.bizbody,.valuegrid,.archpair{grid-template-columns:1fr;gap:22px}.biznav{gap:0;margin-top:18px}.biznav button{font-size:14px;padding:12px 0}.bizbody{margin-top:24px}.facts,.proof{padding:21px}.stats span{font-size:12px}.lead h1{font-size:clamp(31px,8.5vw,46px)}#nav{gap:0}.bizbody p{font-size:15px}}
+@media(max-width:440px){.biznav{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;border:none}.biznav button{background:#f0f6ff;border-radius:6px;padding:9px 1px}.biznav [aria-pressed=true]{color:white;background:var(--blue)}.biznav [aria-pressed=true]:after{display:none}.brand{font-size:16px;gap:6px}.bar .wrap{gap:7px}.stats{gap:6px}.proof strong{font-size:18px}}
+.persona{display:flex;margin:30px 0 24px;border-bottom:1px solid #bad3f6}.persona button{padding:12px 24px;color:#315687;font-weight:650}.persona [aria-pressed=true]{background:#125bed;color:white;border-radius:9px 9px 0 0}
+#reader>p,#owner>p{margin-top:10px} #reader h3,#owner h3{font-size:23px}
+[hidden]{display:none!important}
+@media(max-width:520px){.persona button{padding:12px 3px;font-size:14px;flex:1}}
 </style>
 </head>
 <body id="top">
@@ -166,18 +193,18 @@ pre{font-size:13px;padding:14px}.docs{font-size:14px;gap:13px}.sectionhead{gap:1
 <div class="wrap">
 <a class="brand" href="#top" aria-label="图文知识库首页">
 <svg viewBox="0 0 40 42" aria-hidden="true"><path fill="#0d56e7" d="m2 24 18 9 18-9v6L20 40 2 30Z"/><path fill="#3c92ff" d="m2 15 18 9 18-9v6L20 31 2 21Z"/><path fill="#125ff3" d="M20 2 39 12 20 22 1 12Z"/><path fill="#73beff" d="M20 2 39 12 20 12 1 12Z"/><path fill="#fff" d="m20 8 8 4-8 4-8-4Z"/></svg>
-企业图文知识库</a>
-<nav id="nav" aria-label="页面目录"><a href="#concept" class="active">基本概念</a><a href="#flow">工作流程</a><a href="#practice">动手实践</a><a href="#team">团队接入</a><a href="#faq">常见问题</a></nav>
+企业知识库</a>
+<nav id="nav" aria-label="页面目录"><a href="#scenes" class="active">应用场景</a><a href="#value">企业价值</a><a href="#concept">架构原理</a><a href="#flow">流程演示</a><a href="#practice">本地实操</a><a href="#team">角色接入</a></nav>
 <a class="github" href="https://github.com/Runaway520/docx-wiki-immich" target="_blank" rel="noopener"><svg class="icon"><use href="#github"/></svg>GitHub<svg class="icon"><use href="#arrow"/></svg></a>
 <button class="menu" aria-label="展开或收起目录" aria-controls="nav" aria-expanded="false"><svg class="icon"><use href="#menu"/></svg></button>
 </div></header>
 <main>
 <section class="hero" aria-labelledby="headline"><div class="wrap">
 <div class="lead">
-<div class="label">LLM Wiki <span>×</span> Immich <span>×</span> AI Agent</div>
-<h1 id="headline">一套企业知识库<br>生成<em>多种业务材料</em></h1>
-<p>文字和表格存入 Wiki，原图保存在 Immich。Codex、WorkBuddy 等智能体按任务取用材料，编写方案、制作演示文稿或生成网页。</p>
-<div class="row"><a class="btn primary" href="#concept">了解工作原理 <svg class="icon"><use href="#down"/></svg></a><a class="btn light" href="#flow" id="watch"><svg class="icon"><use href="#play"/></svg>观看演示</a></div>
+<div class="label">私有化部署　/　企业应用指南</div>
+<h1 id="headline">企业专有数据知识库<br><em>让团队复用专业经验</em></h1>
+<p>把技术方案、产品手册和项目案例整理到企业自己的知识库。售前写标书，实施做交付，客服查故障，都能找到有出处的原文、表格和配图。</p>
+<div class="row"><a class="btn primary" href="#scenes">探索业务场景 <svg class="icon"><use href="#down"/></svg></a><a class="btn light" href="#flow" id="watch"><svg class="icon"><use href="#play"/></svg>查看流程</a></div>
 </div>
 <figure class="art" aria-label="Word 文档、图片与数据索引通过同一知识库关联">
 <svg viewBox="0 0 660 490" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -241,31 +268,76 @@ pre{font-size:13px;padding:14px}.docs{font-size:14px;gap:13px}.sectionhead{gap:1
 </g>
 </svg></figure>
 </div></section>
-<section id="concept" class="area"><div class="wrap">
-<div class="center"><div class="label">基本概念</div><h2>文字、图片和 AI 如何分工？</h2>
-<p class="intro">以编写一份主机监控方案为例，先认识三个角色。</p></div>
-<div class="roles">
-<article class="role"><div class="row"><div class="badge"><svg class="icon"><use href="#book"/></svg></div><span class="kicker">文字与索引</span></div>
-<h3>LLM Wiki</h3><p>按章节保存正文、表格和图片编号。搜索“主机监控”，就能找到相应的指标说明，以及这一节引用了哪张图。</p></article>
-<article class="role"><div class="row"><div class="badge"><svg class="icon"><use href="#pic"/></svg></div><span class="kicker">原图存储</span></div>
-<h3>Immich</h3><p>保存从 Word 中提取的图片原件，为每张图分配编号。同一张图出现在两节里，导入程序只上传一次。</p></article>
-<article class="role"><div class="row"><div class="badge"><svg class="icon"><use href="#bot"/></svg></div><span class="kicker">检索与写作</span></div>
-<h3>Codex / WorkBuddy</h3><p>根据写作要求查阅原文，核对产品版本，选择要用的段落、表格和截图，再用可用的工具编排成所需格式。</p></article>
-</div>
-<div class="callout"><svg class="icon"><use href="#link"/></svg><p><strong>一段话怎么找到对应的图？</strong>　Wiki 在原文旁记录图片编号（assetId）。取图时，工具通过 MCP 接口把编号交给 Immich，再用文件摘要（SHA-256）核对取回的图片是否与原件一致。</p></div>
-<div class="routes"><h3>同一份知识，换个用途怎么用？</h3>
-<p>企业统一管理资料和访问权限。智能体根据读者、场景和目标格式决定如何组织内容。</p>
-<div class="route-map" aria-label="资料进入知识与图片两类存储，再由智能体组装交付">
-<div><strong>企业资料<small>手册 · 方案 · 截图</small></strong></div><svg class="icon"><use href="#right"/></svg>
-<div><strong>LLM Wiki<small>正文 · 表格 · 图片 ID</small></strong><strong>Immich<small>可校验的原图</small></strong></div><svg class="icon"><use href="#right"/></svg>
-<div class="agent"><strong>智能体<small>读原文 · 选图 · 编排</small></strong></div><svg class="icon"><use href="#right"/></svg>
-<div><strong>业务材料<small>文档 · 课件 · 网页 · 报表</small></strong></div></div>
-<p>试着选择一种交付物，看看同一组监控数据如何使用。</p>
+<section id="scenes" class="area"><div class="wrap">
+<div class="label">01　应用场景</div><h2>同一批资料，五种业务用法</h2><p class="intro">选择一个业务场景，查看需要哪些资料、怎样交付，以及如何衡量效果。</p>
+<div class="biznav" role="group" aria-label="业务场景"><button aria-pressed="true"><span>01</span>售前投标</button><button aria-pressed="false"><span>02</span>实施交付</button><button aria-pressed="false"><span>03</span>客服运维</button><button aria-pressed="false"><span>04</span>产品研发</button><button aria-pressed="false"><span>05</span>员工培训</button></div>
+<div class="bizbody" aria-live="polite"><div><h3 id="question"></h3><p><b>所需资料</b><span id="input"></span></p><p id="action"></p><p><b>审核重点</b><span id="review"></span></p></div><div class="proof"><p>建议交付物</p><strong id="outcome"></strong><hr><p>试点观察指标</p><strong id="metric"></strong></div></div>
+</div></section>
+<section id="value" class="area pale"><div class="wrap"><div class="valuegrid"><div><div class="label">02　企业价值</div><h2>文件同名，配图也一样吗？</h2><p>一次联调中，两份同名技术方案有一张配图不同。维护人员选定服务器上的原件，逐图比对，沿用一致的图片编号，只补入那张不同的图。</p><p>使用人员按版本找到原文和配图。审核时可以回查出处，确认图片内容与适用场景，避免从旧方案里反复找图、抄表。</p></div>
+<div class="facts"><div class="label">一次实际联调记录</div><div class="stats"><div><strong>98</strong><span>张不同原图</span></div><div><strong>97</strong><span>张核验后复用</span></div><div><strong>1</strong><span>张新增原图</span></div></div><p>读者在空目录导出 4 张原图，并另选 3 张图和 1 张表生成 Word 样章。此次复用依赖已有映射清单，结果仅代表该份样本。<a href="https://github.com/Runaway520/docx-wiki-immich/blob/main/docs/field-guide.md" target="_blank" rel="noopener">查看验收记录 ↗</a></p></div></div>
+<details><summary>企业怎样评估自己的试点？</summary><p>建议用同一组资料分别做一份技术应答和一套培训讲义。对比原流程与知识库流程的取材时间、审核返工工时和模型费用。抽查每项参数能否定位原文，每张图是否符合版本。首次整理资料的成本与日常使用成本分开记录。</p></details>
+<details><summary>私有化部署后，资料会离开内网吗？</summary><p>仅将 Wiki 和图库部署在内网还无法保证数据不出域。应核查编译、模型推理、智能体、导出文件和日志的去向。对有保密要求的资料，只使用获准环境。统一身份、审批、审计与跨项目隔离需要企业另行落实和验证。</p></details>
+</div></section>
+<section id="concept" class="area"><div class="wrap"><div class="archpair"><div>
+<div class="label">03　架构原理</div><h2>文字与原图，靠什么关联？</h2>
+<h3>01　统一维护人员整理原件</h3><p>先核对版本、授权和适用范围。导入程序按顺序解析 DOCX 中的文字、表格和图片，保留章节与原文位置。</p>
+<h3>02　Immich 存原图，Wiki 存索引</h3><p>图片按文件内容去重后上传至 Immich。程序将返回的图片编号（assetId）与摘要写在配图对应位置，再把含正文和表格的索引发布到 LLM Wiki。</p>
+<h3>03　使用人员按任务取材</h3><p>智能体按主题查询 Wiki。选定原文后，客户端通过只读 MCP 按编号取回图片，并校验 SHA-256。使用人员确认版本和用途后，再按模板制作材料。</p>
+<div class="callout"><svg class="icon"><use href="#link"/></svg><p>编号用来找图，摘要用来核对文件。图片的对外使用权仍需人工确认。</p></div>
+</div><figure><svg xmlns="http://www.w3.org/2000/svg" width="660" height="907" viewBox="0 0 660 907" role="img" font-family="Segoe UI, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title>技术方案入库、图文关联与智能体取材</title>
+<defs><marker id="flowArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto" markerUnits="userSpaceOnUse"><path d="M2 1 L9 5 L2 9" fill="none" stroke="#92999e" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect width="660" height="907" fill="white"/>
+<rect x="211" y="18" width="214" height="58" rx="16" fill="#e5f3ff" stroke="#d5dfe8" stroke-width="1.2"/>
+<text x="318" y="53" text-anchor="middle" font-size="17" font-weight="600" fill="#005cb8">批量导入技术方案</text>
+<rect x="211" y="105" width="214" height="58" rx="16" fill="#e5f3ff" stroke="#d5dfe8" stroke-width="1.2"/>
+<text x="318" y="140" text-anchor="middle" font-size="17" font-weight="600" fill="#005cb8">解析 DOCX 文件</text>
+<path d="M318 76 V103" fill="none" stroke="#999fa4" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#flowArrow)"/>
+<path d="M257 163 V175 q0 8 -8 8 H118 q-8 0 -8 8 V279" fill="none" stroke="#999fa4" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#flowArrow)"/>
+<path d="M379 163 V175 q0 8 8 8 H525 q8 0 8 8 V202" fill="none" stroke="#999fa4" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#flowArrow)"/>
+<path d="M318 163 V356" fill="none" stroke="#999fa4" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#flowArrow)"/>
+<rect x="18" y="281" width="184" height="58" rx="16" fill="#e5f3ff" stroke="#d5dfe8" stroke-width="1.2"/>
+<text x="110" y="316" text-anchor="middle" font-size="17" font-weight="600" fill="#005cb8">提取文字和表格</text>
+<rect x="215" y="358" width="206" height="58" rx="16" fill="#e5f3ff" stroke="#d5dfe8" stroke-width="1.2"/>
+<text x="318" y="393" text-anchor="middle" font-size="17" font-weight="600" fill="#005cb8">记录章节与原文位置</text>
+<rect x="456" y="204" width="154" height="58" rx="16" fill="#e5f3ff" stroke="#d5dfe8" stroke-width="1.2"/>
+<text x="533" y="239" text-anchor="middle" font-size="17" font-weight="600" fill="#005cb8">提取图片</text>
+<rect x="456" y="281" width="154" height="58" rx="16" fill="#e5f3ff" stroke="#d5dfe8" stroke-width="1.2"/>
+<text x="533" y="316" text-anchor="middle" font-size="17" font-weight="600" fill="#005cb8">图片去重</text>
+<rect x="446" y="358" width="174" height="58" rx="16" fill="#e5f3ff" stroke="#d5dfe8" stroke-width="1.2"/>
+<text x="533" y="393" text-anchor="middle" font-size="17" font-weight="600" fill="#005cb8">Immich 保存原图</text>
+<path d="M533 262 V279" fill="none" stroke="#999fa4" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#flowArrow)"/>
+<path d="M533 339 V356" fill="none" stroke="#999fa4" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#flowArrow)"/>
+<rect x="411" y="441" width="168" height="58" rx="16" fill="#e5f3ff" stroke="#d5dfe8" stroke-width="1.2"/>
+<text x="495" y="476" text-anchor="middle" font-size="17" font-weight="600" fill="#005cb8">返回图片 ID</text>
+<path d="M495 416 V439" fill="none" stroke="#999fa4" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#flowArrow)"/>
+<rect x="224" y="525" width="188" height="58" rx="16" fill="#e5f3ff" stroke="#d5dfe8" stroke-width="1.2"/>
+<text x="318" y="560" text-anchor="middle" font-size="17" font-weight="600" fill="#005cb8">生成图片索引</text>
+<path d="M318 416 V523" fill="none" stroke="#999fa4" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#flowArrow)"/>
+<path d="M495 499 V504 q0 8 -8 8 H383 q-8 0 -8 8 V523" fill="none" stroke="#999fa4" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#flowArrow)"/>
+<rect x="71" y="613" width="224" height="58" rx="16" fill="#e5f3ff" stroke="#d5dfe8" stroke-width="1.2"/>
+<text x="183" y="648" text-anchor="middle" font-size="17" font-weight="600" fill="#005cb8">发布到 LLM Wiki</text>
+<path d="M110 339 V611" fill="none" stroke="#999fa4" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#flowArrow)"/>
+<path d="M318 583 V590 q0 8 -8 8 H244 q-8 0 -8 8 V611" fill="none" stroke="#999fa4" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#flowArrow)"/>
+<rect x="71" y="706" width="224" height="58" rx="16" fill="#e5f3ff" stroke="#d5dfe8" stroke-width="1.2"/>
+<text x="183" y="741" text-anchor="middle" font-size="17" font-weight="600" fill="#005cb8">Codex 按需检索</text>
+<path d="M183 671 V704" fill="none" stroke="#999fa4" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#flowArrow)"/>
+<rect x="371" y="751" width="220" height="58" rx="16" fill="#e5f3ff" stroke="#d5dfe8" stroke-width="1.2"/>
+<text x="481" y="786" text-anchor="middle" font-size="17" font-weight="600" fill="#005cb8">通过 MCP 按 ID 取原图</text>
+<path d="M578 416 V420 Q578 429 587 429 H607 Q616 429 616 438 V675 Q616 684 607 684 H540 Q531 684 531 693 V749" fill="none" stroke="#999fa4" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#flowArrow)"/>
+<path d="M295 735 H423 Q431 735 431 743 V749" fill="none" stroke="#999fa4" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#flowArrow)"/>
+<rect x="71" y="831" width="224" height="58" rx="16" fill="#e5f3ff" stroke="#d5dfe8" stroke-width="1.2"/>
+<text x="183" y="866" text-anchor="middle" font-size="17" font-weight="600" fill="#005cb8">组装图文技术方案</text>
+<path d="M146 764 V829" fill="none" stroke="#999fa4" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#flowArrow)"/>
+<path d="M481 809 V812 q0 8 -8 8 H246 q-8 0 -8 8 V829" fill="none" stroke="#999fa4" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#flowArrow)"/>
+</svg>
+</figure></div>
+<div class="routes"><h3>同一节监控资料，可以怎样交付？</h3><p>选择目标格式，查看智能体如何使用相同的原文、数据表和配图。</p>
 <div class="choices" role="group" aria-label="目标格式"><button aria-pressed="true">Word 方案</button><button aria-pressed="false">PPT 汇报</button><button aria-pressed="false">Excel 报表</button><button aria-pressed="false">HTML 网页</button><button aria-pressed="false">PDF 手册</button><button aria-pressed="false">知识问答</button></div>
 <p id="formatTip" aria-live="polite"></p>
 <p class="under">当前工具可导入 DOCX，导出通用素材包和 Word 样章。其他格式由智能体配合相应工具生成，具体取决于它能访问的文件、权限和软件。</p></div></div></section>
 <section id="flow" class="area pale"><div class="wrap">
-<div class="sectionhead"><div><div class="label">工作流程</div><h2>一张图如何被再次使用？</h2><p class="intro">选择任一步骤，看看一张监控图怎样跟着原文一起被找回来。</p></div>
+<div class="sectionhead"><div><div class="label">04　工作流程</div><h2>一张图如何被再次使用？</h2><p class="intro">选择任一步骤，看看一张监控图怎样跟着原文一起被找回来。</p></div>
 <button class="play" id="playButton" aria-pressed="false"><svg class="icon"><use href="#play"/></svg>自动演示</button></div>
 <div class="explorer">
 <div class="track" role="group" aria-label="查看工作流程">
@@ -280,7 +352,7 @@ pre{font-size:13px;padding:14px}.docs{font-size:14px;gap:13px}.sectionhead{gap:1
 </div><p class="under">这是流程示意，使用虚构数据，不连接外部服务。<a href="#" id="download" download="report.docx">下载示例 Word ↓</a></p>
 </div></section>
 <section id="practice" class="area"><div class="wrap">
-<div class="sectionhead"><div><div class="label">动手实践</div><h2>在自己的电脑上跑通示例</h2>
+<div class="sectionhead"><div><div class="label">05　本地实操</div><h2>在自己的电脑上跑通示例</h2>
 <p class="intro">先用合成资料验证本地流程。无需图库账号、Docker、显卡或大模型，首次安装依赖需要联网。</p></div></div>
 <div class="split"><div class="codearea">
 <div class="tabs" role="group" aria-label="选择安装方式"><button aria-pressed="true">Windows</button><button aria-pressed="false">Linux / macOS</button><button aria-pressed="false">AI Agent</button></div>
@@ -301,11 +373,13 @@ py -3 install.py</pre></div>
 </div></div>
 </div></section>
 <section class="area pale" id="team"><div class="wrap">
-<div class="sectionhead"><div><div class="label">团队接入</div><h2>把自己的资料放进共享知识库</h2>
-<p class="intro">管理员负责入库，同事用只读权限取图。以下命令以 Bash 为例，先在项目根目录激活虚拟环境。</p></div>
+<div class="sectionhead"><div><div class="label">06　团队接入</div><h2>按岗位接入企业知识库</h2>
+<p class="intro">先选择你的角色。两种角色共用客户端，分别使用写入和只读凭据。以下命令使用 Bash。</p></div>
 <a class="btn light" target="_blank" rel="noopener" href="https://github.com/Runaway520/docx-wiki-immich/blob/main/docs/deploy.md">Linux 部署指南 <svg class="icon"><use href="#arrow"/></svg></a></div>
 <div class="callout" style="background:white"><svg class="icon"><use href="#book"/></svg><p>请先准备带鉴权的 LLM Wiki 项目、Immich 图库及分开的上传和只读 MCP 入口。下方使用本机回环地址作为示例。真实地址和权限由管理员提供，令牌通过私有环境变量注入。</p></div>
-<div class="details">
+<div class="persona" role="group" aria-label="选择岗位"><button aria-pressed="true">知识库统一维护人员</button><button aria-pressed="false">知识库使用人员</button></div>
+<div id="owner"><h3>维护人员 · 管理资料全周期</h3><p>使用指定项目的目录写权限和上传专用 MCP。审核原件、划分客户范围、发布有效版本。日常使用人员无需这两项写权限。</p>
+<p><a href="https://github.com/Runaway520/docx-wiki-immich/blob/main/docs/field-guide.md" target="_blank" rel="noopener">Windows、Linux 与 SSH 配置详解 ↗</a></p><div class="details">
 <details open><summary><em>01</em>导入机 · 先在本地检查资料</summary><div>
 <p>把允许处理的 DOCX 放入 <code>inbox</code> 目录。先核对预览目录下的章节、图表、文件名和客户信息。预检不会上传图片。</p>
 <pre class="cmd">source .venv/bin/activate
@@ -325,18 +399,22 @@ export LLM_WIKI_PROJECT=replace-with-project-id
 python dwi.py publish /path/to/project/raw/sources --data ./work/catalog
 python dwi.py search "主机监控"</pre>
 <p>记录发布输出的 <code>raw/sources/dwi-….md</code>。如果自动监视没有发现来源，确认允许产生编译费用后再执行 <code>python dwi.py rescan</code>。等待索引完成再查一次。</p></div></details>
-<details><summary><em>04</em>读者电脑 · 取出跨格式素材包</summary><div>
+<details><summary><em>04</em>交接、更新与撤回</summary><p>向使用人员交接有效版本、允许用途、测试关键词、索引键和一张图片的块号。通过企业凭据系统单独分配只读权限。请对方在没有导入缓存的目录验收，确认能查原文、取原图且无法跨项目访问。</p><p>新版发布后更新有效清单。旧索引不会自动失效，撤回时同步检查派生文章、原图、缓存和导出副本。删除共用图片前核查其他引用。</p></details></div></div>
+<div id="reader" hidden><h3>使用人员 · 只读检索与取材</h3><p>向维护人员领取获准项目、有效版本、只读入口和测试关键词。无需原件目录或上传凭据。先在完整仓库根目录安装客户端，再向工具进程注入配置。</p>
+<p><a href="https://github.com/Runaway520/docx-wiki-immich/blob/main/docs/reader.md" target="_blank" rel="noopener">逐项配置 Wiki、Immich 和 Codex Skill ↗</a></p>
+<div class="details"><details open><summary><em>01</em>核对只读配置和 Wiki 连接</summary><div><p>配置 LLM_WIKI_URL、LLM_WIKI_PROJECT、LLM_WIKI_API_TOKEN、IMMICH_MCP_URL 和 MCP_MODE。远程 HTTPS MCP 还需 IMAGE_WIKI_TOKEN。返回原图 URL 时另配 IMMICH_URL 和 IMMICH_API_KEY。客户端不会自动读取 .env.example。</p><pre class="cmd">source .venv/bin/activate
+python dwi.py doctor</pre><p>Wiki OK 表明项目可读。若看到 Image NOT checked，仍需在下一步验证图片。目录中没有索引时，请维护人员检查发布位置。</p></div></details><details><summary><em>02</em>读者电脑 · 取出跨格式素材包</summary><div>
 <p>在另一台装好工具的电脑上，配置同一 Wiki 的地址、项目 ID、鉴权令牌以及只读 MCP。这里假设本机 5050 已连接到只读端，采用内联原图模式。远程 HTTPS 入口还需 <code>IMAGE_WIKI_TOKEN</code>。</p>
-<pre class="cmd">export IMMICH_MCP_URL=http://127.0.0.1:5050/mcp
-export MCP_MODE=static
-python dwi.py search "主机监控"
+<pre class="cmd">python dwi.py search "主机监控"
+python dwi.py catalog "主机监控"
 KEY='dwi-替换为实际64位摘要'
 python dwi.py inspect "$KEY" --wiki --find "主机监控" --context 3</pre>
 <p>KEY 取自原始 Markdown 文件名，去掉 <code>.md</code> 后缀。看清块号再运行下面的命令。示例使用第 1 至 4 块，实际请按原文调整。输出目录须为新目录。</p>
-<pre class="cmd">python dwi.py bundle "$KEY" materials --wiki --blocks 1 2 3 4</pre>
+<pre class="cmd">read -rp "输入带 assetId 的图片块号 " N
+python dwi.py doctor "$KEY" --image "$N"</pre><p>只有看到 Immich OK 后再取材。图片块号与图片编号不同。</p><pre class="cmd">python dwi.py bundle "$KEY" materials --wiki --blocks 1 2 3 4</pre>
 <p>打开 materials/bundle.json 核对引用，再看 images/ 中的原图。素材包包含内部来源，不能直接对外分发。图片摘要不一致时，程序会停止导出。</p></div></details>
-<details><summary><em>05</em>交给智能体 · 按场景制作不同材料</summary><div><p>将下面的任务说明交给已获准读取素材目录、具备演示文稿制作工具的智能体。其他场景可替换读者和目标格式。</p><pre class="cmd prompt" data-label="AI Agent">请读取 materials/bundle.json 和其中引用的本地图片，为运维培训制作 3 页 PPT。依次讲清监控对象、采样曲线和排查方法。保留原图和指标单位，把演示数据标清楚。未覆盖的内容列为待确认，不编造性能承诺。将来源与块号另存为内部核查表。若无法生成 PPTX，请提供逐页文案和配图位置，并说明限制。</pre><p>仅需 Word 样章时，可直接用以下命令。</p><pre class="cmd">python dwi.py report "$KEY" sample-report.docx --wiki --blocks 1 2 3 4</pre></div></details>
-</div></div></section>
+<details><summary><em>03</em>交给智能体 · 按场景制作不同材料</summary><div><p>将下面的任务说明交给已获准读取素材目录、具备演示文稿制作工具的智能体。其他场景可替换读者和目标格式。</p><pre class="cmd prompt" data-label="AI Agent">请读取 materials/bundle.json 和其中引用的本地图片，为运维培训制作 3 页 PPT。依次讲清监控对象、采样曲线和排查方法。保留原图和指标单位，把演示数据标清楚。未覆盖的内容列为待确认，不编造性能承诺。将来源与块号另存为内部核查表。若无法生成 PPTX，请提供逐页文案和配图位置，并说明限制。</pre><p>仅需 Word 样章时，可直接用以下命令。</p><pre class="cmd">python dwi.py report "$KEY" sample-report.docx --wiki --blocks 1 2 3 4</pre></div></details>
+<details><summary><em>04</em>在 Codex 中调用企业知识库 Skill</summary><div><p>用 Codex 打开完整仓库。项目自带 .agents/skills/enterprise-wiki，指导智能体通过本地客户端访问两项服务。请确认智能体进程继承只读配置。</p><pre class="cmd prompt" data-label="Codex">$enterprise-wiki 检查连接并查找“主机监控”。核对版本，选取正文、表格和关联原图，验证图片后导出到新的私有目录。列出来源和缺失项，不上传资料。</pre><p>交付前复核依据、授权与脱敏情况。遇到缺图或过期内容，向维护人员反馈索引键与块号，不自行改库。</p></div></details></div></div></div></section>
 <section class="area faq" id="faq"><div class="wrap split"><div><div class="label">常见问题</div><h2>使用前，再确认几件事</h2>
 <div class="docs"><a href="https://github.com/Runaway520/docx-wiki-immich/blob/main/docs/operations.md" target="_blank" rel="noopener">完整操作手册 <svg class="icon"><use href="#arrow"/></svg></a><a href="https://github.com/Runaway520/docx-wiki-immich/blob/main/AGENTS.md" target="_blank" rel="noopener">Agent 手册 <svg class="icon"><use href="#arrow"/></svg></a></div></div>
 <div class="details">
@@ -347,12 +425,20 @@ python dwi.py inspect "$KEY" --wiki --find "主机监控" --context 3</pre>
 <details><summary>生成的样章可以直接用于投标吗？</summary><p>样章用于继续编辑。交付前应核对产品版本、参数依据、图片授权和脱敏情况，并逐页检查版式。历史截图只说明当时显示的内容。参阅<a href="https://github.com/Runaway520/docx-wiki-immich/blob/main/docs/evidence.md" target="_blank" rel="noopener">方案编写与核查表</a>。</p></details>
 </div></div></section>
 </main>
-<footer><div class="wrap"><span>企业图文知识库　·　架构与使用指南</span><div class="row"><a href="https://github.com/Runaway520/docx-wiki-immich" target="_blank" rel="noopener"><svg class="icon"><use href="#github"/></svg>项目源码</a><a href="#top">回到顶部 ↑</a></div></div></footer>
+<footer><div class="wrap"><span>企业专有数据知识库　·　致谢 <a href="https://github.com/nashsu/llm_wiki">LLM Wiki</a>、<a href="https://github.com/immich-app/immich">Immich</a> 与 <a href="https://github.com/barryw/ImmichMCP">ImmichMCP</a></span><div class="row"><a href="https://github.com/Runaway520/docx-wiki-immich" target="_blank" rel="noopener"><svg class="icon"><use href="#github"/></svg>项目源码</a><a href="#top">回到顶部 ↑</a></div></div></footer>
 <div role="status" id="toast" hidden></div>
 <script>
 const $=selector=>document.querySelector(selector);
 const all=selector=>Array.from(document.querySelectorAll(selector));
 const icon=name=>'<svg aria-hidden="true" class="icon"><use href="#'+name+'"/></svg>';
+const jobs=[["售前投标","投标参数，能追溯到哪一版产品？","白皮书、功能清单、已获授权的项目案例","按招标条款定位原文，连同参数表和对应版本的截图交给售前复核。","技术应答表与配图清单","历史定制功能不能直接写成标准承诺。","抽查能回到有效原文的条款占比"],["实施交付","操作手册里的截图和客户现场一致吗？","部署方案、操作手册、版本发布记录","按环境和版本筛选操作步骤，把原图放在相应步骤旁，交由实施工程师复核。","项目操作手册","确认界面版本，移除其他客户的账号和环境信息。","每百张配图中的错版、缺图数"],["客服运维","同一条告警，上次是怎样处理的？","故障复盘、排查记录、脱敏截图","对照告警现象和适用条件，调出历史步骤及原始界面，标明仍待确认的差异。","客服答复与排查清单","环境不同时，由工程师确认处置步骤。","从接单到找到适用依据的中位用时"],["产品研发","版本更新后，哪些资料要跟着改？","版本说明、设计文档、测试记录","对照新旧版本的功能描述、参数表和界面，整理需要复核的帮助页与销售材料。","版本差异与更新清单","由产品负责人确认生效范围和替代关系。","抽查仍在引用过期参数的材料数"],["员工培训","专家的操作经验，怎样交给新同事？","标准作业流程、专家手册、典型案例","围绕同一组已审核的步骤和配图，分别准备讲师演示稿与学员操作练习。","培训课件与学员讲义","保留出处，核对图片授权和内部信息。","准备和复核一套课件的总工时"]];
+function selectJob(i){
+ pressed('.biznav button',i);
+ ['question','input','action','outcome','review','metric'].forEach((id,n)=>$('#'+id).textContent=jobs[i][n+1]);
+}
+all('.biznav button').forEach((b,i)=>b.onclick=()=>selectJob(i));selectJob(0);
+function role(i){pressed('.persona button',i);$('#owner').hidden=!!i;$('#reader').hidden=!i}
+all('.persona button').forEach((b,i)=>b.onclick=()=>role(i));
 const uses=[
 '技术方案面向实施人员。保留指标说明和可编辑表格，把原图紧跟在分析段落下方。项目自带的 report 命令可以重组这份 Word 样章。',
 '部门汇报只选最重要的趋势。把原图放在一页中间，用一句话说明第三次采样达到 74%，把采样条件放进讲者备注。',

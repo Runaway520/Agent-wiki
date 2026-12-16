@@ -1,5 +1,7 @@
 # 企业图文知识库 Agent 安装与运行手册
 
+先判断任务属于哪一类。知识库使用人员按[只读接入](docs/reader.md)和 [enterprise-wiki](.agents/skills/enterprise-wiki/SKILL.md) 检索、核对和导出，不要执行入库命令。知识库统一维护人员按[发布指南](docs/field-guide.md)在指定项目中处理获准的批次。只有读取需求时，缺少索引应告知维护人员，不要自行上传或重扫。
+
 **[实操指南：安装、SSH 配置、入库、检索和验收](docs/field-guide.md)**。已有服务可从第 2 步接入。普通搜索没有返回原始索引时，用 `dwi.py catalog 关键词` 查找索引键和块号。
 
 先读 [架构设计](docs/architecture.md) 和 [多格式交付约定](docs/agents.md)。任务没有指定 Word 时，不默认生成 Word。按受众、来源授权和指定格式选择产物。只有本地演示才默认同时生成素材包与样章。
