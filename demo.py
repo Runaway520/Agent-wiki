@@ -7,7 +7,7 @@ import zlib
 
 from docx import Document
 from docx.shared import Cm
-from dwi import batch, render
+from dwi import batch, render, bundle
 
 
 def sample_chart():
@@ -58,6 +58,7 @@ def demo():
     batch(root / "sample.docx", data)
     key = next((data / "sources").glob("*.md")).stem
     render(data, key, root / "report.docx", [1, 2, 3, 4])
+    bundle(data, key, root / "materials", [1, 2, 3, 4])
     print("Sample, index and report:", root)
 
 

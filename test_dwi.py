@@ -15,7 +15,7 @@ from urllib.parse import unquote
 
 from docx import Document
 from demo import fixture
-from dwi import batch, publish, render, markdown, parse_source, load_index, excerpts
+from dwi import batch, publish, render, markdown, parse_source, load_index, excerpts, bundle
 from bridge import Wiki, endpoint, session
 
 
@@ -139,6 +139,18 @@ class Tests(unittest.TestCase):
         with self.assertRaises(ValueError):
             list(excerpts(blocks, "cpu", -1))
 
+    def test_agent_bundle(self):
+        batch(self.src, self.data)
+        key = next((self.data / "sources").iterdir()).stem
+        out = self.root / "materials"
+        bundle(self.data, key, out, [3, 4, 7])
+        pack = json.loads((out / "bundle.json").read_text(encoding="utf8"))
+        self.assertEqual([b["number"] for b in pack["blocks"]], [3, 4, 7])
+        self.assertEqual(pack["blocks"][0]["rows"][1][1], "12")
+        self.assertEqual(len(list((out / "images").iterdir())), 1)
+        with self.assertRaises(FileExistsError):
+            bundle(self.data, key, out, [2])
+
     def test_origin(self):
         for url in ["http://example.com", "https://x@y.example", "https://a.example/?key=x"]:
             with patch.dict(os.environ, {"TEST_URL": url}), self.assertRaises(ValueError):
@@ -166,6 +178,8 @@ class Tests(unittest.TestCase):
             wiki = Wiki()
             wiki.rescan()
             key = Path(wiki.search("采样")[0]).stem
+            bundle(self.root / "absent", key, self.root / "materials", [1, 2, 3, 4], True)
+            self.assertTrue((self.root / "materials/bundle.json").exists())
             for mode in [True, False]:
                 server.inline = mode
                 out = self.root / f"read-{mode}.docx"

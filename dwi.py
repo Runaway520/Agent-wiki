@@ -261,6 +261,49 @@ def excerpts(blocks, term=None, context=2):
             last = j
 
 
+def original(item, root, client):
+    h = item["sha256"]
+    if not re.fullmatch("[0-9a-f]{64}", h) or item["ext"] not in (".png", ".jpg"):
+        raise ValueError("Invalid image metadata")
+    if client:
+        raw = client.download(item["assetId"])
+    else:
+        if item["assetId"] != "local-" + h:
+            raise ValueError("Use --wiki to download Immich originals")
+        raw = (root / "images" / (h + item["ext"])).read_bytes()
+    if image_type(raw) != item["ext"] or sha(raw) != h:
+        raise ValueError("Image checksum mismatch")
+    return raw
+
+
+def bundle(root, key, out, selected, remote=False):
+    """Build an agent-neutral working folder. No document renderer required by the reader."""
+    doc = check_wiki(key) if remote else load_index(root, key)
+    blocks = doc["blocks"]
+    if not selected or any(n < 1 or n > len(blocks) for n in selected):
+        raise ValueError("Choose valid block numbers")
+    out.mkdir(mode=0o700, parents=True, exist_ok=False)
+    pack = {"schema": "dwi.bundle.v1", "source": doc["source"],
+            "docSha256": doc["docSha256"], "index": key,
+            "origin": "wiki" if remote else "local", "blocks": []}
+    with tempfile.TemporaryDirectory(dir=out) as scratch:
+        stage = Path(scratch)
+        needs_images = any("sha256" in blocks[n-1] for n in selected)
+        with session() if remote and needs_images else nullcontext() as client:
+            for n in selected:
+                item = dict(blocks[n-1], number=n)
+                if "sha256" in item:
+                    data = original(item, root, client)
+                    item["file"] = "images/" + item["sha256"] + item["ext"]
+                    safe_write(stage / item["file"], data)
+                pack["blocks"].append(item)
+        safe_write(stage / "bundle.json", json.dumps(pack, ensure_ascii=False, indent=2).encode())
+        if (stage / "images").exists():
+            (stage / "images").rename(out / "images")
+        (stage / "bundle.json").rename(out / "bundle.json")
+    print("Bundle OK", len(selected), "blocks")
+
+
 def render(root, key, out, selected=None, remote=False, title=None):
     doc = check_wiki(key) if remote else load_index(root, key)
     blocks = doc["blocks"]
@@ -304,18 +347,8 @@ def render(root, key, out, selected=None, remote=False, title=None):
                     for cell, text in zip(row.cells, texts):
                         cell.text = text
             else:
-                h = item["sha256"]
-                if not re.fullmatch("[0-9a-f]{64}", h) or item["ext"] not in (".png", ".jpg"):
-                    raise ValueError("Invalid image metadata")
-                if remote:
-                    raw = client.download(item["assetId"])
-                else:
-                    if item["assetId"] != "local-" + h:
-                        raise ValueError("Use --wiki to download Immich originals")
-                    raw = (root / "images" / (h + item["ext"])).read_bytes()
-                if image_type(raw) != item["ext"] or sha(raw) != h:
-                    raise ValueError("Image checksum mismatch")
-                hashes.add(h)
+                raw = original(item, root, client)
+                hashes.add(item["sha256"])
                 shape = word.add_picture(io.BytesIO(raw), width=Cm(16))
                 if shape.height > Cm(20):
                     shape.width = round(shape.width * Cm(20) / shape.height)
@@ -349,7 +382,12 @@ def main():
     i.add_argument("--wiki", action="store_true")
     i.add_argument("--find", help="Print only matching blocks and nearby context")
     i.add_argument("--context", type=int, default=2, help="Adjacent blocks per side, 0-10")
-    for cmd in (p, q, r, i):
+    b = sub.add_parser("bundle", help="Export selected evidence and images for any agent")
+    b.add_argument("key")
+    b.add_argument("output", type=Path)
+    b.add_argument("--blocks", required=True, type=int, nargs="+")
+    b.add_argument("--wiki", action="store_true")
+    for cmd in (p, q, r, i, b):
         cmd.add_argument("--data", type=Path, default=Path("data"))
     sub.add_parser("search").add_argument("query")
     sub.add_parser("rescan")
@@ -358,6 +396,8 @@ def main():
         batch(a.input, a.data, a.upload)
     elif a.action == "publish":
         publish(a.data, a.target)
+    elif a.action == "bundle":
+        bundle(a.data, a.key, a.output, a.blocks, a.wiki)
     elif a.action == "report":
         render(a.data, a.key, a.output, a.blocks, a.wiki, a.title)
     elif a.action == "inspect":
