@@ -363,10 +363,39 @@ def render(root, key, out, selected=None, remote=False, title=None):
     print("DOCX OK", len(word.tables), "tables,", len(word.inline_shapes), "image references")
 
 
-def doctor(key=None, image=None):
+def verify_source(doc, source):
+    """Rebuild the index from an approved DOCX, then verify each original once."""
+    expected, pictures = extract(source)
+    if expected["docSha256"] != doc["docSha256"]:
+        raise ValueError("DOCX checksum mismatch. Check the approved version.")
+    checks = {}
+    for n, (local, remote) in enumerate(zip(expected["blocks"], doc["blocks"]), 1):
+        if "sha256" in local:
+            if not remote.get("assetId"):
+                raise ValueError(f"Missing image ID at block {n}")
+            local["assetId"] = remote["assetId"]
+            checks.setdefault((local["sha256"], local["assetId"]), (n, local))
+    if markdown(expected) != markdown(doc):
+        raise ValueError("Source name, content or image position differs from the index")
+    print("Source OK", len(expected["blocks"]), "blocks,",
+          sum("rows" in b for b in expected["blocks"]), "tables,", len(pictures), "unique images")
+    if not checks:
+        print("No images in source. Immich NOT checked.")
+        return
+    print("Checking Immich MCP and originals", flush=True)
+    with session() as client:
+        for i, (n, item) in enumerate(checks.values(), 1):
+            print(f"Checking {i}/{len(checks)} - block {n}", flush=True)
+            original(item, None, client)
+    print("Immich OK -", len(checks), "image links verified against source")
+
+
+def doctor(key=None, image=None, source=None):
     """Verify reader access without publishing, printing content or saving images."""
     if image is not None and (not key or image < 1):
         raise ValueError("Supply an index key and a positive image block number")
+    if source is not None and (not key or image is not None):
+        raise ValueError("Supply an index key and --source without --image")
     print("Checking Wiki API and project", flush=True)
     wiki = Wiki()
     print("Wiki OK")
@@ -376,13 +405,15 @@ def doctor(key=None, image=None):
         return
     doc = check_wiki(key, wiki)
     print("Index OK")
-    if image is None:
+    if image is None and source is None:
         print("Image NOT checked. Use --image BLOCK.")
         return
-    if image > len(doc["blocks"]) or "assetId" not in doc["blocks"][image - 1]:
-        raise ValueError("Choose an image block from inspect --wiki")
     if os.getenv("MCP_MODE", "static") not in ("static", "gateway"):
         raise ValueError("Expected static or gateway for MCP_MODE")
+    if source is not None:
+        return verify_source(doc, source)
+    if image > len(doc["blocks"]) or "assetId" not in doc["blocks"][image - 1]:
+        raise ValueError("Choose an image block from inspect --wiki")
     print("Checking Immich MCP and original", flush=True)
     with session() as client:
         original(doc["blocks"][image - 1], None, client)
@@ -418,7 +449,9 @@ def main():
     sub.add_parser("search").add_argument("query")
     diag = sub.add_parser("doctor", help="Check Wiki and optionally one linked Immich image")
     diag.add_argument("key", nargs="?")
-    diag.add_argument("--image", type=int, help="Image block number from inspect")
+    scope = diag.add_mutually_exclusive_group()
+    scope.add_argument("--image", type=int, help="Image block number from inspect")
+    scope.add_argument("--source", type=Path, help="Verify approved DOCX and download all linked originals for comparison")
     catalog = sub.add_parser("catalog", help="List raw index keys or scan a bounded set by keyword")
     catalog.add_argument("keyword", nargs="?")
     catalog.add_argument("--limit", type=int, default=20)
@@ -426,7 +459,7 @@ def main():
     sub.add_parser("rescan")
     a = cli.parse_args()
     if a.action == "doctor":
-        doctor(a.key, a.image)
+        doctor(a.key, a.image, a.source)
     elif a.action == "import":
         batch(a.input, a.data, a.upload)
     elif a.action == "publish":

@@ -399,7 +399,12 @@ export LLM_WIKI_PROJECT=replace-with-project-id
 python dwi.py publish /path/to/project/raw/sources --data ./work/catalog
 python dwi.py search "主机监控"</pre>
 <p>记录发布输出的 <code>raw/sources/dwi-….md</code>。如果自动监视没有发现来源，确认允许产生编译费用后再执行 <code>python dwi.py rescan</code>。等待索引完成再查一次。</p></div></details>
-<details><summary><em>04</em>交接、更新与撤回</summary><p>向使用人员交接有效版本、允许用途、测试关键词、索引键和一张图片的块号。通过企业凭据系统单独分配只读权限。请对方在没有导入缓存的目录验收，确认能查原文、取原图且无法跨项目访问。</p><p>新版发布后更新有效清单。旧索引不会自动失效，撤回时同步检查派生文章、原图、缓存和导出副本。删除共用图片前核查其他引用。</p></details></div></div>
+<details><summary><em>04</em>核对原件和全部配图</summary><div><p>交接已有资料时可直接从本步开始。切换到同项目的 Wiki 和图库只读配置，保留原件文件名。以下命令会下载全部关联原图做校验，不重新上传。</p>
+<pre class="cmd">read -rp "输入审核过的 dwi- 索引键 " KEY
+read -rp "输入原始 DOCX 完整路径 " SRC
+python dwi.py doctor "$KEY" --source "$SRC"</pre>
+<p>有配图的文档应依次出现 Index OK、Source OK 和 Immich OK。比对失败时先查原件版本和最后显示的块号，不使用相近图代替。</p></div></details>
+<details><summary><em>05</em>交接、更新与撤回</summary><p>向使用人员交接有效版本、允许用途、测试关键词、索引键和一张图片的块号。通过企业凭据系统单独分配只读权限。请对方在没有导入缓存的目录验收，确认能查原文、取原图且无法跨项目访问。</p><p>新版发布后更新有效清单。旧索引不会自动失效，撤回时同步检查派生文章、原图、缓存和导出副本。删除共用图片前核查其他引用。</p></details></div></div>
 <div id="reader" hidden><h3>使用人员 · 只读检索与取材</h3><p>向维护人员领取获准项目、有效版本、只读入口和测试关键词。无需原件目录或上传凭据。先在完整仓库根目录安装客户端，再向工具进程注入配置。</p>
 <p><a href="https://github.com/Runaway520/docx-wiki-immich/blob/main/docs/reader.md" target="_blank" rel="noopener">逐项配置 Wiki、Immich 和 Codex Skill ↗</a></p>
 <div class="details"><details open><summary><em>01</em>核对只读配置和 Wiki 连接</summary><div><p>配置 LLM_WIKI_URL、LLM_WIKI_PROJECT、LLM_WIKI_API_TOKEN、IMMICH_MCP_URL 和 MCP_MODE。远程 HTTPS MCP 还需 IMAGE_WIKI_TOKEN。返回原图 URL 时另配 IMMICH_URL 和 IMMICH_API_KEY。客户端不会自动读取 .env.example。</p><pre class="cmd">source .venv/bin/activate

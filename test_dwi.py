@@ -104,6 +104,18 @@ class Tests(unittest.TestCase):
         self.data = self.root / "data"
         fixture(self.src)
 
+    def test_source_check_rejects_version_or_mapping_change(self):
+        from dwi import verify_source
+        batch(self.src, self.data)
+        doc = parse_source(next((self.data / "sources").iterdir()).read_bytes())
+        pic = next(b for b in doc["blocks"] if "assetId" in b)
+        pic["sha256"] = "0" * 64
+        with self.assertRaisesRegex(ValueError, "differs from the index"):
+            verify_source(doc, self.src)
+        doc["docSha256"] = "1" * 64
+        with self.assertRaisesRegex(ValueError, "DOCX checksum mismatch"):
+            verify_source(doc, self.src)
+
     def test_roundtrip(self):
         batch(self.src, self.data)
         batch(self.src, self.data)
@@ -191,6 +203,7 @@ class Tests(unittest.TestCase):
             key = Path(wiki.search("采样")[0]).stem
             self.assertEqual(wiki.source_keys(), [key])
             doctor()
+            doctor(key, source=self.root / parse_source(server.src.read_bytes())["source"])
             with self.assertRaisesRegex(ValueError, "image block"):
                 doctor(key, 1)
             bundle(self.root / "absent", key, self.root / "materials", [1, 2, 3, 4], True)
@@ -203,6 +216,8 @@ class Tests(unittest.TestCase):
                 self.assertEqual(len(Document(out).inline_shapes), 1)
             self.assertEqual(server.uploads, 1)
             server.png += b"changed"
+            with self.assertRaisesRegex(ValueError, "checksum mismatch"):
+                doctor(key, source=self.root / parse_source(server.src.read_bytes())["source"])
             with self.assertRaisesRegex(ValueError, "checksum mismatch"):
                 doctor(key, 4)
             server.src.write_bytes(server.src.read_bytes() + b"changed")
