@@ -6,7 +6,9 @@
 
 ## 一张图如何从原文进入新方案
 
-![上排为入库流程，从 DOCX 提取内容，将原图存入 Immich 并把编号写入 Wiki。下排为取用流程，从 Wiki 选材，按编号取图，交给智能体组装。](docs/knowledge-flow.svg)
+<p align="center">
+  <img src="docs/knowledge-flow.svg" alt="技术方案分为文字表格、章节位置和图片三路处理。Immich 返回图片编号，与原文位置组成索引并发布到 Wiki。Codex 检索后通过 MCP 取回原图，组装图文方案。" width="660">
+</p>
 
 **例如，售前要在方案中引用一张 CPU 监控曲线图。**
 

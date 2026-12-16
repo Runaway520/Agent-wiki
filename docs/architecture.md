@@ -16,7 +16,9 @@
 
 ## 二、团队如何分配读写权限
 
-![管理员通过挂载目录或 SFTP 发布 Wiki 索引，通过上传专用 MCP 存图。业务端通过 Wiki API 和只读 MCP 取材。](team-access.svg)
+<p align="center">
+  <img src="team-access.svg" alt="管理员通过挂载目录或 SFTP 发布 Wiki 索引，通过上传专用 MCP 存图。业务端通过 Wiki API 和只读 MCP 取材。" width="660">
+</p>
 
 管理员先把原图上传到 Immich，拿到图片编号后再发布 Wiki 索引。业务端按相反的顺序读取，先查 Wiki，再按编号取图。取回的正文、表格和图片放入本次任务的独立目录，供智能体组装和人工验收。详见[图文入库与取用流程](knowledge-flow.svg)。
 
