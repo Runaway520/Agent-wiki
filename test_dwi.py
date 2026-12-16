@@ -85,6 +85,15 @@ class Handler(BaseHTTPRequestHandler):
 
 
 class Tests(unittest.TestCase):
+    def test_source_keys(self):
+        key = "dwi-" + "a" * 64
+        leaf = {"path": "raw/sources/" + key + ".md"}
+        wiki = Wiki.__new__(Wiki)
+        wiki.root = "/projects/test"
+        wiki.get = lambda path: {"tree": [{"children": [leaf, leaf,
+            {"path": "../" + leaf["path"]}, {"path": "raw/sources/unrelated.md"}]}]}
+        self.assertEqual(wiki.source_keys(), [key])
+
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)

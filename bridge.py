@@ -176,6 +176,22 @@ class Wiki:
         return [r["path"] for r in self.get(self.root + "/search",
                 {"query": text, "topK": 10})["results"]]
 
+    def source_keys(self):
+        tree = self.get(self.root + "/files?root=sources&recursive=true&maxFiles=10000")
+        def walk(node):
+            if isinstance(node, list):
+                for child in node:
+                    yield from walk(child)
+            elif isinstance(node, dict):
+                path = node.get("path")
+                if isinstance(path, str) and not node.get("isDir"):
+                    match = re.fullmatch(r"raw/sources/(dwi-[0-9a-f]{64})\.md", path)
+                    if match:
+                        yield match[1]
+                for name in ("files", "children", "tree"):
+                    yield from walk(node.get(name))
+        return sorted(set(walk(tree)))
+
     def read(self, path):
         if not re.fullmatch(r"raw/sources/dwi-[0-9a-f]{64}\.md", path):
             raise ValueError("Expected raw/sources/dwi-<64 hex>.md")

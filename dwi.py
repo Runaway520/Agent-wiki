@@ -237,8 +237,8 @@ def publish(root, dest):
         print("raw/sources/" + src.name)
 
 
-def check_wiki(key):
-    actual = Wiki().read("raw/sources/" + key + ".md")
+def check_wiki(key, wiki=None):
+    actual = (wiki or Wiki()).read("raw/sources/" + key + ".md")
     raw = actual.replace("\r\n", "\n").encode("utf8")
     if "dwi-" + sha(raw) != key:
         raise ValueError("Source mismatch or truncated Wiki response")
@@ -390,6 +390,10 @@ def main():
     for cmd in (p, q, r, i, b):
         cmd.add_argument("--data", type=Path, default=Path("data"))
     sub.add_parser("search").add_argument("query")
+    catalog = sub.add_parser("catalog", help="List raw index keys or scan a bounded set by keyword")
+    catalog.add_argument("keyword", nargs="?")
+    catalog.add_argument("--limit", type=int, default=20)
+    catalog.add_argument("--offset", type=int, default=0)
     sub.add_parser("rescan")
     a = cli.parse_args()
     if a.action == "import":
@@ -404,6 +408,21 @@ def main():
         d = check_wiki(a.key) if a.wiki else load_index(a.data, a.key)
         for n, block in excerpts(d["blocks"], a.find, a.context):
             print(n, dump(block))
+    elif a.action == "catalog":
+        if not 1 <= a.limit <= 100 or a.offset < 0:
+            raise ValueError("Expected limit 1..100 and non-negative offset")
+        wiki = Wiki()
+        keys = wiki.source_keys()
+        for key in keys[a.offset:a.offset + a.limit]:
+            if not a.keyword:
+                print(key)
+                continue
+            doc = check_wiki(key, wiki)
+            hits = [n for n, _ in excerpts(doc["blocks"], a.keyword, 0)]
+            if hits or a.keyword.casefold() in doc["source"].casefold():
+                print(key, dump(doc["source"]), "blocks", *hits)
+        print("Listed keys:", len(keys), "next offset:",
+              min(len(keys), a.offset + a.limit), file=sys.stderr)
     elif a.action == "search":
         for path in Wiki().search(a.query):
             print(path)
