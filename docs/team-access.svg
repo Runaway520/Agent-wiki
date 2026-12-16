@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="415" viewBox="0 0 800 415" role="img" font-family="Segoe UI, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title>团队读写权限与服务入口</title><desc>按服务区分管理员写入方式和业务端只读方式。</desc>
+<rect x="1" y="1" width="798" height="413" rx="18" fill="#f5f9ff" stroke="#c9ddf4"/>
+<text x="25" y="43" font-size="23" font-weight="700" fill="#112e53" text-anchor="start">团队如何访问两套服务</text>
+<text x="25" y="77" font-size="16" font-weight="400" fill="#385573" text-anchor="start">同一权限范围共用一套资料。管理员负责发布，业务端只读取获准的内容。</text>
+<rect x="24" y="102" width="752" height="282" rx="12" fill="white" stroke="#c9ddf4"/>
+<rect x="24" y="102" width="752" height="52" rx="10" fill="#103765" stroke="none"/>
+<rect x="24" y="134" width="752" height="20" rx="0" fill="#103765" stroke="none"/>
+<text x="44" y="136" font-size="18" font-weight="700" fill="white" text-anchor="start">服务与内容</text>
+<text x="253" y="136" font-size="18" font-weight="700" fill="white" text-anchor="start">管理员写入</text>
+<text x="525" y="136" font-size="18" font-weight="700" fill="white" text-anchor="start">业务端读取</text>
+<path d="M230 155V383M502 155V383M25 269H775" fill="none" stroke="#c9ddf4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="44" y="202" font-size="18" font-weight="700" fill="#125dc9" text-anchor="start">LLM Wiki</text>
+<text x="44" y="234" font-size="16" font-weight="400" fill="#385573" text-anchor="start">正文、表格、图片索引</text>
+<text x="253" y="202" font-size="18" font-weight="700" fill="#112e53" text-anchor="start">挂载目录或 SFTP</text>
+<text x="253" y="234" font-size="16" font-weight="400" fill="#385573" text-anchor="start">发布到 raw/sources</text>
+<text x="525" y="202" font-size="18" font-weight="700" fill="#112e53" text-anchor="start">Wiki API</text>
+<text x="525" y="234" font-size="16" font-weight="400" fill="#385573" text-anchor="start">检索文章并读取原始索引</text>
+<text x="44" y="317" font-size="18" font-weight="700" fill="#125dc9" text-anchor="start">Immich</text>
+<text x="44" y="349" font-size="16" font-weight="400" fill="#385573" text-anchor="start">图片原件</text>
+<text x="253" y="317" font-size="18" font-weight="700" fill="#112e53" text-anchor="start">上传专用 MCP</text>
+<text x="253" y="349" font-size="16" font-weight="400" fill="#385573" text-anchor="start">上传图片并获取编号</text>
+<text x="525" y="317" font-size="18" font-weight="700" fill="#112e53" text-anchor="start">只读 MCP</text>
+<text x="525" y="349" font-size="16" font-weight="400" fill="#385573" text-anchor="start">按编号取图并核对摘要</text>
+</svg>

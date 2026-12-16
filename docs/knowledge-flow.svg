@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="513" viewBox="0 0 800 513" role="img" font-family="Segoe UI, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title>企业图文知识库的入库与取用</title><desc>上排从左到右展示文档解析、原图上传和索引发布。下排从左到右展示知识检索、原图下载和材料组装。</desc>
+<rect x="1" y="1" width="798" height="511" rx="18" fill="#f5f9ff" stroke="#c9ddf4"/>
+<rect x="24" y="22" width="38" height="29" rx="8" fill="#125dc9" stroke="none"/>
+<text x="43" y="43" font-size="16" font-weight="700" fill="white" text-anchor="middle">01</text>
+<text x="74" y="44" font-size="21" font-weight="700" fill="#112e53" text-anchor="start">把资料存入知识库</text>
+<text x="776" y="43" font-size="16" font-weight="400" fill="#385573" text-anchor="end">资料管理员  /  写入</text>
+<rect x="24" y="68" width="230" height="135" rx="12" fill="white" stroke="#c9ddf4"/>
+<rect x="39" y="84" width="39" height="39" rx="10" fill="#e9f3ff" stroke="none"/>
+<g transform="translate(46 91)"><path d="M5 2H15L21 8V23H5Z M15 2V8H21 M9 12H17 M9 16H15" fill="none" stroke="#125dc9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g><text x="88" y="111" font-size="19" font-weight="700" fill="#112e53" text-anchor="start">解析 DOCX</text>
+<text x="40" y="154" font-size="16" font-weight="400" fill="#385573" text-anchor="start">提取正文、表格和图片</text>
+<text x="40" y="179" font-size="16" font-weight="400" fill="#385573" text-anchor="start">保留章节与原始位置</text>
+<path d="M261 136h16m-6 -6l6 6 -6 6" fill="none" stroke="#125dc9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="285" y="68" width="230" height="135" rx="12" fill="white" stroke="#c9ddf4"/>
+<rect x="300" y="84" width="39" height="39" rx="10" fill="#e9f3ff" stroke="none"/>
+<g transform="translate(307 91)"><path d="M2 4H22V21H2Z M2 18L8 11L14 17L18 13L22 17 M18 8a2 2 0 1 0 0 .1" fill="none" stroke="#125dc9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g><text x="349" y="111" font-size="19" font-weight="700" fill="#112e53" text-anchor="start">Immich 存原图</text>
+<text x="301" y="154" font-size="16" font-weight="400" fill="#385573" text-anchor="start">按内容去重，上传原图</text>
+<text x="301" y="179" font-size="16" font-weight="400" fill="#385573" text-anchor="start">取得图片编号 assetId</text>
+<path d="M522 136h16m-6 -6l6 6 -6 6" fill="none" stroke="#125dc9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="546" y="68" width="230" height="135" rx="12" fill="white" stroke="#c9ddf4"/>
+<rect x="561" y="84" width="39" height="39" rx="10" fill="#e9f3ff" stroke="none"/>
+<g transform="translate(568 91)"><path d="M12 6Q7 2 1 4V20Q7 18 12 22Q17 18 23 20V4Q17 2 12 6V22" fill="none" stroke="#125dc9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g><text x="610" y="111" font-size="19" font-weight="700" fill="#112e53" text-anchor="start">写入 LLM Wiki</text>
+<text x="562" y="154" font-size="16" font-weight="400" fill="#385573" text-anchor="start">保存正文和表格</text>
+<text x="562" y="179" font-size="16" font-weight="400" fill="#385573" text-anchor="start">在配图处记录编号和摘要</text>
+<rect x="24" y="223" width="752" height="64" rx="11" fill="#103765" stroke="none"/>
+<g transform="translate(45 242)"><path d="M9 16L16 9 M11 7L14 4A6 6 0 0 1 22 12L18 16 M14 18L11 21A6 6 0 0 1 3 13L7 9" fill="none" stroke="#85cbff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g><text x="83" y="262" font-size="18" font-weight="700" fill="#fff" text-anchor="start">图文关联</text>
+<path d="M180 240v30" fill="none" stroke="#52749a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="203" y="262" font-size="17" font-weight="400" fill="#fff" text-anchor="start">用图片编号找到原图，用 SHA-256 摘要核对文件内容。</text>
+<rect x="24" y="309" width="38" height="29" rx="8" fill="#125dc9" stroke="none"/>
+<text x="43" y="330" font-size="16" font-weight="700" fill="white" text-anchor="middle">02</text>
+<text x="74" y="331" font-size="21" font-weight="700" fill="#112e53" text-anchor="start">按任务取材并生成材料</text>
+<text x="776" y="330" font-size="16" font-weight="400" fill="#385573" text-anchor="end">业务人员  /  只读取材</text>
+<rect x="24" y="355" width="230" height="135" rx="12" fill="white" stroke="#c9ddf4"/>
+<rect x="39" y="371" width="39" height="39" rx="10" fill="#e9f3ff" stroke="none"/>
+<g transform="translate(46 378)"><path d="M18 10a8 8 0 1 0 0 .1 M16 16L23 23" fill="none" stroke="#125dc9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g><text x="88" y="398" font-size="19" font-weight="700" fill="#112e53" text-anchor="start">检索 LLM Wiki</text>
+<text x="40" y="441" font-size="16" font-weight="400" fill="#385573" text-anchor="start">按主题查找对应版本</text>
+<text x="40" y="466" font-size="16" font-weight="400" fill="#385573" text-anchor="start">选出段落、表格和图片编号</text>
+<path d="M261 423h16m-6 -6l6 6 -6 6" fill="none" stroke="#125dc9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="285" y="355" width="230" height="135" rx="12" fill="white" stroke="#c9ddf4"/>
+<rect x="300" y="371" width="39" height="39" rx="10" fill="#e9f3ff" stroke="none"/>
+<g transform="translate(307 378)"><path d="M12 2V16M6 10L12 16L18 10 M3 16V22H21V16" fill="none" stroke="#125dc9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g><text x="349" y="398" font-size="19" font-weight="700" fill="#112e53" text-anchor="start">取回原图</text>
+<text x="301" y="441" font-size="16" font-weight="400" fill="#385573" text-anchor="start">通过 Immich MCP 按编号</text>
+<text x="301" y="466" font-size="16" font-weight="400" fill="#385573" text-anchor="start">获取原图并校验摘要</text>
+<path d="M522 423h16m-6 -6l6 6 -6 6" fill="none" stroke="#125dc9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="546" y="355" width="230" height="135" rx="12" fill="white" stroke="#c9ddf4"/>
+<rect x="561" y="371" width="39" height="39" rx="10" fill="#e9f3ff" stroke="none"/>
+<g transform="translate(568 378)"><path d="M2 5H22V19H2Z M8 23H16M12 19V23 M7 14L11 10L14 13L18 9" fill="none" stroke="#125dc9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g><text x="610" y="398" font-size="19" font-weight="700" fill="#112e53" text-anchor="start">智能体组装</text>
+<text x="562" y="441" font-size="16" font-weight="400" fill="#385573" text-anchor="start">按模板编排图文和表格</text>
+<text x="562" y="466" font-size="16" font-weight="400" fill="#385573" text-anchor="start">人工审核后交付</text>
+</svg>
