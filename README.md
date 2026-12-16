@@ -4,6 +4,14 @@
 
 [安装与实操](docs/field-guide.md) · [架构与权限](docs/architecture.md) · [智能体操作手册](AGENTS.md) · [团队部署](docs/deploy.md) · [下载交互指南](https://raw.githubusercontent.com/Runaway520/docx-wiki-immich/main/docs/index.html)
 
+## 知识库是怎样建起来的
+
+[LLM Wiki](https://github.com/nashsu/llm_wiki) 用大模型阅读原始资料，把分散在不同文档里的知识整理成相互关联的 Wiki 页面。团队可以按主题查找知识，再回到原文核对细节。
+
+本项目在这套流程中加入了**能找回原图的索引**。导入 DOCX 时，程序保留段落、表格和配图的先后顺序，把原图存入 Immich，再将图片编号（`assetId`）和文件摘要写入对应位置的 Markdown 索引，发布到 LLM Wiki。
+
+这样，智能体选中某一节内容后，就能按编号取回那一节的配图。同一份资料可以反复用于写方案、做课件或回答问题，无需每次重新拆解整份文档。
+
 ## 一张图如何从原文进入新方案
 
 <p align="center">
@@ -107,4 +115,8 @@ python dwi.py bundle "$KEY" materials --wiki --blocks 1 2 3 4
 
 本仓库使用 [MIT 许可证](LICENSE)。第三方软件、服务及用户资料各自遵循原许可。请阅读[数据安全说明](SECURITY.md)。
 
-上游项目与文档　[LLM Wiki](https://github.com/nashsu/llm_wiki) · [Immich](https://docs.immich.app/install/docker-compose/) · [ImmichMCP](https://github.com/barryw/ImmichMCP) · [Codex MCP](https://developers.openai.com/codex/mcp/) · [python-docx](https://python-docx.readthedocs.io/)
+## 致谢与引用
+
+特别感谢 [nashsu/llm_wiki](https://github.com/nashsu/llm_wiki) 的作者和贡献者开源 LLM Wiki。本项目借鉴了其将原始资料整理为结构化 Wiki 的思路，并通过 LLM Wiki 的 HTTP API 检索知识、读取原始索引。DOCX 图文关联、Immich 原图取用和素材包导出由本仓库的工具完成。
+
+[LLM Wiki 中文说明](https://github.com/nashsu/llm_wiki/blob/main/README_CN.md) · [Immich](https://docs.immich.app/install/docker-compose/) · [ImmichMCP](https://github.com/barryw/ImmichMCP) · [Codex MCP](https://developers.openai.com/codex/mcp/) · [python-docx](https://python-docx.readthedocs.io/)
