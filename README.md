@@ -1,7 +1,8 @@
-![企业私有知识库 · 让 AI 按企业规则回答](docs/screenshots/overview.png)
+[![企业私有知识库 · 让 AI 按企业规则回答](docs/screenshots/overview.png)](https://runaway520.github.io/docx-wiki-immich/)
 
 <p align="center">
-  <a href="https://github.com/Runaway520/docx-wiki-immich/raw/refs/heads/main/docs/index.html"><strong>下载单页 HTML 交互指南</strong></a>　·　
+  <a href="https://runaway520.github.io/docx-wiki-immich/"><strong>在线浏览交互指南 ↗</strong></a>　·　
+  <a href="https://github.com/Runaway520/docx-wiki-immich/raw/refs/heads/main/docs/index.html">下载离线 HTML</a>　·　
   <a href="#agent-快速接入">Agent 快速接入</a>　·　
   <a href="docs/deploy.md">私有化部署</a>　·　
   <a href="docs/knowledge.md">知识建设指南</a>
@@ -9,17 +10,17 @@
 
 **大模型提供通用能力，知识库让 Agent 依据企业的制度、数据和经验回答问题。**
 
-> 双击下载的 `index.html` 即可离线体验。若显示源码，请在[文件页](docs/index.html)选择 **Download raw file**。
+> 点击封面打开在线指南，点击下方截图直达对应章节。离线使用时，下载 `index.html` 后双击打开。
 
 ## 为什么要建设企业私有知识库
 
-[![怎样用企业知识库写 IDC 机房方案，从提出需求到核对图文出处](docs/screenshots/decision.png)](examples/idc/checks.md)
+[![怎样用企业知识库写 IDC 机房方案，从提出需求到核对图文出处](docs/screenshots/decision.png)](https://runaway520.github.io/docx-wiki-immich/#why)
 
 **[复制示例提示词](examples/idc/checks.md)**　｜　**[接入企业知识库](docs/reader.md)**
 
 ## 同一套方法可以用在哪里
 
-![十二个业务场景，示例为数据分析：核对统计口径，解释两份报表的活跃客户数差异](docs/screenshots/scenarios.png)
+[![十二个业务场景，示例为数据分析：核对统计口径，解释两份报表的活跃客户数差异](docs/screenshots/scenarios.png)](https://runaway520.github.io/docx-wiki-immich/#scenes)
 
 <details>
 <summary>展开 12 个场景的资料清单与任务示例</summary>
@@ -54,7 +55,7 @@
 
 ## Agent 快速接入
 
-![从本地合成样例到企业只读查询，选择 Windows、Linux、macOS 或 AI Agent 安装](docs/screenshots/agent.png)
+[![从本地合成样例到企业只读查询，选择 Windows、Linux、macOS 或 AI Agent 安装](docs/screenshots/agent.png)](https://runaway520.github.io/docx-wiki-immich/#practice)
 
 **[统一维护人员 · 入库与交接](docs/field-guide.md)**　｜　**[知识库使用人员 · 只读查询](docs/reader.md)**　｜　**[Codex Skill](.agents/skills/enterprise-wiki/SKILL.md)**
 
@@ -124,7 +125,7 @@ python dwi.py doctor "$KEY" --image "$N"
 
 ## 从原始资料到交付物
 
-![图文组装演示：从原文选出标题、说明、表格和图，重组成 Word 样章](docs/screenshots/workflow.png)
+[![图文组装演示：从原文选出标题、说明、表格和图，重组成 Word 样章](docs/screenshots/workflow.png)](https://runaway520.github.io/docx-wiki-immich/#flow)
 
 **LLM Wiki** 存原文与索引，**Immich** 存原图，**Agent** 按需取材。当前工具可导入 DOCX，导出素材包和 Word 样章。
 
