@@ -15,8 +15,8 @@
 客户端无需显卡、Docker 或本地大模型。Windows 可从 GitHub 下载 ZIP 并解压，或运行下列命令。已有代码时进入包含 install.py 的目录直接安装。
 
 ```powershell
-git clone https://github.com/Runaway520/docx-wiki-immich.git
-cd docx-wiki-immich
+git clone https://github.com/Runaway520/Agent-wiki.git
+cd Agent-wiki
 python --version
 python install.py
 $py = '.\.venv\Scripts\python.exe'

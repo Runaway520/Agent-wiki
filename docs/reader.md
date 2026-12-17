@@ -13,8 +13,8 @@
 要求 Git、Python 3.10+、pip 和 venv。先检查代码和安装脚本。Windows PowerShell 示例：
 
 ```powershell
-git clone https://github.com/Runaway520/docx-wiki-immich.git
-cd docx-wiki-immich
+git clone https://github.com/Runaway520/Agent-wiki.git
+cd Agent-wiki
 python install.py
 $py = '.\.venv\Scripts\python.exe'
 & $py dwi.py doctor --help

@@ -1,12 +1,14 @@
-[![企业私有知识库 · 让 AI 按企业规则回答](docs/screenshots/overview.png)](https://runaway520.github.io/docx-wiki-immich/)
+[![Agent-Wiki 企业私有知识库 · 让 AI 按企业规则回答](docs/screenshots/overview.png)](https://runaway520.github.io/Agent-wiki/)
 
 <p align="center">
-  <a href="https://runaway520.github.io/docx-wiki-immich/"><strong>在线浏览交互指南 ↗</strong></a>　·　
-  <a href="https://github.com/Runaway520/docx-wiki-immich/raw/refs/heads/main/docs/index.html">下载离线 HTML</a>　·　
+  <a href="https://runaway520.github.io/Agent-wiki/"><strong>在线浏览交互指南 ↗</strong></a>　·　
+  <a href="https://github.com/Runaway520/Agent-wiki/raw/refs/heads/main/docs/index.html">下载离线 HTML</a>　·　
   <a href="#agent-快速接入">Agent 快速接入</a>　·　
   <a href="docs/deploy.md">私有化部署</a>　·　
   <a href="docs/knowledge.md">知识建设指南</a>
 </p>
+
+**Agent-Wiki · 企业私有知识库**
 
 **大模型提供通用能力，知识库让 Agent 依据企业的制度、数据和经验回答问题。**
 
@@ -14,13 +16,13 @@
 
 ## 为什么要建设企业私有知识库
 
-[![怎样用企业知识库写 IDC 机房方案，从提出需求到核对图文出处](docs/screenshots/decision.png)](https://runaway520.github.io/docx-wiki-immich/#why)
+[![怎样用企业知识库写 IDC 机房方案，从提出需求到核对图文出处](docs/screenshots/decision.png)](https://runaway520.github.io/Agent-wiki/#why)
 
 **[复制示例提示词](examples/idc/checks.md)**　｜　**[接入企业知识库](docs/reader.md)**
 
 ## 同一套方法可以用在哪里
 
-[![十二个业务场景，示例为数据分析：核对统计口径，解释两份报表的活跃客户数差异](docs/screenshots/scenarios.png)](https://runaway520.github.io/docx-wiki-immich/#scenes)
+[![十二个业务场景，示例为数据分析：核对统计口径，解释两份报表的活跃客户数差异](docs/screenshots/scenarios.png)](https://runaway520.github.io/Agent-wiki/#scenes)
 
 <details>
 <summary>展开 12 个场景的资料清单与任务示例</summary>
@@ -55,7 +57,7 @@
 
 ## Agent 快速接入
 
-[![从本地合成样例到企业只读查询，选择 Windows、Linux、macOS 或 AI Agent 安装](docs/screenshots/agent.png)](https://runaway520.github.io/docx-wiki-immich/#practice)
+[![从本地合成样例到企业只读查询，选择 Windows、Linux、macOS 或 AI Agent 安装](docs/screenshots/agent.png)](https://runaway520.github.io/Agent-wiki/#practice)
 
 **[统一维护人员 · 入库与交接](docs/field-guide.md)**　｜　**[知识库使用人员 · 只读查询](docs/reader.md)**　｜　**[Codex Skill](.agents/skills/enterprise-wiki/SKILL.md)**
 
@@ -65,7 +67,7 @@
 把下面这段话交给有终端权限的 Agent，或直接使用后面的命令。
 
 ```text
-从 https://github.com/Runaway520/docx-wiki-immich.git 获取完整项目。
+从 https://github.com/Runaway520/Agent-wiki.git 获取完整项目。
 先阅读 AGENTS.md、SECURITY.md 和 install.py，在仓库根目录运行安装器。
 仅使用合成数据。检查这次运行生成的 materials/bundle.json 和 report.docx，
 报告表格数、原图数、重复导入结果及文件路径。不要上传资料或启动服务。
@@ -74,8 +76,8 @@
 准备 Git、Python 3.10+、venv 和 pip。首次安装需要访问软件包源。安装器在仓库内创建虚拟环境、安装依赖、运行测试并生成合成样例。
 
 ```bash
-git clone https://github.com/Runaway520/docx-wiki-immich.git
-cd docx-wiki-immich
+git clone https://github.com/Runaway520/Agent-wiki.git
+cd Agent-wiki
 python3 install.py
 ```
 
@@ -125,7 +127,7 @@ python dwi.py doctor "$KEY" --image "$N"
 
 ## 从原始资料到交付物
 
-[![图文组装演示：从原文选出标题、说明、表格和图，重组成 Word 样章](docs/screenshots/workflow.png)](https://runaway520.github.io/docx-wiki-immich/#flow)
+[![图文组装演示：从原文选出标题、说明、表格和图，重组成 Word 样章](docs/screenshots/workflow.png)](https://runaway520.github.io/Agent-wiki/#flow)
 
 **LLM Wiki** 存原文与索引，**Immich** 存原图，**Agent** 按需取材。当前工具可导入 DOCX，导出素材包和 Word 样章。
 

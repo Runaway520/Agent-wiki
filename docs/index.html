@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="理解通用大模型如何结合企业依据回答业务问题。以 IDC 机房建设为例，按客户需求匹配产品与服务，查看技术方案和十二个业务场景。">
-<title>企业私有知识库 · 从通用模型到企业专有能力</title>
+<title>Agent-Wiki · 企业私有知识库</title>
 <style>
 :root{--blue:#145df2;--deep:#103276;--ink:#0c2144;--gray:#526683;--line:#dae6f8;--pale:#f4f8ff;--mono:Consolas,"SFMono-Regular",monospace;--sans:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
 *{box-sizing:border-box}
@@ -225,9 +225,9 @@ pre{font-size:13px;padding:14px}.docs{font-size:14px;gap:13px}.sectionhead{gap:1
 <div class="wrap">
 <a class="brand" href="#top" aria-label="图文知识库首页">
 <svg viewBox="0 0 40 42" aria-hidden="true"><path fill="#0d56e7" d="m2 24 18 9 18-9v6L20 40 2 30Z"/><path fill="#3c92ff" d="m2 15 18 9 18-9v6L20 31 2 21Z"/><path fill="#125ff3" d="M20 2 39 12 20 22 1 12Z"/><path fill="#73beff" d="M20 2 39 12 20 12 1 12Z"/><path fill="#fff" d="m20 8 8 4-8 4-8-4Z"/></svg>
-企业私有知识库</a>
+Agent-Wiki</a>
 <nav id="nav" aria-label="页面目录"><a href="#why" class="active">建设原因</a><a href="#scenes">作用与场景</a><a href="#practice">Agent 接入</a><a href="#team">岗位实操</a><a href="#concept">架构原理</a><a href="#flow">流程演示</a></nav>
-<a class="github" href="https://github.com/Runaway520/docx-wiki-immich" target="_blank" rel="noopener"><svg class="icon"><use href="#github"/></svg>GitHub<svg class="icon"><use href="#arrow"/></svg></a>
+<a class="github" href="https://github.com/Runaway520/Agent-wiki" target="_blank" rel="noopener"><svg class="icon"><use href="#github"/></svg>GitHub<svg class="icon"><use href="#arrow"/></svg></a>
 <button class="menu" aria-label="展开或收起目录" aria-controls="nav" aria-expanded="false"><svg class="icon"><use href="#menu"/></svg></button>
 </div></header>
 <main>
@@ -312,7 +312,7 @@ pre{font-size:13px;padding:14px}.docs{font-size:14px;gap:13px}.sectionhead{gap:1
 <pre class="cmd prompt" data-label="发给 Codex 的提示词">$enterprise-wiki 客户计划新建 IDC 机房，希望集中查看设备状态，异常时通知值班员。
 请根据知识库中的产品和服务资料写一页方案，配一张获准使用的相关原图。
 另列资料出处和待确认项。没有合适的原图就标明缺图。</pre>
-<div class="docs"><a href="#practice">查看接入步骤 ↓</a><a href="https://github.com/Runaway520/docx-wiki-immich/blob/main/examples/idc/checks.md" target="_blank" rel="noopener">用仓库示例试写 ↗</a></div>
+<div class="docs"><a href="#practice">查看接入步骤 ↓</a><a href="https://github.com/Runaway520/Agent-wiki/blob/main/examples/idc/checks.md" target="_blank" rel="noopener">用仓库示例试写 ↗</a></div>
 </div></section>
 <section id="scenes" class="area pale"><div class="wrap">
 <div class="label">企业价值与应用场景</div><h2>让不同岗位从同一份依据出发</h2>
@@ -321,7 +321,7 @@ pre{font-size:13px;padding:14px}.docs{font-size:14px;gap:13px}.sectionhead{gap:1
 <div class="bizbody" aria-live="polite"><div><h3 id="question"></h3><p><b>所需资料</b><span id="input"></span></p><p id="action"></p><p><b>审核重点</b><span id="review"></span></p></div><div class="proof"><p>建议交付物</p><strong id="outcome"></strong><hr><p>试点观察指标</p><strong id="metric"></strong></div></div>
 <p id="proofline">这些是试点建议。实时数据、审批进度和业务操作需要独立的系统访问权限，以上示例没有调用真实业务系统。</p>
 <div id="value"><div class="valuegrid"><div><div class="label">从内容回到原始证据</div><h2>怎样确认配图用对了？</h2><p>维护人员先选定有效版本。使用人员从 Wiki 找到对应段落，再按图片编号从 Immich 取回原图，核对图文是否匹配。</p></div>
-<div class="facts"><div class="label">交付前核对三项</div><div class="stats"><div><strong>01</strong><span>原文版本</span></div><div><strong>02</strong><span>图片内容</span></div><div><strong>03</strong><span>使用授权</span></div></div><p>找不到对应原图时，标记缺图并请维护人员核查。<a href="https://github.com/Runaway520/docx-wiki-immich/blob/main/docs/field-guide.md" target="_blank" rel="noopener">查看核对步骤 ↗</a></p></div></div>
+<div class="facts"><div class="label">交付前核对三项</div><div class="stats"><div><strong>01</strong><span>原文版本</span></div><div><strong>02</strong><span>图片内容</span></div><div><strong>03</strong><span>使用授权</span></div></div><p>找不到对应原图时，标记缺图并请维护人员核查。<a href="https://github.com/Runaway520/Agent-wiki/blob/main/docs/field-guide.md" target="_blank" rel="noopener">查看核对步骤 ↗</a></p></div></div>
 <details><summary>企业怎样评估自己的试点？</summary><p>建议用同一组资料分别做一份员工指引和一套培训讲义。对比原流程与知识库流程的取材时间、审核返工工时和模型费用。抽查每项参数能否定位原文，每张图是否符合版本。首次整理资料的成本与日常使用成本分开记录。</p></details>
 <details><summary>私有化部署后，资料会离开内网吗？</summary><p>仅将 Wiki 和图库部署在内网还无法保证数据不出域。应核查编译、模型推理、智能体、导出文件和日志的去向。对有保密要求的资料，只使用获准环境。统一身份、审批、审计与跨项目隔离需要企业另行落实和验证。</p></details>
 </div></div></section>
@@ -332,8 +332,8 @@ pre{font-size:13px;padding:14px}.docs{font-size:14px;gap:13px}.sectionhead{gap:1
 <div class="split"><div class="codearea">
 <div class="tabs" role="group" aria-label="选择安装方式"><button aria-pressed="true">Windows</button><button aria-pressed="false">Linux / macOS</button><button aria-pressed="false">AI Agent</button></div>
 <p id="hint">准备 Git 和 Python 3.10 或更高版本，打开 PowerShell，在存放项目的目录执行以下命令。</p>
-<div class="codebox"><div class="codebar"><span id="shell">PowerShell</span><button class="copy">复制</button></div><pre id="quick">git clone https://github.com/Runaway520/docx-wiki-immich.git
-cd docx-wiki-immich
+<div class="codebox"><div class="codebar"><span id="shell">PowerShell</span><button class="copy">复制</button></div><pre id="quick">git clone https://github.com/Runaway520/Agent-wiki.git
+cd Agent-wiki
 py -3 install.py</pre></div>
 <p id="extra">若系统没有 py 命令，把最后一行换成 python install.py。安装器会在项目目录创建虚拟环境并运行测试。</p>
 </div>
@@ -348,16 +348,16 @@ py -3 install.py</pre></div>
 </div></div>
 <div id="quick-ask"><h3>连接后，给 Agent 一项明确的任务</h3><p>在 Codex 中打开包含项目 Skill 的完整仓库。确认只读权限和可用项目后，将主题替换为自己库中的内容。</p>
 <pre class="cmd prompt" data-label="Codex">$enterprise-wiki 检查 Wiki，检索“新员工入职”。先确认生效日期和适用地区，再整理首周事项并注明出处。只在必要时取用对应图片，缺失的规定单独列出，不代为提交申请。</pre>
-<p>使用其他 Agent 时，可以按授权执行相同的本地命令或读取素材包。<a href="https://github.com/Runaway520/docx-wiki-immich/blob/main/docs/reader.md" target="_blank" rel="noopener">查看只读配置与故障排查</a></p></div>
+<p>使用其他 Agent 时，可以按授权执行相同的本地命令或读取素材包。<a href="https://github.com/Runaway520/Agent-wiki/blob/main/docs/reader.md" target="_blank" rel="noopener">查看只读配置与故障排查</a></p></div>
 </div></section>
 <section class="area pale" id="team"><div class="wrap">
 <div class="sectionhead"><div><div class="label">分工与权限</div><h2>按岗位接入企业知识库</h2>
 <p class="intro">先选择你的角色。两种角色共用客户端，分别使用写入和只读凭据。以下命令使用 Bash。</p></div>
-<a class="btn light" target="_blank" rel="noopener" href="https://github.com/Runaway520/docx-wiki-immich/blob/main/docs/deploy.md">Linux 部署指南 <svg class="icon"><use href="#arrow"/></svg></a></div>
+<a class="btn light" target="_blank" rel="noopener" href="https://github.com/Runaway520/Agent-wiki/blob/main/docs/deploy.md">Linux 部署指南 <svg class="icon"><use href="#arrow"/></svg></a></div>
 <div class="callout" style="background:white"><svg class="icon"><use href="#book"/></svg><p>请先准备带鉴权的 LLM Wiki 项目、Immich 图库及分开的上传和只读 MCP 入口。下方使用本机回环地址作为示例。真实地址和权限由管理员提供，令牌通过私有环境变量注入。</p></div>
 <div class="persona" role="group" aria-label="选择岗位"><button aria-pressed="true">知识库统一维护人员</button><button aria-pressed="false">知识库使用人员</button></div>
 <div id="owner"><h3>维护人员 · 管理资料全周期</h3><p>使用指定项目的目录写权限和上传专用 MCP。审核原件、划分客户范围、发布有效版本。日常使用人员无需这两项写权限。</p>
-<p><a href="https://github.com/Runaway520/docx-wiki-immich/blob/main/docs/field-guide.md" target="_blank" rel="noopener">Windows、Linux 与 SSH 配置详解 ↗</a></p><div class="details">
+<p><a href="https://github.com/Runaway520/Agent-wiki/blob/main/docs/field-guide.md" target="_blank" rel="noopener">Windows、Linux 与 SSH 配置详解 ↗</a></p><div class="details">
 <details open><summary><em>01</em>导入机 · 先在本地检查资料</summary><div>
 <p>把允许处理的 DOCX 放入 <code>inbox</code> 目录。先核对预览目录下的章节、图表、文件名和客户信息。预检不会上传图片。</p>
 <pre class="cmd">source .venv/bin/activate
@@ -384,7 +384,7 @@ python dwi.py doctor "$KEY" --source "$SRC"</pre>
 <p>有配图的文档应依次出现 Index OK、Source OK 和 Immich OK。比对失败时先查原件版本和最后显示的块号，不使用相近图代替。</p></div></details>
 <details><summary><em>05</em>交接、更新与撤回</summary><p>向使用人员交接有效版本、允许用途、测试关键词、索引键和一张图片的块号。通过企业凭据系统单独分配只读权限。请对方在没有导入缓存的目录验收，确认能查原文、取原图且无法跨项目访问。</p><p>新版发布后更新有效清单。旧索引不会自动失效，撤回时同步检查派生文章、原图、缓存和导出副本。删除共用图片前核查其他引用。</p></details></div></div>
 <div id="reader" hidden><h3>使用人员 · 只读检索与取材</h3><p>向维护人员领取获准项目、有效版本、只读入口和测试关键词。无需原件目录或上传凭据。先在完整仓库根目录安装客户端，再向工具进程注入配置。</p>
-<p><a href="https://github.com/Runaway520/docx-wiki-immich/blob/main/docs/reader.md" target="_blank" rel="noopener">逐项配置 Wiki、Immich 和 Codex Skill ↗</a></p>
+<p><a href="https://github.com/Runaway520/Agent-wiki/blob/main/docs/reader.md" target="_blank" rel="noopener">逐项配置 Wiki、Immich 和 Codex Skill ↗</a></p>
 <div class="details"><details open><summary><em>01</em>核对只读配置和 Wiki 连接</summary><div><p>配置 LLM_WIKI_URL、LLM_WIKI_PROJECT、LLM_WIKI_API_TOKEN、IMMICH_MCP_URL 和 MCP_MODE。远程 HTTPS MCP 还需 IMAGE_WIKI_TOKEN。返回原图 URL 时另配 IMMICH_URL 和 IMMICH_API_KEY。客户端不会自动读取 .env.example。</p><pre class="cmd">source .venv/bin/activate
 python dwi.py doctor</pre><p>Wiki OK 表明项目可读。若看到 Image NOT checked，仍需在下一步验证图片。目录中没有索引时，请维护人员检查发布位置。</p></div></details><details><summary><em>02</em>读者电脑 · 取出跨格式素材包</summary><div>
 <p>在另一台装好工具的电脑上，配置同一 Wiki 的地址、项目 ID、鉴权令牌以及只读 MCP。这里假设本机 5050 已连接到只读端，采用内联原图模式。远程 HTTPS 入口还需 <code>IMAGE_WIKI_TOKEN</code>。</p>
@@ -472,16 +472,16 @@ python dwi.py doctor "$KEY" --image "$N"</pre><p>图片核验通过时显示 Imm
 </div><p class="under">这是流程示意，使用虚构数据，不连接外部服务。<a href="#" id="download" download="report.docx">下载示例 Word ↓</a></p>
 </div></section>
 <section class="area faq" id="faq"><div class="wrap split"><div><div class="label">常见问题</div><h2>使用前，再确认几件事</h2>
-<div class="docs"><a href="https://github.com/Runaway520/docx-wiki-immich/blob/main/docs/operations.md" target="_blank" rel="noopener">完整操作手册 <svg class="icon"><use href="#arrow"/></svg></a><a href="https://github.com/Runaway520/docx-wiki-immich/blob/main/AGENTS.md" target="_blank" rel="noopener">Agent 手册 <svg class="icon"><use href="#arrow"/></svg></a></div></div>
+<div class="docs"><a href="https://github.com/Runaway520/Agent-wiki/blob/main/docs/operations.md" target="_blank" rel="noopener">完整操作手册 <svg class="icon"><use href="#arrow"/></svg></a><a href="https://github.com/Runaway520/Agent-wiki/blob/main/AGENTS.md" target="_blank" rel="noopener">Agent 手册 <svg class="icon"><use href="#arrow"/></svg></a></div></div>
 <div class="details">
 <details><summary>每张图片都要交给 AI 识别吗？</summary><p>不用。导入程序直接读取 Word 中的图片和章节，按文件字节去重。解析、去重和校验不调用大模型。没有章节线索的图片需要另行审阅。Wiki 编译、向量检索和 AI 写作可能产生额外费用。</p></details>
 <details><summary>只有 Python，没有服务器，能用到哪一步？</summary><p>可以在本机完成预检、提取图片、查询索引和重组 Word。使用预检目录的文件名作为 KEY，运行 <code>inspect</code> 、<code>bundle</code> 和 <code>report</code> 时去掉 <code>--wiki</code>，加上 <code>--data ./work/preview</code>。跨电脑检索和按 ID 下载原图才需要共享服务。</p></details>
 <details><summary>为什么能搜到文字，却没有对应的图？</summary><p>先看原始 Markdown 源文件中是否保存了真实的 assetId。编译后的页面可能会省略它。再核对图库账号、下载权限和版本。若返回的是 URL，需要另配获准的 Immich 地址及只读密钥。不要用相似截图替换缺失原图。</p></details>
 <details><summary>可以完整还原复杂的 Word 排版吗？</summary><p>目前提取常规正文、内置标题、简单表格和嵌入的 PNG、JPEG。浮动位置、合并单元格、页眉页脚、文本框和修订等可能无法保留。单个 DOCX 上限 128 MiB，单图上限 16 MiB，网关还可能有更低的限制。</p></details>
-<details><summary>生成的样章可以直接用于投标吗？</summary><p>样章用于继续编辑。交付前应核对产品版本、参数依据、图片授权和脱敏情况，并逐页检查版式。历史截图只说明当时显示的内容。参阅<a href="https://github.com/Runaway520/docx-wiki-immich/blob/main/docs/evidence.md" target="_blank" rel="noopener">方案编写与核查表</a>。</p></details>
+<details><summary>生成的样章可以直接用于投标吗？</summary><p>样章用于继续编辑。交付前应核对产品版本、参数依据、图片授权和脱敏情况，并逐页检查版式。历史截图只说明当时显示的内容。参阅<a href="https://github.com/Runaway520/Agent-wiki/blob/main/docs/evidence.md" target="_blank" rel="noopener">方案编写与核查表</a>。</p></details>
 </div></div></section>
 </main>
-<footer><div class="wrap"><span>企业私有知识库　·　致谢 <a href="https://github.com/nashsu/llm_wiki">LLM Wiki</a>、<a href="https://github.com/immich-app/immich">Immich</a> 与 <a href="https://github.com/barryw/ImmichMCP">ImmichMCP</a></span><div class="row"><a href="https://github.com/Runaway520/docx-wiki-immich" target="_blank" rel="noopener"><svg class="icon"><use href="#github"/></svg>项目源码</a><a href="#top">回到顶部 ↑</a></div></div></footer>
+<footer><div class="wrap"><span>Agent-Wiki　·　致谢 <a href="https://github.com/nashsu/llm_wiki">LLM Wiki</a>、<a href="https://github.com/immich-app/immich">Immich</a> 与 <a href="https://github.com/barryw/ImmichMCP">ImmichMCP</a></span><div class="row"><a href="https://github.com/Runaway520/Agent-wiki" target="_blank" rel="noopener"><svg class="icon"><use href="#github"/></svg>项目源码</a><a href="#top">回到顶部 ↑</a></div></div></footer>
 <div role="status" id="toast" hidden></div>
 <script>
 const $=selector=>document.querySelector(selector);
@@ -542,10 +542,10 @@ $('#useLink').onclick=()=>role(1);
 $('#maintainLink').onclick=()=>role(0);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
 show(0);
-const repo='https://github.com/Runaway520/docx-wiki-immich';
+const repo='https://github.com/Runaway520/Agent-wiki';
 const commands=[
-['PowerShell','准备 Git 和 Python 3.10 或更高版本，打开 PowerShell，在存放项目的目录执行以下命令。','git clone '+repo+'.git\ncd docx-wiki-immich\npy -3 install.py','若系统没有 py 命令，把最后一行换成 python install.py。安装器会在项目目录创建虚拟环境并运行测试。'],
-['Bash','准备 Git、Python 3.10 或更高版本、venv 和 pip。在希望存放项目的目录打开终端。','git clone '+repo+'.git\ncd docx-wiki-immich\npython3 install.py','安装器在 .venv 中安装依赖。再次体验可在项目根目录执行 .venv/bin/python demo.py。'],
+['PowerShell','准备 Git 和 Python 3.10 或更高版本，打开 PowerShell，在存放项目的目录执行以下命令。','git clone '+repo+'.git\ncd Agent-wiki\npy -3 install.py','若系统没有 py 命令，把最后一行换成 python install.py。安装器会在项目目录创建虚拟环境并运行测试。'],
+['Bash','准备 Git、Python 3.10 或更高版本、venv 和 pip。在希望存放项目的目录打开终端。','git clone '+repo+'.git\ncd Agent-wiki\npython3 install.py','安装器在 .venv 中安装依赖。再次体验可在项目根目录执行 .venv/bin/python demo.py。'],
 ['AI Agent','把这段任务说明复制给 Codex 或其他能在本机运行命令的 Agent。','请从 '+repo+' 获取项目，阅读 AGENTS.md、SECURITY.md 和 install.py，检查 Python 版本，在项目虚拟环境里安装依赖并运行单元测试和本地示例。请报告测试结果、生成的 report.docx 路径及图表数量。只跑合成样例，不启动服务器、不上传真实资料，不读取或输出密钥。最后列出接入团队服务所需的配置。','请确认 Agent 有权在你的项目目录创建虚拟环境和下载依赖。真实服务部署与本地测试分开进行。']
 ];
 all('.tabs button').forEach((b,i)=>b.onclick=()=>{

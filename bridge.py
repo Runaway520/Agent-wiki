@@ -139,7 +139,7 @@ def session(upload=False):
     m = MCP(upload)
     try:
         init = m.rpc("initialize", {"protocolVersion": "2025-03-26", "capabilities": {},
-                                    "clientInfo": {"name": "docx-wiki-immich", "version": "0.1.0"}})
+                                    "clientInfo": {"name": "Agent-wiki", "version": "0.1.0"}})
         m.headers["MCP-Protocol-Version"] = init["protocolVersion"]
         m.rpc("notifications/initialized", {}, True)
         if os.getenv("MCP_MODE", "static") == "gateway":
