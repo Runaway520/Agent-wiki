@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="660" height="907" viewBox="0 0 660 907" role="img" font-family="Segoe UI, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
-<title>技术方案入库、图文关联与智能体取材</title>
+<title>企业资料入库、图文关联与智能体取材</title>
 <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto" markerUnits="userSpaceOnUse"><path d="M2 1 L9 5 L2 9" fill="none" stroke="#92999e" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
 <rect width="660" height="907" fill="white"/>
 <rect x="211" y="18" width="214" height="58" rx="16" fill="#e5f3ff" stroke="#d5dfe8" stroke-width="1.2"/>
-<text x="318" y="53" text-anchor="middle" font-size="17" font-weight="600" fill="#005cb8">批量导入技术方案</text>
+<text x="318" y="53" text-anchor="middle" font-size="17" font-weight="600" fill="#005cb8">导入获准的企业资料</text>
 <rect x="211" y="105" width="214" height="58" rx="16" fill="#e5f3ff" stroke="#d5dfe8" stroke-width="1.2"/>
 <text x="318" y="140" text-anchor="middle" font-size="17" font-weight="600" fill="#005cb8">解析 DOCX 文件</text>
 <path d="M318 76 V103" fill="none" stroke="#999fa4" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
@@ -34,14 +34,14 @@
 <path d="M110 339 V611" fill="none" stroke="#999fa4" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
 <path d="M318 583 V590 q0 8 -8 8 H244 q-8 0 -8 8 V611" fill="none" stroke="#999fa4" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
 <rect x="71" y="706" width="224" height="58" rx="16" fill="#e5f3ff" stroke="#d5dfe8" stroke-width="1.2"/>
-<text x="183" y="741" text-anchor="middle" font-size="17" font-weight="600" fill="#005cb8">Codex 按需检索</text>
+<text x="183" y="741" text-anchor="middle" font-size="17" font-weight="600" fill="#005cb8">Agent 按需检索</text>
 <path d="M183 671 V704" fill="none" stroke="#999fa4" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
 <rect x="371" y="751" width="220" height="58" rx="16" fill="#e5f3ff" stroke="#d5dfe8" stroke-width="1.2"/>
-<text x="481" y="786" text-anchor="middle" font-size="17" font-weight="600" fill="#005cb8">通过 MCP 按 ID 取原图</text>
+<text x="481" y="786" text-anchor="middle" font-size="17" font-weight="600" fill="#005cb8">按需用 MCP 取原图</text>
 <path d="M578 416 V420 Q578 429 587 429 H607 Q616 429 616 438 V675 Q616 684 607 684 H540 Q531 684 531 693 V749" fill="none" stroke="#999fa4" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
 <path d="M295 735 H423 Q431 735 431 743 V749" fill="none" stroke="#999fa4" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
 <rect x="71" y="831" width="224" height="58" rx="16" fill="#e5f3ff" stroke="#d5dfe8" stroke-width="1.2"/>
-<text x="183" y="866" text-anchor="middle" font-size="17" font-weight="600" fill="#005cb8">组装图文技术方案</text>
+<text x="183" y="866" text-anchor="middle" font-size="17" font-weight="600" fill="#005cb8">回答问题或编排材料</text>
 <path d="M146 764 V829" fill="none" stroke="#999fa4" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
 <path d="M481 809 V812 q0 8 -8 8 H246 q-8 0 -8 8 V829" fill="none" stroke="#999fa4" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
 </svg>

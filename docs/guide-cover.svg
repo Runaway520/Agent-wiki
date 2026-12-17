@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 346" width="1000" height="346" role="img" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
-<title>企业专有数据知识库 · 私有化部署与使用指南</title>
+<title>企业私有知识库 · 从通用能力到企业专有能力</title>
 <defs>
 <linearGradient id="paper"><stop stop-color="#f5faff"/><stop offset="1" stop-color="#deefff"/></linearGradient>
 <pattern id="mesh" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#cfe2fc"/></pattern>
@@ -53,7 +53,7 @@
 <g stroke-linecap="round" fill="none"><path d="M27 77H112" stroke="#1262f2" stroke-width="10"/><path d="M27 98H154M27 114H131M27 219H113" stroke="#97c6ff" stroke-width="6.5"/></g>
 <rect x="24" y="133" width="134" height="67" rx="5" fill="#d7ebff" stroke="#a4d0ff" stroke-width="1.5"/>
 <g stroke="white" stroke-width="2"><path d="M24 155H158M24 177H158M69 133V200M113 133V200"/></g>
-<g transform="translate(-42 0)" filter="url(#small)"><rect x="4" y="3" width="79" height="75" rx="12" fill="#083abc"/><rect width="79" height="75" rx="12" fill="url(#blue)" stroke="#85cfff" stroke-width="1.3"/><path d="m15 20 10 37h9l6-24 6 24h9l10-37h-9l-6 26-6-26h-8l-6 26-6-26Z" fill="#fff"/></g>
+<g transform="translate(-42 0)" filter="url(#small)"><rect x="4" y="3" width="79" height="75" rx="12" fill="#083abc"/><rect width="79" height="75" rx="12" fill="url(#blue)" stroke="#85cfff" stroke-width="1.3"/><path d="M14 19Q28 16 38 23V58Q28 51 14 54ZM65 19Q51 16 41 23V58Q51 51 65 54Z" fill="#fff"/><path d="M20 28Q26 27 32 30M20 36Q26 35 32 38M47 30Q53 27 59 28M47 38Q53 35 59 36" stroke="#418fff" stroke-linecap="round" stroke-width="2.8" fill="none"/></g>
 </g>
 <g transform="matrix(1 .225 0 1 65 196)" filter="url(#small)">
 <rect x="6" y="-3" rx="13" width="131" height="97" fill="#76b5ff" stroke="#a6d9ff"/>
@@ -68,11 +68,11 @@
 </g>
 <g fill="#105ae3" font-weight="700">
 <text x="42" y="64" font-size="19" letter-spacing="2">私有化部署　/　企业应用指南</text>
-<text x="40" y="139" font-size="46" fill="#0d2448">企业专有数据知识库</text>
-<text x="40" y="202" font-size="46">让团队复用专业经验</text>
+<text x="40" y="139" font-size="46" fill="#0d2448">大模型提供通用能力</text>
+<text x="40" y="202" font-size="46">知识库承载企业经验</text>
 </g>
 <g fill="#385578" font-size="21">
-<text x="42" y="263">按章节找回原文、表格和配图</text>
-<text x="42" y="300">用于投标、交付、运维、研发与培训</text>
+<text x="42" y="263">规则有版本，经验有条件，结论有出处</text>
+<text x="42" y="300">让 Agent 按岗位和任务取用企业知识</text>
 </g>
 </svg>
