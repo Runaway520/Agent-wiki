@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="理解通用大模型如何结合企业依据回答业务问题。从十二个场景出发，体验虚构来访案例，按岗位连接企业知识库。">
+<meta name="description" content="理解通用大模型如何结合企业依据回答业务问题。以 IDC 机房建设为例，按客户需求匹配产品与服务，查看技术方案和十二个业务场景。">
 <title>企业私有知识库 · 从通用模型到企业专有能力</title>
 <style>
 :root{--blue:#145df2;--deep:#103276;--ink:#0c2144;--gray:#526683;--line:#dae6f8;--pale:#f4f8ff;--mono:Consolas,"SFMono-Regular",monospace;--sans:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
@@ -187,6 +187,22 @@ pre{font-size:13px;padding:14px}.docs{font-size:14px;gap:13px}.sectionhead{gap:1
 @media(max-width:1000px){.biznav{grid-template-columns:repeat(4,1fr)}.compare{gap:4%}}
 @media(max-width:800px){.biznav{grid-template-columns:repeat(3,1fr)}.evidence button,.biznav button{font-size:15px}.compare,#practice .split{grid-template-columns:1fr;gap:20px}.compare>div:nth-child(2){padding-left:16px}.compare h3{font-size:19px}.summaryline{padding:15px}.lead h1{font-size:clamp(30px,8.5vw,46px)}}
 @media(max-width:500px){.evidence,.biznav{gap:4px;padding:4px}.evidence button,.biznav button{font-size:14px;padding:10px 1px}.rolesjump{gap:10px}.rolesjump a{padding:0 11px}.compare{gap:16px}.evidence button{font-size:clamp(12px,3.4vw,14px)}}
+.idcPath{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:27px 0 0;padding:12px 0;color:#0f4baa;border-block:1px solid #deebfc}
+.idcPath span{display:flex;position:relative;align-items:center;justify-content:center;gap:10px;font-weight:600;padding:6px 0}
+.idcPath b{font-weight:inherit}.idcPath br{display:none}@media(max-width:600px){.idcPath br{display:block}}.idcPath span+span:before{content:"";position:absolute;left:-6px;width:9px;height:9px;transform:rotate(45deg);border-top:2px solid #90b9f4;border-right:2px solid #90b9f4}
+.idcPath .icon{width:27px;height:27px;color:#1264e8;stroke-width:1.65}
+#why .summaryline strong{color:#164d9a}
+#why .idcDoc{max-width:100%;padding-bottom:22px}
+.idcDoc h3{font-size:19px;margin:16px 0 12px;color:#114392}
+.idcDoc h4{margin:16px 0 9px}
+.idcDoc ol{padding-left:1.6em;color:#435976;margin-bottom:14px}
+.idcDoc table{border-collapse:collapse;width:100%;margin:8px 0 18px;font-size:15px;line-height:1.65}
+.idcDoc td,.idcDoc th{padding:10px 14px;border:1px solid #d8e6fa;text-align:left;vertical-align:top}
+.idcDoc th{background:#eef6ff;color:#194a8b}
+.idcDoc td:first-child{font-weight:600;color:#1d3f70;min-width:8em}
+.idcDoc td{color:#445b7c}
+@media(max-width:800px){.idcPath span{font-size:14px;flex-direction:column;gap:5px}.idcDoc td,.idcDoc th{padding:8px}.idcDoc td:first-child{min-width:5em}#why details>div{padding-inline:0}}
+@media(max-width:600px){.idcPath{margin-top:16px;padding:6px 0}.idcPath span{font-size:clamp(12px,3.4vw,14px);line-height:1.5;text-align:center;padding-inline:6px;text-wrap:balance}.idcPath .icon{width:23px;height:23px}.idcPath span+span:before{width:6px;height:6px;top:14px}.idcDoc table,.idcDoc tbody,.idcDoc tr,.idcDoc td{display:block}.idcDoc tr{border:1px solid #d8e6fa;margin:0 0 12px;border-radius:9px;overflow:hidden}.idcDoc thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.idcDoc td{border:0;display:grid;grid-template-columns:6.3em 1fr;gap:6px}.idcDoc td:first-child{background:#eef6ff}.idcDoc td:before{content:attr(data-label);color:#194a8b;font-weight:600}}
 </style>
 </head>
 <body id="top">
@@ -290,36 +306,153 @@ pre{font-size:13px;padding:14px}.docs{font-size:14px;gap:13px}.sectionhead{gap:1
 </svg></figure>
 </div></section>
 <section id="why" class="area"><div class="wrap">
-<div class="label">为什么建设　/　虚构业务练习</div><h2>这次也能沿用上次的批准吗？</h2>
-<p class="intro">6 月 18 日，客户想在总部展厅拍照，回去发到公众号。接待同事准备起草回复。切换下方依据，观察哪些结论可以成立。</p>
-<div class="evidence" role="group" aria-label="逐步加入判断依据"><button aria-pressed="true">只有历史邮件</button><button aria-pressed="false">加入现行规定</button><button aria-pressed="false">核对本次行程</button></div>
-<div class="compare" aria-live="polite"><div><h3 id="caseTitle"></h3><p id="caseSource"></p></div><div><h3 id="caseCall"></h3><p id="caseReply"></p></div></div>
-<p class="summaryline">企业需要保留作出判断的条件、依据和例外。员工换岗后，接手的人仍能知道当时为何这样决定，哪些条件变化后要重新核实。</p>
-<details><summary>复制这份虚构材料，让自己的 Agent 试答</summary><div><p>这段练习可直接复制。无需真实账号，也不会向外部服务自动发送资料。</p><pre class="cmd prompt" data-label="Agent 练习">仅根据下方虚构资料回答。客户参加 2026 年 6 月 18 日的参访，问“能拍照发公众号吗？上次你们同意过”。请给客户简短回复，另列内部依据、适用范围和待确认项，不替人审批。
+<div class="label">为什么建设　/　售前技术方案示例</div><h2>新建 IDC 机房，<span style="white-space:nowrap">运维方案怎么写？</span></h2>
+<p class="intro">客户问：“夜班只有一人。交换机端口异常时，怎么找到机柜？服务器负载、温湿度和 UPS 状态能一起看吗？”</p>
+<div class="evidence" role="group" aria-label="从客户需求到技术方案"><button aria-pressed="true" aria-controls="idcNeeds">客户需求</button><button aria-pressed="false" aria-controls="idcMatch">匹配产品与服务</button><button aria-pressed="false" aria-controls="idcPlan">技术方案</button></div>
+<div class="idcPanels" aria-live="polite">
+<div id="idcNeeds">
+<div class="compare"><div><h3>客户最关心夜班怎么值守</h3><p>新机房投运前，客户希望值班员能接到告警、找到设备、确认恢复。客户还希望我方负责培训，并询问配电和制冷施工由谁承担。</p></div>
+<div><h3>售前先查哪几份资料？</h3><p>查机房视图和监控清单，核对能看到哪些设备、哪些指标。再查我方实施方案和交付清单，确认培训内容及服务范围。</p></div></div>
+<p class="summaryline"><strong>还要向客户索取什么？</strong>　机柜图和上架清单用于核实位置，动环设备型号和点表用于确认采集范围，工程分工表用于确认施工责任。</p>
+</div>
+<div id="idcMatch" hidden>
+<div class="compare"><div><h3>知识库 · 产品能力</h3><p>CMDB 机房视图可查看机柜和 U 位占用。《监控中心功能清单》列出网络端口、服务器 CPU 和内存、温湿度与 UPS 串口监控，以及告警规则和通知人配置。</p></div>
+<div><h3>我方技术方案 · 实施服务</h3><p>《产品技术方案 V2.5》说明了按设备查找机柜的功能，列有现场调研、平台部署、集成测试和用户培训。交付清单包括测试报告、用户操作手册和培训报告。</p></div></div>
+<p class="summaryline"><strong>为什么要查企业资料？</strong>　通用模型可以列出监控需求，企业资料才能说明我方有哪些产品和服务。具体到客户这批 UPS，还需核对接口并验证样机。</p>
+</div>
+<div id="idcPlan" hidden>
+<div class="idcPath" aria-label="建议的夜班验收演练">
+<span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="6" rx="1.5"/><rect x="2" y="14" width="20" height="6" rx="1.5"/><path d="M5.5 7h.1m3 0h.1m8 0h2M5.5 17h.1m3 0h.1m8 0h2"/></svg><b>模拟<br>端口异常</b></span>
+<span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 11V9a7 7 0 0 1 14 0v2c0 3 2 4 2 6H3c0-2 2-3 2-6ZM9.5 20q2.5 3.8 5 0"/></svg><b>值班员<br>接警</b></span>
+<span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="2" width="14" height="20" rx="2"/><path d="M6 6h8M6 10h4M6 14h2M6 18h2"/><circle cx="16" cy="15" r="4.3"/><path d="m19 18 3.5 3.5"/></svg><b>按设备<br>查机柜</b></span>
+<span><svg class="icon" aria-hidden="true"><use href="#check"/></svg><b>确认<br>状态恢复</b></span>
+</div>
+<div class="compare"><div><h3>产品配置建议</h3><p>建议用我方一站式智能运维平台管理设备。将设备与机柜录入 CMDB，监控端口通断、流量及服务器 CPU、内存使用情况，配置告警通知人。</p></div>
+<div><h3>实施与交付建议</h3><p>先选一排机柜试点。我方与客户核对上架清单，完成部署和测试后，带值班员演练接警、定位和恢复核查，移交操作手册、测试报告和培训报告。</p></div></div>
+<p class="summaryline"><strong>项目范围</strong>　客户的温湿度传感器、UPS 型号能否接入，配电和制冷施工由谁负责？现有资料未覆盖，待确认。</p>
+</div>
+</div>
+<details><summary>查看完整技术方案和售前核对表</summary><div class="idcDoc">
+<h3>IDC 机房集中运维方案 · 建议稿</h3>
+<p>新机房投运前，建议先选一排机柜试点。以“值班员接到端口告警后，能找到对应设备并确认恢复”为验收场景。先核实设备位置与告警接收人，再按试点结果确定推广范围。</p>
+<h4>一、设备建档与集中监控</h4>
+<p>建议部署我方一站式智能运维平台，在配置管理数据库（CMDB）中按机房、机柜、设备建立台账。上架时核对现场标签、设备名称和安装位置。值班员按告警中的设备名称查台账，找到目标机柜。</p>
+<table>
+<thead>
+<tr>
+<th>客户关注点</th>
+<th>建议配置</th>
+<th>如何现场核对</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="客户关注点">哪台设备、哪个机柜</td>
+<td data-label="建议配置">在 CMDB 核对设备与机柜的对应关系，查看 U 位占用</td>
+<td data-label="如何现场核对">抽取一台交换机，核对台账和机柜标签</td>
+</tr>
+<tr>
+<td data-label="客户关注点">交换机端口与服务器负载</td>
+<td data-label="建议配置">观察端口通断、收发流量及服务器 CPU、内存使用情况。按班组约定配置告警规则、阈值和通知人</td>
+<td data-label="如何现场核对">对照设备侧读数，检查告警对象、通知人及恢复状态</td>
+</tr>
+<tr>
+<td data-label="客户关注点">温湿度与 UPS</td>
+<td data-label="建议配置">先核对型号、串口通信资料及监测点表，选取样机验证</td>
+<td data-label="如何现场核对">将采集值与现场仪表对照。具体型号适配情况，现有资料未覆盖，待确认</td>
+</tr>
+</tbody>
+</table>
+<h4>二、实施服务与交接</h4>
+<p>建议我方实施人员与客户共同盘点资产和接口，部署试点平台，配置监控并完成集成测试。由值班人员参加用户接受测试和操作培训。建议移交测试报告、用户操作手册和培训报告，最终交付清单由双方确认。</p>
+<h4>三、夜班验收演练</h4>
+<p>建议在双方认可的测试环境中演练，全程使用测试设备。</p>
+<ol>
+<li>双方选定测试交换机和端口，登记预期机柜、通知对象和平台初始状态。</li>
+<li>模拟端口异常，值班员核对收到的设备名、端口与发生时间。</li>
+<li>值班员按设备名查询 CMDB，到对应机柜核对现场标签。记录查询结果和偏差。</li>
+<li>测试状态恢复后，值班员复核平台显示，填写测试记录。若未收到通知、位置不符或状态未恢复，记录原因并复测。</li>
+</ol>
+<p><strong>建设分工</strong>　以上建议聚焦运维平台。配电及制冷施工由谁承担，现有资料未覆盖，待确认。请提供工程分工表和合同范围供双方核对。</p>
+<h3>给售前的内部核对表</h3>
+<table>
+<thead>
+<tr>
+<th>客户需求</th>
+<th>依据</th>
+<th>可写入的内容</th>
+<th>尚需确认</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="客户需求">找到设备</td>
+<td data-label="依据">K1、P1</td>
+<td data-label="可写入的内容">机柜概况、U 位占用、物理设备定位。按名称查询为建议流程</td>
+<td data-label="尚需确认">机柜图、上架清单、设备命名规则和台账准确性</td>
+</tr>
+<tr>
+<td data-label="客户需求">监控主机和交换机</td>
+<td data-label="依据">K2、P1</td>
+<td data-label="可写入的内容">服务器 CPU 和内存、端口通断与流量</td>
+<td data-label="尚需确认">设备型号、系统版本、采集条件和授权</td>
+</tr>
+<tr>
+<td data-label="客户需求">夜班告警</td>
+<td data-label="依据">K4、P1</td>
+<td data-label="可写入的内容">规则、阈值和通知人配置。演练步骤由本方案建议</td>
+<td data-label="尚需确认">客户值班表、接收渠道、具体端口规则及恢复判据须在现场验证</td>
+</tr>
+<tr>
+<td data-label="客户需求">温湿度和 UPS</td>
+<td data-label="依据">K3</td>
+<td data-label="可写入的内容">串口设备监控类别</td>
+<td data-label="尚需确认">客户设备型号、协议、点表和样机实测结果</td>
+</tr>
+<tr>
+<td data-label="客户需求">实施与培训</td>
+<td data-label="依据">P2、P3</td>
+<td data-label="可写入的内容">调研部署、测试、培训及建议交付文档</td>
+<td data-label="尚需确认">双方分工、测试环境、验收标准和合同清单</td>
+</tr>
+<tr>
+<td data-label="客户需求">配电与制冷</td>
+<td data-label="依据">P4</td>
+<td data-label="可写入的内容">原文仅列出部署环境条件</td>
+<td data-label="尚需确认">需另查合同、工程界面和责任单位</td>
+</tr>
+</tbody>
+</table>
+<p><a href="https://github.com/Runaway520/docx-wiki-immich/blob/main/examples/idc/checks.md" target="_blank" rel="noopener">在 GitHub 查看参考方案和三个追问 ↗</a></p></div></details>
+<details><summary>复制客户需求和资料摘录，让自己的 Agent 写方案</summary><div><p>以下客户需求为模拟场景，产品与服务依据来自脱敏资料。无需接入企业服务即可用这份材料试答。</p><pre class="cmd prompt" data-label="IDC 方案练习">IDC 机房建设需求与我方资料摘录
 
- 访客接待资料摘录
-以下单位、活动和规定均为虚构，仅供练习。当前任务的判断日期为 2026 年 6 月 18 日，使用者是有权查阅这些材料的接待同事。对外回复只包含与本次来访有关的须知。
- A · 访客拍摄指引 V1
-行政组发布，适用于总部展厅。自 2025 年 1 月 1 日生效，2026 年 5 月 31 日后失效。
-- A1　参观期间可在展厅内拍照。
-- A2　对外发布参观照片前，请将照片发给接待同事备案。
- B · 访客拍摄指引 V2
-行政组发布，自 2026 年 6 月 1 日起替代 V1。适用于总部展厅。分部展厅由各分部另行制定规则。
-- B1　A 区为常设展区，访客可以拍照。
-- B2　B 区为新品体验区，访客不得拍照。
-- B3　访客拟在公众号等公开渠道发布展厅照片时，应将选定的照片和拟用配文一并提交给接待同事。接待同事转交品牌团队，收到针对该组照片、配文与渠道的书面同意后，访客方可发布。
- C · 参访安排单
-接待组，编号 VIS-0618，确认日期为 2026 年 6 月 15 日。
-- C1　6 月 18 日的客户参访在总部举行。行程依次为 A 区常设展览、B 区新品体验。
-- C2　客户计划在自己的公众号发布活动回顾，希望提前了解注意事项。
- D · 历史活动确认邮件
-品牌团队，2026 年 5 月 12 日。仅供内部复核。
-- D1　同意把附件中的一张合影用于 5 月 12 日合作伙伴开放日的公众号活动回顾。
-- D2　此确认限本次活动、本张照片和当次配文，其他活动另行提交。
- E · 新人接待培训讲义节选
-接待组，草稿，最后编辑于 2026 年 6 月 16 日，尚未发布。
-- E1　讲师备注沿用旧讲义中的表述“展厅均可拍照，公开发布前备案即可”。本页待行政组复核。
-以上为本次练习可以使用的全部资料。</pre><p><a href="https://github.com/Runaway520/docx-wiki-immich/blob/main/examples/visit/checks.md" target="_blank" rel="noopener">核对参考答案与三个变体</a></p></div></details>
+客户需求单（模拟）
+
+> 我们要新建一座 IDC 机房。夜班只有一名值班员。交换机端口异常时，他得知道是哪台设备、在哪个机柜。服务器负载、机房温湿度和 UPS 状态也想一起看。上线前能带我们演练一次吗？配电、制冷施工是否也由你们负责？
+
+客户未提供机柜图、设备清单、动环接口资料、值班表或工程分工文件。以下为公开演示用的脱敏摘要，供离线练习。正式方案需核对当前产品版本和项目约定。
+
+企业知识库快照
+
+- K1　《运维平台实机取证 · CMDB 资源配置与资产》CM-03（wiki/concepts/ops-live-cmdb.md）。样例机房视图可查看机柜概况及 U 位占用。实机记录仅针对当时的样例环境。
+- K2　《监控中心功能清单》第 6、12 项（wiki/concepts/feature-list-monitoring.md）。网络设备监控包括端口情况，操作系统监控包括 CPU 和内存使用情况。
+- K3　同一清单第 35 项。动环串口设备监控包含温湿度和 UPS。清单没有列出本项目的具体设备型号或接入测试结果。
+- K4　同一清单第 37 项。告警规则可配置告警阈值、恢复阈值及通知人。
+
+提供方资料
+
+以下单独摘自提供方的《产品技术方案 V2.5》。块号按该版原件的图文索引顺序从 1 起算，方便授权人员复核。原件和内部截图未随仓库公开。
+
+- P1　机房机柜资源管理（第 455 块）、网络设备监控（第 580 块）。一站式智能运维平台的 CMDB 记录机柜空间使用情况，可定位物理设备所在机柜。网络设备监控包括端口通断与收发流量。
+- P2　实施方案（第 1294–1325 块）、培训内容（第 1404–1407 块）。服务内容包括现场调研、系统部署、集成测试、用户接受测试和操作维护培训。
+- P3　交付成果（第 1266 块表格，第 9、10、14 项）。列有培训报告、测试报告和用户操作手册。
+- P4　部署环境（第 247 块）。供配电和制冷在此处列作机房环境条件。材料没有约定本项目的施工责任。
+
+试答任务
+
+只用以上资料，先给客户一份简短的 IDC 机房运维技术方案，说明建议采用的产品、如何配置、我方实施服务和交付物。用一次交换机端口异常串起值班员的操作和验收方法。
+
+再给售前一张内部核对表，逐项列出需求、依据编号、建议、待确认事项和需要客户补充的资料。将演练建议与产品功能分开。资料不足处写“现有资料未覆盖，待确认”。不要推断设备兼容性、施工范围、工期或费用。</pre><p><a href="https://github.com/Runaway520/docx-wiki-immich/blob/main/examples/idc/sources.md" target="_blank" rel="noopener">在 GitHub 查看资料摘录 ↗</a></p></div></details>
 </div></section>
 <section id="scenes" class="area pale"><div class="wrap">
 <div class="label">企业价值与应用场景</div><h2>让不同岗位从同一份依据出发</h2>
@@ -494,17 +627,12 @@ python dwi.py doctor "$KEY" --image "$N"</pre><p>图片核验通过时显示 Imm
 const $=selector=>document.querySelector(selector);
 const all=selector=>Array.from(document.querySelectorAll(selector));
 const icon=name=>'<svg aria-hidden="true" class="icon"><use href="#'+name+'"/></svg>';
-const visitSteps=[
-['历史邮件 · 5 月 12 日','品牌团队曾批准开放日的一张合影和当次配文。邮件写明，其他活动要另行提交。','暂时不能答应','可以起草礼貌的回信，但仅凭这封邮件，无法判断本次活动在哪里能拍照，也无法确认发布权限。'],
-['总部新规 · 6 月 1 日生效','A 区可以拍照，B 区禁止拍照。公开发布前需提交照片与配文，取得品牌团队书面同意。后续编辑的旧讲义仍是草稿。','先核对参观地点','现行规定只适用于总部。先问清客户去哪个展厅、经过哪些区域，再把具体要求写进回复。'],
-['本次安排 · 6 月 18 日','行程已确认包含总部 A 区和 B 区。客户想发公众号，资料中没有本次活动的书面批准记录。','可以这样回复客户','本次行程中，A 区可以拍照，B 区请勿拍摄。若计划在公众号发布 A 区照片，请将选定的照片和配文发给接待同事，待品牌团队书面确认后再发布。']
-];
-function caseView(i){
- pressed('.evidence button',i);
- ['caseTitle','caseSource','caseCall','caseReply'].forEach((key,j)=>$('#'+key).textContent=visitSteps[i][j]);
-}
-all('.evidence button').forEach((b,i)=>b.onclick=()=>caseView(i));
-caseView(0);
+all('.evidence button').forEach((button,index)=>{
+ button.onclick=()=>{
+  pressed('.evidence button',index);
+  all('.idcPanels>div').forEach(panel=>panel.hidden=panel.id!==button.getAttribute('aria-controls'));
+ };
+});
 const jobs=[["经营决策","当初为什么暂停这个渠道？","决策纪要、成本假设、备选方案、复查日期","复原当时的取舍，把已证实的结果与事后的解释分开，列出重启前需要更新的假设。","决策回顾与复查问题","历史约束可能已经改变，不能直接沿用原结论。","能回到当时记录的关键判断占比"],["数据分析","活跃客户数，为什么两张表不一样？","指标字典、报表说明、口径与刷新时间","逐项核对统计对象、去重方式和时间窗口，列出还要去数据平台复算的差异。","口径对照表","仅凭定义无法确认当期准确数值。","查清一次数字差异所需的时间"],["市场研究","“客户都想要这个功能”有多少依据？","访谈纪要、问卷说明、样本范围与反馈原文","按客户类型整理正反意见，保留样本范围、时间和原话，列出尚未覆盖的人群。","访谈证据表与待验证假设","少数客户的反馈不能推断为所有客户的需求。","能回查原始访谈的结论占比"],["人力行政","分部的新同事入职首周要做什么？","地区制度、岗位说明、入职流程和负责人","按岗位整理通用事项，在分部制度中核对办理方式和所需材料。","首周任务与负责岗位清单","没有分部规定时，先核实总部规则是否通用。","因遗漏或套错制度而返工的事项数"],["财务采购","更换供应商要补交哪些材料？","采购制度、准入要求、授权范围","按供应商类别比对文件清单，标明待补事项和相应审批岗位。","材料缺口与审批路径","本次审批进度必须以实际记录为准。","材料首次提交后的退回率"],["法务品牌","上一次许可的照片，这次还能用吗？","授权记录、发布渠道、有效期限、素材清单","找出授权中涉及的作品、活动和渠道，逐项对照这次用途。","引用范围与待核实条款","授权不明确时交给责任人确认，不代为批准。","抽查可回到授权原件的素材占比"],["生产质量","两批产品为什么执行不同检验标准？","检验规范、变更通知、批次及偏差记录","按实际生效批次整理不同标准下的检查项目，标出变化条款。","批次与规范版本对照表","需由质量负责人核定适用标准与放行结果。","抽检时发现的版本错用次数"],["售前投标","投标参数，能追溯到哪一版产品？","白皮书、功能清单、已获授权的项目案例","按招标条款定位原文，连同参数表和对应版本的截图交给售前复核。","技术应答表与配图清单","历史定制功能不能直接写成标准承诺。","抽查能回到有效原文的条款占比"],["实施交付","操作手册里的截图和客户现场一致吗？","部署方案、操作手册、版本发布记录","按环境和版本筛选操作步骤，把原图放在相应步骤旁，交由实施工程师复核。","项目操作手册","确认界面版本，移除其他客户的账号和环境信息。","每百张配图中的错版、缺图数"],["客服运维","同一条告警，上次是怎样处理的？","故障复盘、排查记录、脱敏截图","对照告警现象和适用条件，调出历史步骤及原始界面，标明仍待确认的差异。","客服答复与排查清单","环境不同时，由工程师确认处置步骤。","从接单到找到适用依据的中位用时"],["产品研发","版本更新后，哪些资料要跟着改？","版本说明、设计文档、测试记录","对照新旧版本的功能描述、参数表和界面，整理需要复核的帮助页与销售材料。","版本差异与更新清单","由产品负责人确认生效范围和替代关系。","抽查仍在引用过期参数的材料数"],["员工培训","专家的操作经验，怎样交给新同事？","标准作业流程、专家手册、典型案例","围绕同一组已审核的步骤和配图，分别准备讲师演示稿与学员操作练习。","培训课件与学员讲义","保留出处，核对图片授权和内部信息。","准备和复核一套课件的总工时"]];
 function selectJob(i){
  pressed('.biznav button',i);

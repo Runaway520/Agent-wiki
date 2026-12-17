@@ -1,6 +1,6 @@
 # 企业图文知识库 Agent 安装与运行手册
 
-如果用户只要求用虚构资料试答，按任务直接阅读 examples/visit/sources.md，不提前读取参考答案，不访问服务或安装依赖。用户要求核对试答结果时，使用 examples/visit/checks.md。
+如果用户只要求试写 IDC 机房案例，按任务直接阅读 examples/idc/sources.md，不提前读取参考答案，不访问服务或安装依赖。用户要求核对试答结果时，使用 examples/idc/checks.md。
 
 先判断任务属于哪一类。知识库使用人员按[只读接入](docs/reader.md)和 [enterprise-wiki](.agents/skills/enterprise-wiki/SKILL.md) 检索、核对和导出，不要执行入库命令。知识库统一维护人员按[发布指南](docs/field-guide.md)在指定项目中处理获准的批次。只有读取需求时，缺少索引应告知维护人员，不要自行上传或重扫。
 
