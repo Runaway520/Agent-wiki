@@ -1,11 +1,9 @@
-[mcp_servers.image_wiki]
-url = "https://images.intra.example/mcp"
-bearer_token_env_var = "IMAGE_WIKI_TOKEN"
+# Server-side forced command required. Use your own verified SSH host alias.
+[mcp_servers.agent_wiki]
+command = "ssh"
+args = ["-T", "-o", "BatchMode=yes", "wiki-reader"]
 tool_timeout_sec = 120
-enabled_tools = [
-  "immich_search_metadata",
-  "immich_search_smart",
-  "immich_search_ocr",
-  "immich_assets_download_thumbnail",
-  "immich_assets_download_original"
-]
+
+# Local alternative: replace command and args above, do not enable both.
+# command = "/usr/bin/python3"
+# args = ["-I", "-B", "/opt/agent-wiki/agent_wiki.py", "--project", "/srv/wiki/team", "serve"]

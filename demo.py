@@ -7,7 +7,9 @@ import zlib
 
 from docx import Document
 from docx.shared import Cm
-from dwi import batch, render, bundle
+from agent_wiki import ingest
+from aw_client import Client
+import subprocess, sys
 
 
 def sample_chart():
@@ -53,13 +55,23 @@ def demo():
     folder.mkdir(exist_ok=True)
     root = Path(tempfile.mkdtemp(prefix="run-", dir=folder))
     fixture(root / "sample.docx")
-    data = root / "data"
-    batch(root / "sample.docx", data)
-    batch(root / "sample.docx", data)
-    key = next((data / "sources").glob("*.md")).stem
-    render(data, key, root / "report.docx", [1, 2, 3, 4])
-    bundle(data, key, root / "materials", [1, 2, 3, 4])
-    print("Sample, index and report:", root)
+    data = root / "project"
+    data.mkdir()
+    key = ingest(data, root / "sample.docx")
+    if key != ingest(data, root / "sample.docx"):
+        raise RuntimeError("Import not reproducible")
+    print("unchanged")
+    with subprocess.Popen([sys.executable, str(Path(__file__).with_name("agent_wiki.py")),
+                           "--project", str(data), "serve"], stdin=subprocess.PIPE,
+                          stdout=subprocess.PIPE) as proc:
+        try:
+            c = Client(proc.stdout, proc.stdin)
+            c.export(key, [1, 2, 3, 4], root / "materials")
+        finally:
+            proc.stdin.close()
+            proc.wait(timeout=10)
+    print("DOCX OK", root / "materials" / "report.docx")
+    print("Project:", data.resolve())
 
 
 if __name__ == "__main__":

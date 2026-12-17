@@ -1,4 +1,4 @@
 interface:
   display_name: "企业图文知识库"
-  short_description: "检索 LLM Wiki 原始索引，按章节从 Immich 取回并校验原图"
-  default_prompt: "用 $enterprise-wiki 查找主机监控资料，核对版本后导出对应图文素材。"
+  short_description: "查询 LLM Wiki 的关联图文并核对原图"
+  default_prompt: "用 $enterprise-wiki 检索主机监控，按版本和原文位置选取图文，列出待确认项。"

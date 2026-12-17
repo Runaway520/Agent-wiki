@@ -30,3 +30,7 @@ server/upstream.yml
 server/postgres/
 server/library/
 .DS_Store
+.agent-wiki/
+raw/sources/aw-*.md
+wiki/media/agent-wiki/
+materials/

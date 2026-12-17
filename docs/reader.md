@@ -1,92 +1,43 @@
-# 用 Codex 连接企业 Wiki 和 Immich
+# 使用人员接入
 
-本项目提供一个仓库级 Skill，名称为 `$enterprise-wiki`。它指导 Codex 执行本地 Python 客户端。客户端通过 LLM Wiki HTTP API 查找索引，再通过 Immich MCP 下载对应原图。无需另外安装两个 Skill，也无需向 Codex 全局注册 MCP。上传和发布由管理员另行执行。
+向维护人员领取只读项目范围、已核验的 SSH 别名和测试关键词。请勿在提示词中粘贴密码或 API 令牌。
 
-## 1. 选择起点
+## Codex
 
-- 只有源码时，先跑下面的本地演示。演示使用合成数据和模拟服务，无法读取任何企业资料。
-- 有 Wiki 和图库但没有关联索引时，先由管理员按[实操指南第 3、4 步](field-guide.md)导入一份获准 DOCX 并发布在线索引。已有 Wiki 文章和图库照片不会自动配对。请管理员提供测试关键词及对应的索引键、图片块号。
-- 已有授权项目和图文索引时，准备 Wiki 服务根地址、固定项目 ID、API 令牌、只读 Immich MCP 地址与模式。先向管理员确认数据可以交给拟使用的智能体及模型。
+将[示例配置](../client/config.example.toml)的对应段合并到自己的 MCP 设置。示例假定管理员已为 wiki-reader 设置[受限固定命令](deploy.md)。本机可直接指定 Python 和脚本的绝对路径。重新载入后确认出现以下五个工具。
 
-## 2. 安装读者端
+| 工具 | 用途 |
+| --- | --- |
+| search_knowledge | 按字面关键词找标题、段落和表格。query 必填，可指定 key 和 offset |
+| search_images | 用章节及同节前后各两个块内的正文找候选图，不识别图中像素 |
+| get_context | 给定 key、number，查看相邻块。radius 默认 2，最大 10 |
+| get_materials | 按同一个 key 和升序 numbers 返回至多 64 个块，含图片引用 |
+| get_image | 用 key 和图片块号 number 取回校验过的 MCP image 内容 |
 
-要求 Git、Python 3.10+、pip 和 venv。先检查代码和安装脚本。Windows PowerShell 示例：
+搜索每页最多 20 项。nextOffset 非空时可继续查询。位置、版本和图文关系请用 get_context 核对。只按图片说明无法确认授权。
 
-```powershell
-git clone https://github.com/Runaway520/Agent-wiki.git
-cd Agent-wiki
-python install.py
-$py = '.\.venv\Scripts\python.exe'
-& $py dwi.py doctor --help
-```
+> $enterprise-wiki 搜索“主机监控”，先核对文档版本和图片上下文，选择同一版正文、表格和一张原图。列出来源和缺项，不上传资料。
 
-若只有 py 命令，使用 py -3 install.py。Linux/macOS 对应命令为 python3 install.py 和 .venv/bin/python dwi.py doctor --help。安装器执行测试、生成演示文件，不会创建服务器、配置凭据或改动全局 Skill。
+## 生成 Word
 
-## 3. 配置只读连接
-
-在受控终端设置变量。示例使用 HTTPS，按本企业地址替换。SSH 转发请看[隧道配置](field-guide.md)。不要使用公网明文 HTTP。环境变量只在当前进程和继承它的子进程中有效，程序不会自动读取 .env.example。
-
-```powershell
-function Read-ReaderSecret($label) {
-  [System.Net.NetworkCredential]::new('',(Read-Host $label -AsSecureString)).Password
-}
-$env:LLM_WIKI_URL = Read-Host 'Wiki 根地址，不含 /api/v1'
-$env:LLM_WIKI_PROJECT = Read-Host '固定项目 ID'
-$env:LLM_WIKI_API_TOKEN = Read-ReaderSecret 'Wiki 令牌'
-$env:IMMICH_MCP_URL = Read-Host '只读取图 MCP 完整 URL，含 /mcp'
-$env:MCP_MODE = Read-Host 'static 或 gateway'
-$env:IMAGE_WIKI_TOKEN = Read-ReaderSecret '远程 MCP 网关令牌'
-```
-
-如果 MCP 只返回原图 URL，另执行以下两行。返回内联图片字节时跳过。通过回环隧道访问且入口没有网关令牌时，省略上一段最后一行。
-
-```powershell
-$env:IMMICH_URL = Read-Host 'Immich 根地址'
-$env:IMMICH_API_KEY = Read-ReaderSecret '图库只读密钥'
-```
-
-Linux/macOS 使用 Bash。按相同条件省略不需要的密钥。下列地址为占位符。
+导出端按[安装步骤](field-guide.md)准备虚拟环境。先用本地演示的 project 目录验证。下面的 PROJECT 请换成实际目录。终端命令的双横线后是服务启动命令。
 
 ```bash
-export LLM_WIKI_URL=https://wiki.example.org LLM_WIKI_PROJECT=replace-me
-export IMMICH_MCP_URL=https://images.example.org/mcp MCP_MODE=static
-read -rsp 'Wiki token: ' LLM_WIKI_API_TOKEN; echo; export LLM_WIKI_API_TOKEN
-read -rsp 'MCP token: ' IMAGE_WIKI_TOKEN; echo; export IMAGE_WIKI_TOKEN
-# 仅 URL 下载模式需要以下两行
-export IMMICH_URL=https://photos.example.org
-read -rsp 'Immich key: ' IMMICH_API_KEY; echo; export IMMICH_API_KEY
+source .venv/bin/activate
+PROJECT=/path/to/demo/run-xxxx/project
+python aw_client.py --search 主机监控 --images -- python agent_wiki.py --project "$PROJECT" serve
+read -r KEY
+python aw_client.py --key "$KEY" --number 4 -- python agent_wiki.py --project "$PROJECT" serve
+python aw_client.py --key "$KEY" --out ./work/result-01 --blocks 1 2 3 4 -- python agent_wiki.py --project "$PROJECT" serve
 ```
 
-## 4. 先验证连接，再交给智能体
+read 等待输入上一步得到的完整 aw- 键。上面的块号只对应合成样例。真实远程项目请先检索，再用命中的 KEY 和块号替换。输出路径必须尚不存在。
 
-```powershell
-& $py dwi.py doctor
-& $py dwi.py search '主机监控'
-& $py dwi.py catalog '主机监控'
-$key = Read-Host '输入命中的 dwi- 索引键，不含 .md'
-& $py dwi.py inspect $key --wiki --find '主机监控' --context 3
-$n = Read-Host '输入带 assetId 的图片块号'
-& $py dwi.py doctor $key --image $n
+```bash
+python aw_client.py --search 主机监控 -- ssh -T -o BatchMode=yes wiki-reader
+python aw_client.py --search 主机监控 --images -- ssh -T -o BatchMode=yes wiki-reader
+python aw_client.py --key "$KEY" --number "$N" -- ssh -T -o BatchMode=yes wiki-reader
+python aw_client.py --key "$KEY" --out ./work/result-02 --blocks 1 2 3 4 -- ssh -T -o BatchMode=yes wiki-reader
 ```
 
-Bash 将 `& $py` 换成 `.venv/bin/python`，两处输入改为 `read -r key` 和 `read -r n`。把关键词换成你们样本文档的原文。命令失败时先修复对应环节。
-
-| 看到的结果 | 意义和下一步 |
-| --- | --- |
-| Wiki OK | 鉴权及固定项目可访问。继续看目录读取结果 |
-| Visible DWI indexes: 0 | 当前目录响应中没有符合命名要求的索引。核对项目、权限和发布路径 |
-| Image NOT checked | 尚未验证图库，必须选一个真实图片块继续 |
-| Index OK | 已用文件名中的摘要核验原始索引 |
-| Immich OK | 指定原图已实际下载并核验 SHA-256。检查过程不会将原图保存到磁盘 |
-| 401 / 403 | 按失败阶段核对 Wiki、MCP 网关或 Immich 原图权限 |
-| 摘要不一致 | 暂停使用，核对源文件版本和图片编号 |
-
-## 5. 在 Codex 中使用
-
-用 Codex 打开完整仓库根目录，保留 [.agents/skills/enterprise-wiki/SKILL.md](../.agents/skills/enterprise-wiki/SKILL.md)。参阅 [Codex Skills 官方说明](https://developers.openai.com/codex/skills/)。若未发现技能，检查隐藏目录是否保留、项目是否可信，再重新打开客户端。仅复制 SKILL.md 会缺少 dwi.py 和虚拟环境。
-
-让实际执行工具的进程获得只读环境变量。可在配置好的终端从仓库根目录启动已安装的 Codex CLI。桌面端或受限执行环境可能不会继承终端变量，请由管理员通过获准的凭据机制注入。先让智能体执行 doctor 核验，不要在提示词中提供密钥。
-
-> $enterprise-wiki 先检查 Wiki 连接，再检索“主机监控”。列出命中文档和块号。选取同一版本的说明、表格和一张配图，验证原图后导出到新的私有目录。找不到依据时列出缺项，不上传资料。
-
-其他智能体可按 [AGENTS.md](../AGENTS.md) 调用相同 CLI。是否能自动发现此 Skill 取决于客户端。Skill 只提供操作指导，读写隔离须由服务端落实。结束时关闭专用终端，按企业要求清理素材。
+请将 N 设为需要核对的块号，正式导出前替换末行的示例数字。Word 是按所选块编排的样章，不会自动生成产品承诺。图片可能超过某些客户端的单条消息限制，批量取图优先使用 aw_client.py。

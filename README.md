@@ -10,6 +10,8 @@
 
 **Agent-Wiki · 企业私有知识库**
 
+给 LLM Wiki 增加图文关联与只读 MCP。正文、表格、原图都放在同一个项目，按章节找图，按文件摘要验证。无需部署独立图库。
+
 **大模型提供通用能力，知识库让 Agent 依据企业的制度、数据和经验回答问题。**
 
 > 点击封面打开在线指南，点击下方截图直达对应章节。离线使用时，下载 `index.html` 后双击打开。
@@ -59,115 +61,42 @@
 
 [![从本地合成样例到企业只读查询，选择 Windows、Linux、macOS 或 AI Agent 安装](docs/screenshots/agent.png)](https://runaway520.github.io/Agent-wiki/#practice)
 
-**[统一维护人员 · 入库与交接](docs/field-guide.md)**　｜　**[知识库使用人员 · 只读查询](docs/reader.md)**　｜　**[Codex Skill](.agents/skills/enterprise-wiki/SKILL.md)**
+**[维护人员入库](docs/field-guide.md)**　｜　**[部署只读 MCP](docs/deploy.md)**　｜　**[Codex 调用与 Word 导出](docs/reader.md)**
 
-<details>
-<summary>复制安装提示词和本地演示命令</summary>
+先用 Python 3.10+ 试一份虚构样例。安装器会在虚拟环境中运行测试，通过本地 MCP 取回图片并生成 Word。
 
-把下面这段话交给有终端权限的 Agent，或直接使用后面的命令。
-
-```text
-从 https://github.com/Runaway520/Agent-wiki.git 获取完整项目。
-先阅读 AGENTS.md、SECURITY.md 和 install.py，在仓库根目录运行安装器。
-仅使用合成数据。检查这次运行生成的 materials/bundle.json 和 report.docx，
-报告表格数、原图数、重复导入结果及文件路径。不要上传资料或启动服务。
-```
-
-准备 Git、Python 3.10+、venv 和 pip。首次安装需要访问软件包源。安装器在仓库内创建虚拟环境、安装依赖、运行测试并生成合成样例。
-
-```bash
+~~~bash
 git clone https://github.com/Runaway520/Agent-wiki.git
 cd Agent-wiki
-python3 install.py
-```
+python install.py
+~~~
 
-Windows 在仓库根目录将最后一行换为 `py -3 install.py` 或 `python install.py`。在本次输出的 `demo/run-*/` 里查看 `sample.docx`、`materials/bundle.json` 和 `report.docx`。原文两次引用同一张图，去重后保存一份，重复导入显示 `unchanged`。样章包含一张原生表格和一张原图。此演示不需要 GPU、Docker、模型或企业账号。
-
-</details>
-
-<details>
-<summary>复制企业查询提示词和连接核验命令</summary>
-
-安装客户端后，请维护人员提供获准的 Wiki 项目、有效版本、测试关键词和只读取图入口。按[读者配置](docs/reader.md)把连接参数和令牌注入实际执行命令的进程。不要把密钥发给 Agent。已有文章和图库照片需要先建立关联索引。
-
-在 Codex 中打开完整仓库，保留 [`$enterprise-wiki` Skill](.agents/skills/enterprise-wiki/SKILL.md)。把下面的主题换成自己项目中的词。
-
-```text
-$enterprise-wiki 检查连接，检索“新员工入职”，核对制度版本和适用地点。
-先回答第一周要办哪些事，标明原文位置和未覆盖的问题。
-只在确实需要操作示意图时才取图并核验。不要修改库或代为提交申请。
-```
-
-使用 WorkBuddy 或其他 Agent 时，可按[智能体操作手册](AGENTS.md)运行同一套命令，或读取获准的素材包。各客户端对 Skill 的发现方式可能不同。
-
-### 命令行核验（Bash）
-
-以下命令在仓库根目录执行。请先完成只读配置，输入与实际索引匹配的关键词。
-
-```bash
-source .venv/bin/activate
-python dwi.py doctor
-read -rp "请输入原文关键词 " TERM_KB
-python dwi.py search "$TERM_KB"
-python dwi.py catalog "$TERM_KB"
-read -rp "请输入命中的 dwi- 索引键，不带 .md " KEY
-python dwi.py inspect "$KEY" --wiki --find "$TERM_KB" --context 3
-```
-
-`search` 返回文章路径，`catalog` 在原始索引中找关键词，`inspect` 读取相邻内容块。核对出处后，纯文字任务可以直接作答。需要验证配图时，选择带有 `assetId` 的**块号**。
-
-```bash
-read -rp "请输入图片块号 " N
-python dwi.py doctor "$KEY" --image "$N"
-```
-
-只看到 `Wiki OK` 不能证明图库可用。出现 `Immich OK` 才说明本次取图和摘要校验通过。需要导出时，参阅[素材包与交付示例](docs/agents.md)。
-
-</details>
+已有 Wiki 时，在维护端导入获准 DOCX。读者用 MCP 检索章节和候选图片，核对上下文后再取原图。服务端只需标准库，可通过 SSH 使用，不开放额外端口。
 
 ## 从原始资料到交付物
 
 [![图文组装演示：从原文选出标题、说明、表格和图，重组成 Word 样章](docs/screenshots/workflow.png)](https://runaway520.github.io/Agent-wiki/#flow)
 
-**LLM Wiki** 存原文与索引，**Immich** 存原图，**Agent** 按需取材。当前工具可导入 DOCX，导出素材包和 Word 样章。
-
 <details>
-<summary>查看架构图、验收方法与能力边界</summary>
+<summary>查看存储结构、工具和适用范围</summary>
 
-企业知识可以涵盖制度、业务经验、技术资料和决策记录。**这个仓库首先实现了其中一条可运行的路径，从 DOCX 原件到可追溯的文字、表格和图片。** 仓库名里的 DOCX 表示当前导入器的输入格式，输出由具体任务和 Agent 可用工具决定。
+<p align="center"><img src="docs/knowledge-flow.svg" width="660" alt="解析文档，关联 Wiki 项目里的正文、表格和原图，供智能体取材"></p>
 
-| 环节 | 现有实现 |
+| 使用场景 | 调用方式 |
 | --- | --- |
-| 统一维护人员入库 | 核对原件后按顺序提取内容，保留章节与原始位置。将图片原件存入 Immich，把图片编号、摘要与正文、表格写入 Markdown 索引，发布至 LLM Wiki |
-| 使用人员检索 | 通过 Wiki API 定位内容，核对版本和上下文。按需通过 Immich MCP 取回原图，用 SHA-256 验证文件与索引一致 |
-| Agent 交付 | 可以直接回答问题，也可导出含块号和图片路径的素材包，或生成 Word 样章。课件、网页、报表等取决于配套工具 |
+| 查文字和表格 | search_knowledge 按关键词找正文、标题、单元格 |
+| 按章节找原图 | search_images 按章节和邻近文字找候选，get_context 核对上下文 |
+| 组织材料 | get_materials 选取同一索引的有序内容块，get_image 取回已核验的 PNG/JPEG |
+| 导出样章 | aw_client.py 生成 bundle.json、图片和可编辑的 report.docx |
 
-### 图文入库与验收
+当前支持 DOCX 常规段落、Word 内置标题、简单表格和内嵌 PNG/JPEG。复杂版式、浮动位置、文本框及合并单元格可能无法保留。单个 DOCX 最大 128 MiB，解压总量 256 MiB。检索使用文字线索，不能识别图内像素。既有文档需由本工具导入。模型问答及其他交付格式取决于 Agent 和获准的工具。
 
-<p align="center"><img src="docs/knowledge-flow.svg" width="660" alt="企业资料解析后将原图保存到 Immich，文字、表格与图片索引发布到 Wiki，Agent 检索后按需取图并组织回答"></p>
-
-按[操作指南](docs/field-guide.md)用示例文档试跑。维护人员核对原件和索引，使用人员检索、取图，再对照原件检查导出的图文。
-
-当前读取常规正文、内置标题、简单表格和嵌入的 PNG/JPEG。单个 DOCX 上限 128 MiB，解压总量 256 MiB，单图 16 MiB，网关可能另有限制。重组内容时无法完整还原复杂版式、修订、浮动位置、合并单元格或页眉页脚。导入缓存使用单进程写入，本地发布需要支持硬链接的文件系统。参见[批量操作与限制](docs/operations.md)。
-
-
-维护人员接手已经入库的资料时，可用 `python dwi.py doctor KEY --source "原件.docx"` 比对原始文档与索引，并逐张校验原图。需先在虚拟环境中配置只读连接，用实际索引键替换 `KEY`。详见[交接核验步骤](docs/field-guide.md)。
-
-**能力边界。** 本仓库没有内置 ERP、CRM、审批或实时数据连接器，也不自动判定制度是否有效。接入其他数据源需要适配器和授权。统一身份、细粒度权限、审计、撤权及备份恢复由企业按[架构与验收清单](docs/architecture.md)落实。
-
-</details>
-
-<details>
-<summary>查看私有化部署与试点验收要点</summary>
-
-私有知识回答的是“企业依据什么做判断”，私有化部署回答的是“数据在哪里处理、谁可以访问”。即使 Wiki 和图库都在内网，云端模型仍可能收到正文、截图和提示词。上线前应核查编译、检索、推理、日志、缓存和导出文件的去向。详见[数据安全说明](SECURITY.md)。
-
-建议用一组真实问题做前后对照。记录查找和审核用时、可追溯到原件的结论比例、过期条款误用次数，以及缺少依据时是否正确暂停。将首次整理成本与日常维护、模型和存储费用分开。用不同账号验证越权和撤权，不以回答流畅度代替安全验收。
+[数据与权限](docs/architecture.md) · [运维、限额和旧版迁移](docs/operations.md) · [Agent 任务示例](docs/agents.md) · [Codex Skill](.agents/skills/enterprise-wiki/SKILL.md)
 
 </details>
 
 ## 致谢与引用
 
-感谢 [nashsu/llm_wiki](https://github.com/nashsu/llm_wiki) 的作者和贡献者。本项目借鉴其结构化知识整理思路，通过 Wiki API 检索原文，并结合 [Immich](https://github.com/immich-app/immich) 和 [ImmichMCP](https://github.com/barryw/ImmichMCP) 取回原图。
+感谢 [nashsu/llm_wiki](https://github.com/nashsu/llm_wiki) 的作者和贡献者。Agent-Wiki 是独立增强服务，直接使用 LLM Wiki 项目目录，保留原文、章节和原图的对应关系。
 
-[LLM Wiki 中文说明](https://github.com/nashsu/llm_wiki/blob/main/README_CN.md) · [python-docx](https://python-docx.readthedocs.io/) · [数据安全](SECURITY.md) · [MIT 许可证](LICENSE)
+[LLM Wiki 中文说明](https://github.com/nashsu/llm_wiki/blob/main/README_CN.md) · [python-docx](https://python-docx.readthedocs.io/) · [数据安全](SECURITY.md) · [MIT](LICENSE)

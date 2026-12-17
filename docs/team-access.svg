@@ -9,13 +9,13 @@
 <rect x="46" y="125" width="236" height="58" rx="16" fill="#e5f3ff" stroke="#d5dfe8" stroke-width="1.2"/>
 <text x="164" y="160" text-anchor="middle" font-size="17" font-weight="600" fill="#005cb8">挂载目录或 SFTP 写入</text>
 <rect x="378" y="125" width="236" height="58" rx="16" fill="#e5f3ff" stroke="#d5dfe8" stroke-width="1.2"/>
-<text x="496" y="160" text-anchor="middle" font-size="17" font-weight="600" fill="#005cb8">上传专用 MCP 存图</text>
+<text x="496" y="160" text-anchor="middle" font-size="17" font-weight="600" fill="#005cb8">写入项目媒体目录</text>
 <rect x="46" y="220" width="236" height="58" rx="16" fill="#e5f3ff" stroke="#d5dfe8" stroke-width="1.2"/>
 <text x="164" y="255" text-anchor="middle" font-size="17" font-weight="600" fill="#005cb8">LLM Wiki 图文索引</text>
 <rect x="378" y="220" width="236" height="58" rx="16" fill="#e5f3ff" stroke="#d5dfe8" stroke-width="1.2"/>
-<text x="496" y="255" text-anchor="middle" font-size="17" font-weight="600" fill="#005cb8">Immich 图片原件</text>
+<text x="496" y="255" text-anchor="middle" font-size="17" font-weight="600" fill="#005cb8">Wiki 图片原件</text>
 <rect x="46" y="315" width="236" height="58" rx="16" fill="#e5f3ff" stroke="#d5dfe8" stroke-width="1.2"/>
-<text x="164" y="350" text-anchor="middle" font-size="17" font-weight="600" fill="#005cb8">通过 Wiki API 查索引</text>
+<text x="164" y="350" text-anchor="middle" font-size="17" font-weight="600" fill="#005cb8">通过只读 MCP 查索引</text>
 <rect x="378" y="315" width="236" height="58" rx="16" fill="#e5f3ff" stroke="#d5dfe8" stroke-width="1.2"/>
 <text x="496" y="350" text-anchor="middle" font-size="17" font-weight="600" fill="#005cb8">通过只读 MCP 取原图</text>
 <path d="M164 183 V218" fill="none" stroke="#999fa4" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
