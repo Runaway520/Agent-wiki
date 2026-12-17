@@ -236,7 +236,7 @@ Agent-Wiki</a>
 <div class="label">从通用模型到企业专有能力</div>
 <h1 id="headline">企业私有知识库<br><em>让 AI 按企业规则回答</em></h1>
 <p>大语言模型擅长理解、比较和表达。企业知识库补上现行规则、业务口径和过去的取舍。两者结合，Agent 才能解释这一次该怎样做、为什么，以及还需要谁确认。</p>
-<div class="row"><a class="btn primary" href="#why">体验一个业务问题</a><a class="btn light" href="#practice">Agent 快速接入</a></div>
+<div class="row"><a class="btn primary" href="#why">体验一个业务问题</a><a class="btn light" href="#deploy">复制 Agent 部署提示词</a></div>
 </div>
 <figure class="art" aria-label="企业原文、图片、表格通过索引关联">
 <svg viewBox="0 0 660 490" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -325,8 +325,18 @@ Agent-Wiki</a>
 <details><summary>企业怎样评估自己的试点？</summary><p>建议用同一组资料分别做一份员工指引和一套培训讲义。对比原流程与知识库流程的取材时间、审核返工工时和模型费用。抽查每项参数能否定位原文，每张图是否符合版本。首次整理资料的成本与日常使用成本分开记录。</p></details>
 <details><summary>私有化部署后，资料会离开内网吗？</summary><p>仅将 Wiki 和 MCP 部署在内网还无法保证数据不出域。应核查编译、模型推理、智能体、导出文件和日志的去向。对有保密要求的资料，只使用获准环境。统一身份、审批、审计与跨项目隔离需要企业另行落实和验证。</p></details>
 </div></div></section>
+<section class="area pale" id="deploy"><div class="wrap">
+<div class="label">部署到团队服务器</div><h2>一套 Wiki，两个工作入口</h2>
+<p class="intro">维护人员在网页上传 Word，核对图文后发布。员工在 Codex 配置一次 HTTPS 地址和个人令牌，按需取回原文、表格和原图。</p>
+<div class="rolesjump"><a class="btn primary" href="https://github.com/Runaway520/Agent-wiki/archive/refs/heads/main.zip">下载源码 ZIP</a><a class="btn light" href="https://github.com/Runaway520/Agent-wiki/blob/main/docs/suite.md">查看部署手册 ↗</a><a class="btn light" href="#team">查看两类人员操作 ↓</a></div>
+<div class="codearea"><pre id="deployPrompt" class="cmd prompt" data-label="复制给部署 Agent">请在获准的 Linux 服务器部署 Agent-Wiki，复用一套 LLM Wiki。使用我提供的整合包，或从 https://github.com/Runaway520/Agent-wiki 获取源码并记录提交号。先读 AGENTS.md、SECURITY.md 和 docs/suite.md。
+核实系统、项目路径、非 root 属主、备份、模型数据边界、HTTPS 域名、证书及管理网段。已有 Wiki 不重复安装。全新环境按手册校验并安装官方 Wiki，完成图形会话和项目初始化后再继续。缺少必要输入时只询问缺项，不索取聊天明文密码。
+用 deploy.py 配置用户服务，按授权决定是否监听历史 DOCX。仅代理 HTTPS，限制管理入口。为维护员和员工分别签发个人令牌，安全交付，不把密钥写进对话、仓库或日志。默认关闭外部视觉模型，不动原库权限。
+先用合成 Word 和临时项目验证。核对员工无法越权、发布前不可见、发布后文字表格可查、原图哈希一致、撤回后失效。经授权再在目标地址验收。交付管理入口、MCP 地址、Codex 配置、验证记录与回滚步骤，未验证项单列。</pre></div>
+<p>已有项目直接复用。全新安装可在 Linux 构建自用整合包，需准备图形会话、项目、域名和证书。视觉检索按需启用。</p>
+</div></section>
 <section id="practice" class="area"><div class="wrap">
-<div class="label">Agent 快速接入</div><h2>从本地体验到企业只读查询</h2>
+<div class="label">本地体验</div><h2>先用一份样例验证图文关联</h2>
 <p class="intro">一套 LLM Wiki 项目保存文字、表格和原图。Agent-Wiki 通过只读 MCP 提供检索和取图，无需单独部署图库。</p>
 <div class="rolesjump"><a href="#team" class="btn light" id="maintainLink">我负责统一维护</a><a href="#team" class="btn light" id="useLink">我需要查资料</a></div>
 <div class="split"><div class="codearea">
@@ -352,23 +362,20 @@ py -3 install.py</pre></div>
 </div></section>
 <section class="area pale" id="team"><div class="wrap">
 <div class="sectionhead"><div><div class="label">分工与权限</div><h2>按岗位接入企业知识库</h2>
-<p class="intro">先选择你的角色。维护人员发布素材，使用人员只读查询。以下命令使用 Bash。</p></div>
-<a class="btn light" target="_blank" rel="noopener" href="https://github.com/Runaway520/Agent-wiki/blob/main/docs/deploy.md">Linux 部署指南 <svg class="icon"><use href="#arrow"/></svg></a></div>
-<div class="callout" style="background:white"><svg class="icon"><use href="#book"/></svg><p>准备 Python 3.10+ 和一个已授权的 LLM Wiki 项目。服务按项目目录隔离，请由管理员限制读者的系统账号和 SSH 命令。</p></div>
+<p class="intro">维护人员决定哪些版本可供检索。员工用个人令牌访问已发布资料。</p></div>
+<a class="btn light" target="_blank" rel="noopener" href="https://github.com/Runaway520/Agent-wiki/blob/main/docs/suite.md">Linux 部署指南 <svg class="icon"><use href="#arrow"/></svg></a></div>
+<div class="callout" style="background:white"><svg class="icon"><use href="#book"/></svg><p>上传即写入 Wiki。待审核和撤回只影响本服务的 HTTP MCP，原版目录和旧版接口应独立限制权限。</p></div>
 <div class="persona" role="group" aria-label="选择岗位"><button aria-pressed="true">知识库统一维护人员</button><button aria-pressed="false">知识库使用人员</button></div>
-<div id="owner"><h3>维护人员 · 核对原件后发布</h3><p>先完成本地安装。下面以挂载项目目录为例，请替换实际路径，暂存目录应位于仓库外。</p>
-<div class="details"><details open><summary><em>01</em>解析技术文档并检查图文</summary><div><pre class="cmd">source .venv/bin/activate
-STAGE=$(mktemp -d)
-python agent_wiki.py --project "$STAGE" import /private/sample.docx
-python agent_wiki.py --project "$STAGE" verify</pre><p>核对块号、章节和图片引用，确认原件获准发布。</p></div></details>
-<details><summary><em>02</em>发布到指定 Wiki 项目</summary><div><pre class="cmd">PROJECT=/srv/wiki/team
-python agent_wiki.py --project "$PROJECT" publish "$STAGE"
-python agent_wiki.py --project "$PROJECT" verify</pre><p>将原图、清单和 Markdown 交给同一个项目。确认只读账号能够读取新增文件。<a href="https://github.com/Runaway520/Agent-wiki/blob/main/docs/field-guide.md">远程部署与交接 ↗</a></p></div></details></div></div>
-<div id="reader" hidden><h3>使用人员 · 检索与取图</h3><p>请管理员提供已绑定项目的只读 SSH 别名。下例假定 wiki-reader 已设置固定命令。</p>
-<div class="details"><details open><summary><em>01</em>配置 Codex MCP</summary><div><pre class="cmd" data-label="TOML">[mcp_servers.agent_wiki]
-command = "ssh"
-args = ["-T", "-o", "BatchMode=yes", "wiki-reader"]</pre><p>重新加载后检查工具列表。<a href="https://github.com/Runaway520/Agent-wiki/blob/main/docs/reader.md">查询和导出说明 ↗</a></p></div></details>
-<details><summary><em>02</em>使用原图制作材料</summary><div><pre class="cmd prompt" data-label="Codex">$enterprise-wiki 搜索主机监控，核对文章版本和图片附近的原文，选取表格和一张原图。另列出处、授权状态和资料缺口。</pre><p>按章节和附近文字匹配候选图，确认后再调用 get_image 取原图。</p></div></details></div></div></div></section>
+<div id="owner"><h3>维护人员 · 从上传到发布</h3>
+<p>登录管理页，点击“上传 Word”，选择已获准进入 Wiki 的 DOCX，每份最多 16 MiB。打开“核对图文”，按章节检查表格和原图，确认后点“发布”。新版本发布时记得撤回旧版。</p>
+<div class="details"><details open><summary><em>01</em>让 Agent 协助验收</summary><div><pre class="cmd prompt" data-label="维护验收">请在隔离项目检查发布前后的查询结果，验证员工不能上传，原图和 Word 内嵌图片的 SHA-256 一致，撤回后旧编号无法取图。不要输出令牌。</pre></div></details>
+<details><summary><em>02</em>沿用原版导入入口</summary><div><p>经授权开启 --watch 后，保存在 raw/sources 中的 DOCX 会自动解析。若 Wiki 只保留转写结果，请从管理页上传原件。<a href="https://github.com/Runaway520/Agent-wiki/blob/main/docs/suite.md">查看详细配置 ↗</a></p></div></details></div></div>
+<div id="reader" hidden><h3>员工 · 配置一次即可查图文</h3><p>向管理员领取 MCP 地址与个人只读令牌。令牌放到 Codex 运行环境的 AGENT_WIKI_TOKEN，替换下面的示例域名，合并到 ~/.codex/config.toml 后重启客户端。</p>
+<div class="details"><details open><summary><em>01</em>配置 Codex MCP</summary><div><pre class="cmd prompt" data-label="TOML">[mcp_servers.agent_wiki]
+url = "https://knowledge.example.org/mcp"
+bearer_token_env_var = "AGENT_WIKI_TOKEN"
+tool_timeout_sec = 120</pre></div></details>
+<details><summary><em>02</em>使用原图制作材料</summary><div><pre class="cmd prompt" data-label="Codex">请检索已发布的主机监控资料，核对版本、正文和表格，再取回对应原图。按索引键和块号列出出处，缺图时明确说明。</pre></div></details></div></div></div></section>
 
 
 
@@ -486,7 +493,7 @@ args = ["-T", "-o", "BatchMode=yes", "wiki-reader"]</pre><p>重新加载后检�
 <section class="area faq" id="faq"><div class="wrap split"><div><div class="label">常见问题</div><h2>使用前，再确认几件事</h2>
 <div class="docs"><a href="https://github.com/Runaway520/Agent-wiki/blob/main/docs/operations.md" target="_blank" rel="noopener">完整操作手册 <svg class="icon"><use href="#arrow"/></svg></a><a href="https://github.com/Runaway520/Agent-wiki/blob/main/AGENTS.md" target="_blank" rel="noopener">Agent 手册 <svg class="icon"><use href="#arrow"/></svg></a></div></div>
 <div class="details">
-<details><summary>每张图片都要交给 AI 识别吗？</summary><p>不用。导入程序直接读取 Word 中的图片和章节，按文件字节去重。解析、去重和校验不调用大模型。没有章节线索的图片需要另行审阅。Wiki 编译、向量检索和 AI 写作可能产生额外费用。</p></details>
+<details><summary>每张图片都要交给 AI 识别吗？</summary><p>不用。导入程序直接读取 Word 中的图片和章节，按文件字节去重。解析、去重和校验不调用大模型。经授权配置视觉和向量模型后，也可按 AI 图片描述找候选图，使用前仍须核对原图。Wiki 编译、向量检索和 AI 写作可能产生额外费用。</p></details>
 <details><summary>只有 Python，没有服务器，能用到哪一步？</summary><p>运行安装器即可用合成样例完成 DOCX 导入、本地 MCP 检索和 Word 导出。接入正式项目时请单独验证权限。</p></details>
 <details><summary>为什么搜到文字却没有对应的图？</summary><p>确认文档已用本工具导入，先按章节名或邻近图注检索，再核对图片块号。检查隐藏清单、媒体文件和读取权限，校验失败时请维护人员检查原件。</p></details>
 <details><summary>可以完整还原复杂的 Word 排版吗？</summary><p>目前提取常规正文、内置标题、简单表格和嵌入的 PNG、JPEG。浮动位置、合并单元格、页眉页脚、文本框和修订等可能无法保留。单个 DOCX 上限 128 MiB，单图上限 16 MiB，网关还可能有更低的限制。</p></details>
