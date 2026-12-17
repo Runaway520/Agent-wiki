@@ -4,13 +4,31 @@
   <a href="https://runaway520.github.io/Agent-wiki/"><strong>在线浏览交互指南 ↗</strong></a>　·　
   <a href="https://github.com/Runaway520/Agent-wiki/raw/refs/heads/main/docs/index.html">下载离线 HTML</a>　·　
   <a href="#agent-快速接入">Agent 快速接入</a>　·　
-  <a href="docs/deploy.md">私有化部署</a>　·　
+  <a href="docs/suite.md">私有化部署</a>　·　
   <a href="docs/knowledge.md">知识建设指南</a>
 </p>
 
 **Agent-Wiki · 企业私有知识库**
 
-给 LLM Wiki 增加图文关联与只读 MCP。正文、表格、原图都放在同一个项目，按章节找图，按文件摘要验证。无需部署独立图库。
+维护人员上传 Word，核对正文、表格与原图后一键发布。员工在 Codex 配置一次 MCP 地址和个人令牌，即可从同一个 LLM Wiki 项目取材。无需单独部署图库。
+
+**[复制 AI 部署提示词 ↗](https://runaway520.github.io/Agent-wiki/#deploy)　｜　[下载源码包](https://github.com/Runaway520/Agent-wiki/archive/refs/heads/main.zip)　｜　[Linux 整合部署](docs/suite.md)　｜　[员工配置](client/http.example.toml)**
+
+[![图文管理后台，演示文件分别处于已发布和待审核状态](docs/screenshots/console.png)](https://runaway520.github.io/Agent-wiki/#deploy)
+
+<details>
+<summary>给部署 Agent 的完整提示词</summary>
+
+~~~text
+请在获准的 Linux 服务器部署 Agent-Wiki，复用一套 LLM Wiki。使用我提供的整合包，或从 https://github.com/Runaway520/Agent-wiki 获取源码并记录提交号。先读 AGENTS.md、SECURITY.md 和 docs/suite.md。
+核实系统、项目路径、非 root 属主、备份、模型数据边界、HTTPS 域名、证书及管理网段。已有 Wiki 不重复安装。全新环境按手册校验并安装官方 Wiki，完成图形会话和项目初始化后再继续。缺少必要输入时只询问缺项，不索取聊天明文密码。
+用 deploy.py 配置用户服务，按授权决定是否监听历史 DOCX。仅代理 HTTPS，限制管理入口。为维护员和员工分别签发个人令牌，安全交付，不把密钥写进对话、仓库或日志。默认关闭外部视觉模型，不动原库权限。
+先用合成 Word 和临时项目验证。核对员工无法越权、发布前不可见、发布后文字表格可查、原图哈希一致、撤回后失效。经授权再在目标地址验收。交付管理入口、MCP 地址、Codex 配置、验证记录与回滚步骤，未验证项单列。
+~~~
+
+</details>
+
+已有项目直接接入。新装可用 `python3 deploy.py bundle ../Agent-Wiki-linux` 在匹配目标的 Linux 构建机上生成包含官方 deb 和 Python 依赖的自用整合包。官方桌面端仍需图形会话与首次项目配置。管理页与原版共用目录，网页按钮通过可选代理配置接入。
 
 **大模型提供通用能力，知识库让 Agent 依据企业的制度、数据和经验回答问题。**
 
@@ -61,7 +79,7 @@
 
 [![从本地合成样例到企业只读查询，选择 Windows、Linux、macOS 或 AI Agent 安装](docs/screenshots/agent.png)](https://runaway520.github.io/Agent-wiki/#practice)
 
-**[维护人员入库](docs/field-guide.md)**　｜　**[部署只读 MCP](docs/deploy.md)**　｜　**[Codex 调用与 Word 导出](docs/reader.md)**
+**[管理后台与 HTTP MCP](docs/suite.md)**　｜　**[本地试用与 SSH](docs/deploy.md)**　｜　**[命令行导出 Word](docs/reader.md)**
 
 先用 Python 3.10+ 试一份虚构样例。安装器会在虚拟环境中运行测试，通过本地 MCP 取回图片并生成 Word。
 
@@ -71,7 +89,7 @@ cd Agent-wiki
 python install.py
 ~~~
 
-已有 Wiki 时，在维护端导入获准 DOCX。读者用 MCP 检索章节和候选图片，核对上下文后再取原图。服务端只需标准库，可通过 SSH 使用，不开放额外端口。
+以上命令只跑合成样例。团队部署请使用 [deploy.py 和 HTTP 指南](docs/suite.md)。审核仅控制此 HTTP 接口，旧版 stdio、SSH、原版 Wiki 和文件系统需要分别限制。
 
 ## 从原始资料到交付物
 
@@ -89,7 +107,7 @@ python install.py
 | 组织材料 | get_materials 选取同一索引的有序内容块，get_image 取回已核验的 PNG/JPEG |
 | 导出样章 | aw_client.py 生成 bundle.json、图片和可编辑的 report.docx |
 
-当前支持 DOCX 常规段落、Word 内置标题、简单表格和内嵌 PNG/JPEG。复杂版式、浮动位置、文本框及合并单元格可能无法保留。单个 DOCX 最大 128 MiB，解压总量 256 MiB。检索使用文字线索，不能识别图内像素。既有文档需由本工具导入。模型问答及其他交付格式取决于 Agent 和获准的工具。
+当前支持 DOCX 常规段落、Word 内置标题、简单表格和内嵌 PNG/JPEG。复杂版式、浮动位置、文本框及合并单元格可能无法保留。单个 DOCX 最大 128 MiB，解压总量 256 MiB。管理页上传上限 16 MiB。默认用章节与邻近文字找图。HTTP 服务可选配视觉描述和向量模型，通过 search_visual 查询描述。既有增强索引需逐个登记审核。模型问答及其他交付格式取决于 Agent 和获准的工具。
 
 [数据与权限](docs/architecture.md) · [运维、限额和旧版迁移](docs/operations.md) · [Agent 任务示例](docs/agents.md) · [Codex Skill](.agents/skills/enterprise-wiki/SKILL.md)
 

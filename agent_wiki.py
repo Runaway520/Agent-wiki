@@ -99,7 +99,7 @@ def publish(project, doc, images):
 
 
 def ingest(project, source):
-    from dwi import extract
+    from docx_source import extract
     doc, images = extract(source)
     return publish(project, doc, images)
 

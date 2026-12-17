@@ -34,3 +34,8 @@ server/library/
 raw/sources/aw-*.md
 wiki/media/agent-wiki/
 materials/
+.server/
+wheels/
+*.deb
+*.tar.gz
+SHA256SUMS

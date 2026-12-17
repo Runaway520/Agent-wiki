@@ -1,0 +1,5 @@
+# Merge into your Codex config.toml. Set the personal token outside this file.
+[mcp_servers.agent_wiki]
+url = "https://knowledge.example.org/mcp"
+bearer_token_env_var = "AGENT_WIKI_TOKEN"
+tool_timeout_sec = 120

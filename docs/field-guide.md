@@ -1,5 +1,7 @@
 # 从一份 Word 到项目里的图文索引
 
+> 网页上传、审核、个人令牌、HTTPS MCP 与可选视觉检索请先看 [团队整合版](suite.md)。下文涉及命令行和 SSH 的操作独立于网页审核权限。
+
 ## 1. 先试合成样例
 
 在维护电脑准备 Git 和 Python 3.10+，进入新的工作目录。Windows 可用 PowerShell，Linux 和 macOS 可用终端。

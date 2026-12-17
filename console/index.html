@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agent-Wiki · 图文管理</title><link rel="stylesheet" href="/style.css"><script src="/admin.js" defer></script></head>
+<body><header><nav><b><i>W</i> Agent-Wiki</b><span>图文管理</span>
+<a id="wiki" hidden target="_blank" rel="noopener noreferrer">打开 LLM Wiki ↗</a><button id="exit" hidden>退出</button></nav></header>
+<main>
+<section id="login"><small>AGENT-WIKI　/　维护人员</small><h1>管理项目资料</h1>
+<p>使用本项目的管理令牌登录。员工请在自己的智能体中配置只读 MCP。</p>
+<form><input id="token" type="password" autocomplete="off" required placeholder="管理令牌" aria-label="管理令牌"><button class="primary">登录</button></form></section>
+<p role="status" id="notice"></p>
+<div hidden id="desk">
+<div class="heading"><div><small>LLM WIKI　/　项目资料</small><h1>图文资料库</h1></div>
+<div><button id="refresh">刷新</button> <button id="upload" class="primary">＋ 上传 Word</button><input type="file" multiple accept=".docx" hidden id="file"></div></div>
+<p>仅上传获准进入 Wiki 的 DOCX，每份最多 16 MiB。检查章节和原图后发布，员工即可通过 MCP 查询。</p>
+<div id="stats"></div><p id="status"></p>
+<section id="catalog"><div class="heading"><h2>文件与版本</h2><input type="search" id="filter" placeholder="按文件名筛选" aria-label="按文件名筛选"></div>
+<div id="list"></div></section>
+<dialog><div class="heading"><h2 id="title"></h2><button id="close">关闭</button></div><div id="detail"></div></dialog>
+</div></main></body></html>
