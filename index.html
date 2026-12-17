@@ -306,7 +306,7 @@ Agent-Wiki</a>
 <p class="intro">在 Codex 中打开已接入企业知识库的项目，把下面的示例换成客户的实际需求后发送。</p>
 <ol class="howsteps">
 <li><span><svg class="icon" aria-hidden="true"><use href="#file"/></svg></span><strong>提出需求</strong><p>说明客户目标和交付格式</p></li>
-<li><span><svg class="icon" aria-hidden="true"><use href="#search"/></svg></span><strong>Agent 查资料</strong><p>查 Wiki 原文，取 Immich 原图</p></li>
+<li><span><svg class="icon" aria-hidden="true"><use href="#search"/></svg></span><strong>Agent 查资料</strong><p>查 Wiki 原文，取同版原图</p></li>
 <li><span><svg class="icon" aria-hidden="true"><use href="#check"/></svg></span><strong>复核方案</strong><p>核对产品、服务范围和配图</p></li>
 </ol>
 <pre class="cmd prompt" data-label="发给 Codex 的提示词">$enterprise-wiki 客户计划新建 IDC 机房，希望集中查看设备状态，异常时通知值班员。
@@ -320,14 +320,14 @@ Agent-Wiki</a>
 <div class="biznav" role="group" aria-label="业务场景"><button aria-pressed="true">经营决策</button><button aria-pressed="false">数据分析</button><button aria-pressed="false">市场研究</button><button aria-pressed="false">人力行政</button><button aria-pressed="false">财务采购</button><button aria-pressed="false">法务品牌</button><button aria-pressed="false">生产质量</button><button aria-pressed="false">售前投标</button><button aria-pressed="false">实施交付</button><button aria-pressed="false">客服运维</button><button aria-pressed="false">产品研发</button><button aria-pressed="false">员工培训</button></div>
 <div class="bizbody" aria-live="polite"><div><h3 id="question"></h3><p><b>所需资料</b><span id="input"></span></p><p id="action"></p><p><b>审核重点</b><span id="review"></span></p></div><div class="proof"><p>建议交付物</p><strong id="outcome"></strong><hr><p>试点观察指标</p><strong id="metric"></strong></div></div>
 <p id="proofline">这些是试点建议。实时数据、审批进度和业务操作需要独立的系统访问权限，以上示例没有调用真实业务系统。</p>
-<div id="value"><div class="valuegrid"><div><div class="label">从内容回到原始证据</div><h2>怎样确认配图用对了？</h2><p>维护人员先选定有效版本。使用人员从 Wiki 找到对应段落，再按图片编号从 Immich 取回原图，核对图文是否匹配。</p></div>
+<div id="value"><div class="valuegrid"><div><div class="label">从内容回到原始证据</div><h2>怎样确认配图用对了？</h2><p>维护人员先选定有效版本。使用人员从 Wiki 找到对应段落，再按索引键和块号从同一项目取回原图，核对图文是否匹配。</p></div>
 <div class="facts"><div class="label">交付前核对三项</div><div class="stats"><div><strong>01</strong><span>原文版本</span></div><div><strong>02</strong><span>图片内容</span></div><div><strong>03</strong><span>使用授权</span></div></div><p>找不到对应原图时，标记缺图并请维护人员核查。<a href="https://github.com/Runaway520/Agent-wiki/blob/main/docs/field-guide.md" target="_blank" rel="noopener">查看核对步骤 ↗</a></p></div></div>
 <details><summary>企业怎样评估自己的试点？</summary><p>建议用同一组资料分别做一份员工指引和一套培训讲义。对比原流程与知识库流程的取材时间、审核返工工时和模型费用。抽查每项参数能否定位原文，每张图是否符合版本。首次整理资料的成本与日常使用成本分开记录。</p></details>
-<details><summary>私有化部署后，资料会离开内网吗？</summary><p>仅将 Wiki 和图库部署在内网还无法保证数据不出域。应核查编译、模型推理、智能体、导出文件和日志的去向。对有保密要求的资料，只使用获准环境。统一身份、审批、审计与跨项目隔离需要企业另行落实和验证。</p></details>
+<details><summary>私有化部署后，资料会离开内网吗？</summary><p>仅将 Wiki 和 MCP 部署在内网还无法保证数据不出域。应核查编译、模型推理、智能体、导出文件和日志的去向。对有保密要求的资料，只使用获准环境。统一身份、审批、审计与跨项目隔离需要企业另行落实和验证。</p></details>
 </div></div></section>
 <section id="practice" class="area"><div class="wrap">
 <div class="label">Agent 快速接入</div><h2>从本地体验到企业只读查询</h2>
-<p class="intro">还没有服务时，先用合成数据检查客户端。已配置 Wiki 和 Immich 的团队可以按角色直接查看实操。</p>
+<p class="intro">一套 LLM Wiki 项目保存文字、表格和原图。Agent-Wiki 通过只读 MCP 提供检索和取图，无需单独部署图库。</p>
 <div class="rolesjump"><a href="#team" class="btn light" id="maintainLink">我负责统一维护</a><a href="#team" class="btn light" id="useLink">我需要查资料</a></div>
 <div class="split"><div class="codearea">
 <div class="tabs" role="group" aria-label="选择安装方式"><button aria-pressed="true">Windows</button><button aria-pressed="false">Linux / macOS</button><button aria-pressed="false">AI Agent</button></div>
@@ -339,9 +339,9 @@ py -3 install.py</pre></div>
 </div>
 <div class="install-copy">
 <h3 style="margin-top:0">怎样知道安装成功？</h3>
-<p>终端显示 <code>OK</code> 和 <code>DOCX OK</code> 后，打开最后一行打印的 <code>demo/run-*/</code> 目录。</p>
+<p>终端显示 <code>OK</code> 和 <code>DOCX OK</code> 后，打开终端打印路径所属的 <code>demo/run-*/</code> 目录。</p>
 <div class="check"><svg class="icon"><use href="#check"/></svg><span><b>sample.docx</b>　原文两处引用同一张图。</span></div>
-<div class="check"><svg class="icon"><use href="#check"/></svg><span><b>data/images/</b>　去重后只有一个 PNG 文件。</span></div>
+<div class="check"><svg class="icon"><use href="#check"/></svg><span><b>project/wiki/media/agent-wiki/</b>　去重后只有一个 PNG 文件。</span></div>
 <div class="check"><svg class="icon"><use href="#check"/></svg><span><b>materials/</b>　可交给智能体的素材包。</span></div><div class="check"><svg class="icon"><use href="#check"/></svg><span><b>report.docx</b>　样章含可编辑表格和内嵌原图。</span></div>
 <h3>再试一次重复导入</h3>
 <p>安装器已经用同一文件做了两次导入。找到 <code>unchanged</code>，就表示第二次跳过了未改动的资料。</p>
@@ -352,57 +352,69 @@ py -3 install.py</pre></div>
 </div></section>
 <section class="area pale" id="team"><div class="wrap">
 <div class="sectionhead"><div><div class="label">分工与权限</div><h2>按岗位接入企业知识库</h2>
-<p class="intro">先选择你的角色。两种角色共用客户端，分别使用写入和只读凭据。以下命令使用 Bash。</p></div>
+<p class="intro">先选择你的角色。维护人员发布素材，使用人员只读查询。以下命令使用 Bash。</p></div>
 <a class="btn light" target="_blank" rel="noopener" href="https://github.com/Runaway520/Agent-wiki/blob/main/docs/deploy.md">Linux 部署指南 <svg class="icon"><use href="#arrow"/></svg></a></div>
-<div class="callout" style="background:white"><svg class="icon"><use href="#book"/></svg><p>请先准备带鉴权的 LLM Wiki 项目、Immich 图库及分开的上传和只读 MCP 入口。下方使用本机回环地址作为示例。真实地址和权限由管理员提供，令牌通过私有环境变量注入。</p></div>
+<div class="callout" style="background:white"><svg class="icon"><use href="#book"/></svg><p>准备 Python 3.10+ 和一个已授权的 LLM Wiki 项目。服务按项目目录隔离，请由管理员限制读者的系统账号和 SSH 命令。</p></div>
 <div class="persona" role="group" aria-label="选择岗位"><button aria-pressed="true">知识库统一维护人员</button><button aria-pressed="false">知识库使用人员</button></div>
-<div id="owner"><h3>维护人员 · 管理资料全周期</h3><p>使用指定项目的目录写权限和上传专用 MCP。审核原件、划分客户范围、发布有效版本。日常使用人员无需这两项写权限。</p>
-<p><a href="https://github.com/Runaway520/Agent-wiki/blob/main/docs/field-guide.md" target="_blank" rel="noopener">Windows、Linux 与 SSH 配置详解 ↗</a></p><div class="details">
-<details open><summary><em>01</em>导入机 · 先在本地检查资料</summary><div>
-<p>把允许处理的 DOCX 放入 <code>inbox</code> 目录。先核对预览目录下的章节、图表、文件名和客户信息。预检不会上传图片。</p>
-<pre class="cmd">source .venv/bin/activate
-python dwi.py import ./inbox --data ./work/preview</pre>
-<p>对照原文检查 <code>work/preview/sources/</code>。预检生成的是本地图片编号，不能直接发布到团队 Wiki。</p></div></details>
-<details><summary><em>02</em>导入机 · 去重并上传已审核的原图</summary><div>
-<p>确认目录内每份资料都可入库。示例使用本机上传端口 5051，<code>LIBRARY_ID</code> 用来区分图库。每个权限范围使用独立的数据目录。</p>
-<pre class="cmd">export IMMICH_MCP_URL=http://127.0.0.1:5051/mcp
-export LIBRARY_ID=demo-library
-export MCP_MODE=static
-python dwi.py import ./inbox --data ./work/catalog --upload</pre>
-<p>上传成功后，在 <code>work/catalog/sources/</code> 内检查 Markdown 是否包含章节、图片编号和摘要。对照图库确认图片确实存在。</p></div></details>
-<details><summary><em>03</em>Wiki 主机 · 发布索引并检查检索结果</summary><div>
-<p>在能访问指定 Wiki 项目目录的电脑执行。把示例路径替换为实际项目的 <code>raw/sources</code>，把项目 ID 换成真实值，并通过环境变量注入 <code>LLM_WIKI_API_TOKEN</code>。发布会复制本批目录中的<b>全部索引</b>，包括旧版。</p>
-<pre class="cmd">export LLM_WIKI_URL=http://127.0.0.1:19828
-export LLM_WIKI_PROJECT=replace-with-project-id
-python dwi.py publish /path/to/project/raw/sources --data ./work/catalog
-python dwi.py search "主机监控"</pre>
-<p>记录发布输出的 <code>raw/sources/dwi-….md</code>。如果自动监视没有发现来源，确认允许产生编译费用后再执行 <code>python dwi.py rescan</code>。等待索引完成再查一次。</p></div></details>
-<details><summary><em>04</em>核对原件和全部配图</summary><div><p>交接已有资料时可直接从本步开始。切换到同项目的 Wiki 和图库只读配置，保留原件文件名。以下命令会下载全部关联原图做校验，不重新上传。</p>
-<pre class="cmd">read -rp "输入审核过的 dwi- 索引键 " KEY
-read -rp "输入原始 DOCX 完整路径 " SRC
-python dwi.py doctor "$KEY" --source "$SRC"</pre>
-<p>有配图的文档应依次出现 Index OK、Source OK 和 Immich OK。比对失败时先查原件版本和最后显示的块号，不使用相近图代替。</p></div></details>
-<details><summary><em>05</em>交接、更新与撤回</summary><p>向使用人员交接有效版本、允许用途、测试关键词、索引键和一张图片的块号。通过企业凭据系统单独分配只读权限。请对方在没有导入缓存的目录验收，确认能查原文、取原图且无法跨项目访问。</p><p>新版发布后更新有效清单。旧索引不会自动失效，撤回时同步检查派生文章、原图、缓存和导出副本。删除共用图片前核查其他引用。</p></details></div></div>
-<div id="reader" hidden><h3>使用人员 · 只读检索与取材</h3><p>向维护人员领取获准项目、有效版本、只读入口和测试关键词。无需原件目录或上传凭据。先在完整仓库根目录安装客户端，再向工具进程注入配置。</p>
-<p><a href="https://github.com/Runaway520/Agent-wiki/blob/main/docs/reader.md" target="_blank" rel="noopener">逐项配置 Wiki、Immich 和 Codex Skill ↗</a></p>
-<div class="details"><details open><summary><em>01</em>核对只读配置和 Wiki 连接</summary><div><p>配置 LLM_WIKI_URL、LLM_WIKI_PROJECT、LLM_WIKI_API_TOKEN、IMMICH_MCP_URL 和 MCP_MODE。远程 HTTPS MCP 还需 IMAGE_WIKI_TOKEN。返回原图 URL 时另配 IMMICH_URL 和 IMMICH_API_KEY。客户端不会自动读取 .env.example。</p><pre class="cmd">source .venv/bin/activate
-python dwi.py doctor</pre><p>Wiki OK 表明项目可读。若看到 Image NOT checked，仍需在下一步验证图片。目录中没有索引时，请维护人员检查发布位置。</p></div></details><details><summary><em>02</em>读者电脑 · 取出跨格式素材包</summary><div>
-<p>在另一台装好工具的电脑上，配置同一 Wiki 的地址、项目 ID、鉴权令牌以及只读 MCP。这里假设本机 5050 已连接到只读端，采用内联原图模式。远程 HTTPS 入口还需 <code>IMAGE_WIKI_TOKEN</code>。</p>
-<pre class="cmd">python dwi.py search "主机监控"
-python dwi.py catalog "主机监控"
-KEY='dwi-替换为实际64位摘要'
-python dwi.py inspect "$KEY" --wiki --find "主机监控" --context 3</pre>
-<p>KEY 取自原始 Markdown 文件名，去掉 <code>.md</code> 后缀。看清块号再运行下面的命令。示例使用第 1 至 4 块，实际请按原文调整。只需文字时可直接引用已核对的原文。输出目录须为新目录。</p>
-<pre class="cmd">read -rp "输入带 assetId 的图片块号 " N
-python dwi.py doctor "$KEY" --image "$N"</pre><p>图片核验通过时显示 Immich OK。图片块号与图片编号不同。仅需文字时可跳过图片检查。</p><pre class="cmd">python dwi.py bundle "$KEY" materials --wiki --blocks 1 2 3 4</pre>
-<p>打开 materials/bundle.json 核对引用，若选择了图片，检查 images/ 中的原图。素材包包含内部来源，不能直接对外分发。图片摘要不一致时，程序会停止导出。</p></div></details>
-<details><summary><em>03</em>交给智能体 · 按场景制作不同材料</summary><div><p>将下面的任务说明交给已获准读取素材目录、具备演示文稿制作工具的智能体。其他场景可替换读者和目标格式。</p><pre class="cmd prompt" data-label="AI Agent">请读取 materials/bundle.json 和其中引用的本地图片，为运维培训制作 3 页 PPT。依次讲清监控对象、采样曲线和排查方法。保留原图和指标单位，把演示数据标清楚。未覆盖的内容列为待确认，不编造性能承诺。将来源与块号另存为内部核查表。若无法生成 PPTX，请提供逐页文案和配图位置，并说明限制。</pre><p>仅需 Word 样章时，可直接用以下命令。</p><pre class="cmd">python dwi.py report "$KEY" sample-report.docx --wiki --blocks 1 2 3 4</pre></div></details>
-<details><summary><em>04</em>在 Codex 中调用企业知识库 Skill</summary><div><p>用 Codex 打开完整仓库。项目自带 .agents/skills/enterprise-wiki，指导智能体通过本地客户端访问两项服务。请确认智能体进程继承只读配置。</p><pre class="cmd prompt" data-label="Codex">$enterprise-wiki 检查连接并查找“主机监控”。核对版本，选取正文、表格和关联原图，验证图片后导出到新的私有目录。列出来源和缺失项，不上传资料。</pre><p>交付前复核依据、授权与脱敏情况。遇到缺图或过期内容，向维护人员反馈索引键与块号，不自行改库。</p></div></details></div></div></div></section>
+<div id="owner"><h3>维护人员 · 核对原件后发布</h3><p>先完成本地安装。下面以挂载项目目录为例，请替换实际路径，暂存目录应位于仓库外。</p>
+<div class="details"><details open><summary><em>01</em>解析技术文档并检查图文</summary><div><pre class="cmd">source .venv/bin/activate
+STAGE=$(mktemp -d)
+python agent_wiki.py --project "$STAGE" import /private/sample.docx
+python agent_wiki.py --project "$STAGE" verify</pre><p>核对块号、章节和图片引用，确认原件获准发布。</p></div></details>
+<details><summary><em>02</em>发布到指定 Wiki 项目</summary><div><pre class="cmd">PROJECT=/srv/wiki/team
+python agent_wiki.py --project "$PROJECT" publish "$STAGE"
+python agent_wiki.py --project "$PROJECT" verify</pre><p>将原图、清单和 Markdown 交给同一个项目。确认只读账号能够读取新增文件。<a href="https://github.com/Runaway520/Agent-wiki/blob/main/docs/field-guide.md">远程部署与交接 ↗</a></p></div></details></div></div>
+<div id="reader" hidden><h3>使用人员 · 检索与取图</h3><p>请管理员提供已绑定项目的只读 SSH 别名。下例假定 wiki-reader 已设置固定命令。</p>
+<div class="details"><details open><summary><em>01</em>配置 Codex MCP</summary><div><pre class="cmd" data-label="TOML">[mcp_servers.agent_wiki]
+command = "ssh"
+args = ["-T", "-o", "BatchMode=yes", "wiki-reader"]</pre><p>重新加载后检查工具列表。<a href="https://github.com/Runaway520/Agent-wiki/blob/main/docs/reader.md">查询和导出说明 ↗</a></p></div></details>
+<details><summary><em>02</em>使用原图制作材料</summary><div><pre class="cmd prompt" data-label="Codex">$enterprise-wiki 搜索主机监控，核对文章版本和图片附近的原文，选取表格和一张原图。另列出处、授权状态和资料缺口。</pre><p>按章节和附近文字匹配候选图，确认后再调用 get_image 取原图。</p></div></details></div></div></div></section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 <section id="concept" class="area"><div class="wrap"><div class="archpair"><div>
 <div class="label">架构原理</div><h2>文字与原图，靠什么关联？</h2>
 <h3>01　统一维护人员整理原件</h3><p>先核对版本、授权和适用范围。导入程序按顺序解析 DOCX 中的文字、表格和图片，保留章节与原文位置。</p>
-<h3>02　Immich 存原图，Wiki 存索引</h3><p>图片按文件内容去重后上传至 Immich。程序将返回的图片编号（assetId）与摘要写在配图对应位置，再把含正文和表格的索引发布到 LLM Wiki。</p>
-<h3>03　使用人员按任务取材</h3><p>智能体按主题查询 Wiki。选定原文后，客户端通过只读 MCP 按编号取回图片，并校验 SHA-256。使用人员确认版本和用途后，再按模板制作材料。</p>
+<h3>02　原图和索引放进同一个 Wiki 项目</h3><p>图片按内容去重，保存在 wiki/media/agent-wiki。每个图片块保留原始位置、所属章节和文件摘要。同一张图在两处使用，保留两处引用。</p>
+<h3>03　使用人员按任务取材</h3><p>先查章节和邻近文字，再用索引键和块号取图。服务读取指定项目的原图，核验 SHA-256 后返回。导出工具可生成素材包和 Word 样章。</p>
 <div class="callout"><svg class="icon"><use href="#link"/></svg><p>编号用来找图，摘要用来核对文件。图片的对外使用权仍需人工确认。</p></div>
 </div><figure><svg xmlns="http://www.w3.org/2000/svg" width="660" height="907" viewBox="0 0 660 907" role="img" font-family="Segoe UI, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
 <title>企业资料入库、图文关联与智能体取材</title>
@@ -425,11 +437,11 @@ python dwi.py doctor "$KEY" --image "$N"</pre><p>图片核验通过时显示 Imm
 <rect x="456" y="281" width="154" height="58" rx="16" fill="#e5f3ff" stroke="#d5dfe8" stroke-width="1.2"/>
 <text x="533" y="316" text-anchor="middle" font-size="17" font-weight="600" fill="#005cb8">图片去重</text>
 <rect x="446" y="358" width="174" height="58" rx="16" fill="#e5f3ff" stroke="#d5dfe8" stroke-width="1.2"/>
-<text x="533" y="393" text-anchor="middle" font-size="17" font-weight="600" fill="#005cb8">Immich 保存原图</text>
+<text x="533" y="393" text-anchor="middle" font-size="17" font-weight="600" fill="#005cb8">Wiki 保存原图</text>
 <path d="M533 262 V279" fill="none" stroke="#999fa4" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#flowArrow)"/>
 <path d="M533 339 V356" fill="none" stroke="#999fa4" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#flowArrow)"/>
 <rect x="411" y="441" width="168" height="58" rx="16" fill="#e5f3ff" stroke="#d5dfe8" stroke-width="1.2"/>
-<text x="495" y="476" text-anchor="middle" font-size="17" font-weight="600" fill="#005cb8">返回图片 ID</text>
+<text x="495" y="476" text-anchor="middle" font-size="17" font-weight="600" fill="#005cb8">记录图片摘要</text>
 <path d="M495 416 V439" fill="none" stroke="#999fa4" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#flowArrow)"/>
 <rect x="224" y="525" width="188" height="58" rx="16" fill="#e5f3ff" stroke="#d5dfe8" stroke-width="1.2"/>
 <text x="318" y="560" text-anchor="middle" font-size="17" font-weight="600" fill="#005cb8">生成图片索引</text>
@@ -475,13 +487,13 @@ python dwi.py doctor "$KEY" --image "$N"</pre><p>图片核验通过时显示 Imm
 <div class="docs"><a href="https://github.com/Runaway520/Agent-wiki/blob/main/docs/operations.md" target="_blank" rel="noopener">完整操作手册 <svg class="icon"><use href="#arrow"/></svg></a><a href="https://github.com/Runaway520/Agent-wiki/blob/main/AGENTS.md" target="_blank" rel="noopener">Agent 手册 <svg class="icon"><use href="#arrow"/></svg></a></div></div>
 <div class="details">
 <details><summary>每张图片都要交给 AI 识别吗？</summary><p>不用。导入程序直接读取 Word 中的图片和章节，按文件字节去重。解析、去重和校验不调用大模型。没有章节线索的图片需要另行审阅。Wiki 编译、向量检索和 AI 写作可能产生额外费用。</p></details>
-<details><summary>只有 Python，没有服务器，能用到哪一步？</summary><p>可以在本机完成预检、提取图片、查询索引和重组 Word。使用预检目录的文件名作为 KEY，运行 <code>inspect</code> 、<code>bundle</code> 和 <code>report</code> 时去掉 <code>--wiki</code>，加上 <code>--data ./work/preview</code>。跨电脑检索和按 ID 下载原图才需要共享服务。</p></details>
-<details><summary>为什么能搜到文字，却没有对应的图？</summary><p>先看原始 Markdown 源文件中是否保存了真实的 assetId。编译后的页面可能会省略它。再核对图库账号、下载权限和版本。若返回的是 URL，需要另配获准的 Immich 地址及只读密钥。不要用相似截图替换缺失原图。</p></details>
+<details><summary>只有 Python，没有服务器，能用到哪一步？</summary><p>运行安装器即可用合成样例完成 DOCX 导入、本地 MCP 检索和 Word 导出。接入正式项目时请单独验证权限。</p></details>
+<details><summary>为什么搜到文字却没有对应的图？</summary><p>确认文档已用本工具导入，先按章节名或邻近图注检索，再核对图片块号。检查隐藏清单、媒体文件和读取权限，校验失败时请维护人员检查原件。</p></details>
 <details><summary>可以完整还原复杂的 Word 排版吗？</summary><p>目前提取常规正文、内置标题、简单表格和嵌入的 PNG、JPEG。浮动位置、合并单元格、页眉页脚、文本框和修订等可能无法保留。单个 DOCX 上限 128 MiB，单图上限 16 MiB，网关还可能有更低的限制。</p></details>
 <details><summary>生成的样章可以直接用于投标吗？</summary><p>样章用于继续编辑。交付前应核对产品版本、参数依据、图片授权和脱敏情况，并逐页检查版式。历史截图只说明当时显示的内容。参阅<a href="https://github.com/Runaway520/Agent-wiki/blob/main/docs/evidence.md" target="_blank" rel="noopener">方案编写与核查表</a>。</p></details>
 </div></div></section>
 </main>
-<footer><div class="wrap"><span>Agent-Wiki　·　致谢 <a href="https://github.com/nashsu/llm_wiki">LLM Wiki</a>、<a href="https://github.com/immich-app/immich">Immich</a> 与 <a href="https://github.com/barryw/ImmichMCP">ImmichMCP</a></span><div class="row"><a href="https://github.com/Runaway520/Agent-wiki" target="_blank" rel="noopener"><svg class="icon"><use href="#github"/></svg>项目源码</a><a href="#top">回到顶部 ↑</a></div></div></footer>
+<footer><div class="wrap"><span>Agent-Wiki　·　致谢 <a href="https://github.com/nashsu/llm_wiki">LLM Wiki</a></span><div class="row"><a href="https://github.com/Runaway520/Agent-wiki" target="_blank" rel="noopener"><svg class="icon"><use href="#github"/></svg>项目源码</a><a href="#top">回到顶部 ↑</a></div></div></footer>
 <div role="status" id="toast" hidden></div>
 <script>
 const $=selector=>document.querySelector(selector);
@@ -508,10 +520,10 @@ const chart='<div class="chart">'+[32,40,74,56,31,42,64,37,51,49,72,41].map(n=>'
 const steps=[
 ['把 Word 按顺序拆开','先看“主机监控”这一节。程序按原来的顺序读出标题、说明、指标表和配图，分别标为第 1 至 4 块。以后只选这四块，就能取出完整的一节。',
 '<div class="sheet"><div class="file">'+icon('file')+'sample.docx</div>'+[['book','标题','示例园区 · 主机监控'],['file','正文','第三次采样达到 74%'],['grid','表格','对象及采样次数'],['pic','配图','处理器使用率']].map((v,i)=>'<div class="block">'+icon(v[0])+'<b>'+(i+1)+' · '+v[1]+'</b><span>'+v[2]+'</span></div>').join('')+'<p>交接记录中，还引用了同一张图。</p></div>'],
-['两处引用，只存一张原图','程序逐张核对文件摘要，把相同的原图上传一次。Immich 返回图片编号后，程序将编号写到两个章节下。这样，查任一章节都能找到这张图。',
-'<div class="dbwrap"><div class="database"><b>LLM Wiki · 章节索引</b><p>主机监控　→　图 A<br>交接记录　→　图 A</p></div><div class="join">↓　同一图片 ID　↓</div><div class="database"><b>Immich · 图 A 原件</b>'+chart+'</div></div>'],
-['搜“主机监控”，读相邻段落','另一位同事只要有相应的读取权限，就能从 Wiki 查到原始索引。先确认标题、版本和上下文，选中第 1 至 4 块，再按图片编号取回原件。',
-'<div class="searchbox"><div class="query">'+icon('search')+'主机监控</div><div class="match"><small>示例园区 / 第 1 至 4 块</small><b>主机监控</b><p>十二次采样中，第三次处理器使用率最高……</p></div><div class="match"><small>关联素材</small><b>图 A　·　处理器使用率</b><p>从原始索引读取图片编号和文件摘要</p></div></div>'],
+['两处引用，只存一张原图','程序核对图片摘要，将相同图片保存在同一项目的媒体目录。两处引用各有自己的块号，按章节可找到同一份原图。',
+'<div class="dbwrap"><div class="database"><b>LLM Wiki · 章节索引</b><p>主机监控　→　图 A<br>交接记录　→　图 A</p></div><div class="join">↓　相同的文件摘要　↓</div><div class="database"><b>Wiki 媒体目录 · 图 A 原件</b>'+chart+'</div></div>'],
+['搜“主机监控”，读相邻段落','另一位同事只要有相应的读取权限，就能从 Wiki 查到原始索引。先确认标题、版本和上下文，选中第 1 至 4 块，再按图片块号取回原件。',
+'<div class="searchbox"><div class="query">'+icon('search')+'主机监控</div><div class="match"><small>示例园区 / 第 1 至 4 块</small><b>主机监控</b><p>十二次采样中，第三次处理器使用率最高……</p></div><div class="match"><small>关联素材</small><b>图 A　·　处理器使用率</b><p>从原始索引读取图片块号和文件摘要</p></div></div>'],
 ['按用途组装选中的内容','工具核对原图，导出第 1 至 4 块的文字、表格和配图。智能体可以用这份素材制作课件或网页。这里以 Word 样章为例，下载后可以修改表格。',
 '<div class="sheet"><div class="file">'+icon('file')+'report.docx</div><b>示例园区 · 主机监控</b><p>演示数据。十二次采样中，第三次处理器使用率最高，达到 74%。</p><table><tr><th>对象</th><th>采样次数</th></tr><tr><td>示例主机 A</td><td>12</td></tr></table>'+chart+'</div>']];
 let step=0,timer=null;
