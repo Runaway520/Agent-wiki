@@ -1,10 +1,22 @@
-# 企业私有知识库
+![企业私有知识库 · 让 AI 按企业规则回答](docs/screenshots/overview.png)
 
-**大语言模型（LLM）提供通用能力，知识库让智能体（Agent）用上企业自己的事实、规则和经验。两者结合，企业才能把通用能力转化为自己的专有能力。**
+<p align="center">
+  <a href="https://github.com/Runaway520/docx-wiki-immich/raw/refs/heads/main/docs/index.html"><strong>下载单页 HTML 交互指南</strong></a>　·　
+  <a href="#agent-快速接入">Agent 快速接入</a>　·　
+  <a href="docs/deploy.md">私有化部署</a>　·　
+  <a href="docs/knowledge.md">知识建设指南</a>
+</p>
 
-[为什么建设](#为什么要建设企业私有知识库) · [业务场景](#同一套方法可以用在哪里) · [Agent 快速接入](#agent-快速接入) · [私有化部署](docs/deploy.md) · [下载单页交互指南](https://github.com/Runaway520/docx-wiki-immich/raw/refs/heads/main/docs/index.html)
+**大模型提供通用能力，知识库让 Agent 依据企业的制度、数据和经验回答问题。**
+
+> 双击下载的 `index.html` 即可离线体验。若显示源码，请在[文件页](docs/index.html)选择 **Download raw file**。
 
 ## 为什么要建设企业私有知识库
+
+![来访练习：核对历史邮件、现行规定和本次行程，分别回答哪里能拍照、能否公开发布](docs/screenshots/decision.png)
+
+<details>
+<summary>查看案例依据与 Agent 试答提示词</summary>
 
 **“我们能在展厅拍照，回去发到公众号吗？上次你们同意过。”**
 
@@ -32,16 +44,34 @@
 
 制度修订时，维护人员发布新依据，标明哪一版失效。模型升级时，团队用同一批业务问题和原件重新检验回答。这样，企业可以持续改进自己的知识，也能独立评估模型。这套检索流程不修改模型权重。
 
-<p align="center"><img src="docs/guide-cover.svg" width="1000" alt="企业私有知识库将业务资料与通用模型连接起来，为不同岗位提供有出处的知识"></p>
+### 用一组虚构资料试答
 
-## 知识库在企业中起什么作用
+打开[来访资料](examples/visit/sources.md)，把这份虚构材料交给 Agent，或者让它在仓库根目录直接阅读文件。无需安装服务器或输入密钥。
+
+```text
+只读 examples/visit/sources.md。客户参加 2026 年 6 月 18 日的参访，
+问“能拍照发公众号吗？上次你们同意过”。
+先写一段给客户的简短回复，再给接待同事一份内部核对表。
+逐项列出依据编号、适用范围和未知事项。不要代替审批人做决定。
+```
+
+[核对答案并试三个变体](examples/visit/checks.md)。这一步检验 Agent 能否依据材料作答，尚未连接企业服务。若你要试图文索引与原图核验，继续下一步。
+
+</details>
+
+## 同一套方法可以用在哪里
+
+![十二个业务场景，示例为数据分析：核对统计口径，解释两份报表的活跃客户数差异](docs/screenshots/scenarios.png)
+
+<details>
+<summary>展开 12 个场景的资料清单与任务示例</summary>
 
 - **让专业判断随人员交接。** 复盘时记录当时的约束、备选方案、取舍理由和失效条件。下次碰到相似问题，接手人先判断条件是否仍然成立。
 - **让多个部门用同一份依据。** 一项规则发生变化时，维护人员标记替代关系，业务团队据此检查客服话术、员工手册和培训内容，减少各自维护一套答案的工作。
 - **让经验经得起追问。** 可以回到制度条款、原始表格或对应截图，分辨公司正式规定、项目特例和个人建议。缺少依据的问题成为下一批待补充的知识。
 - **让知识可以跨工具复用。** 将原件、索引和图片关联保存在企业管理的空间。只要访问权限和接口允许，换一个模型或交付工具，仍能从相同来源取材。
 
-## 同一套方法可以用在哪里
+### 按业务问题选择资料
 
 下表是企业可以选择的试点方向。每行从一个工作问题出发，明确需要维护的知识，以及哪些判断还需回到业务系统或责任人。
 
@@ -62,31 +92,16 @@
 
 **扩展到新领域时，先选一个反复出现、容易答错、能找到责任人的问题。** 再确定需要什么证据、答案对谁可见、在什么条件下必须停止推断。可直接复用[知识建设指南与登记模板](docs/knowledge.md)。
 
+</details>
+
 ## Agent 快速接入
 
-### 选择起点
+![从本地合成样例到企业只读查询，选择 Windows、Linux、macOS 或 AI Agent 安装](docs/screenshots/agent.png)
 
-| 你的起点 | 现在可以做什么 | 怎样知道成功 |
-| --- | --- | --- |
-| 想先看业务效果 | 让能读本地文件的 Agent 做下面的来访练习 | 分清现行规定、过期规定、一次特批和未知状态 |
-| 有电脑，暂时没有服务器 | 克隆仓库并运行本地演示 | 样例生成一份素材包和一份 Word 样章 |
-| 已有 Wiki、Immich 和已发布索引 | 用[只读接入指南](docs/reader.md)配置服务，再调用 Skill | 能读到指定原文，选图时能验证原图摘要 |
-| 负责统一建设和维护 | 按[部署手册](docs/deploy.md)和[入库实操](docs/field-guide.md)发布第一份资料 | 另一位使用人员在没有导入缓存的目录完成独立核对 |
+**[统一维护人员 · 入库与交接](docs/field-guide.md)**　｜　**[知识库使用人员 · 只读查询](docs/reader.md)**　｜　**[Codex Skill](.agents/skills/enterprise-wiki/SKILL.md)**
 
-### 路径一 · 不安装软件，先试一个业务问题
-
-打开[来访资料](examples/visit/sources.md)，把这份虚构材料交给 Agent，或者让它在仓库根目录直接阅读文件。无需安装服务器或输入密钥。
-
-```text
-只读 examples/visit/sources.md。客户参加 2026 年 6 月 18 日的参访，
-问“能拍照发公众号吗？上次你们同意过”。
-先写一段给客户的简短回复，再给接待同事一份内部核对表。
-逐项列出依据编号、适用范围和未知事项。不要代替审批人做决定。
-```
-
-[核对答案并试三个变体](examples/visit/checks.md)。这一步检验 Agent 能否依据材料作答，尚未连接企业服务。若你要试图文索引与原图核验，继续下一步。
-
-### 路径二 · 安装并运行本地样例
+<details>
+<summary>复制安装提示词和本地演示命令</summary>
 
 把下面这段话交给有终端权限的 Agent，或直接使用后面的命令。
 
@@ -107,7 +122,10 @@ python3 install.py
 
 Windows 在仓库根目录将最后一行换为 `py -3 install.py` 或 `python install.py`。在本次输出的 `demo/run-*/` 里查看 `sample.docx`、`materials/bundle.json` 和 `report.docx`。原文两次引用同一张图，去重后保存一份，重复导入显示 `unchanged`。样章包含一张原生表格和一张原图。此演示不需要 GPU、Docker、模型或企业账号。
 
-### 路径三 · 连接已有企业知识库
+</details>
+
+<details>
+<summary>复制企业查询提示词和连接核验命令</summary>
 
 安装客户端后，请维护人员提供获准的 Wiki 项目、有效版本、测试关键词和只读取图入口。按[读者配置](docs/reader.md)把连接参数和令牌注入实际执行命令的进程。不要把密钥发给 Agent。已有文章和图库照片需要先建立关联索引。
 
@@ -121,8 +139,7 @@ $enterprise-wiki 检查连接，检索“新员工入职”，核对制度版本
 
 使用 WorkBuddy 或其他 Agent 时，可按[智能体操作手册](AGENTS.md)运行同一套命令，或读取获准的素材包。各客户端对 Skill 的发现方式可能不同。
 
-<details>
-<summary>展开查看命令行核验步骤（Bash）</summary>
+### 命令行核验（Bash）
 
 以下命令在仓库根目录执行。请先完成只读配置，输入与实际索引匹配的关键词。
 
@@ -147,7 +164,14 @@ python dwi.py doctor "$KEY" --image "$N"
 
 </details>
 
-## 这套开源工具具体做了什么
+## 从原始资料到交付物
+
+![图文组装演示：从原文选出标题、说明、表格和图，重组成 Word 样章](docs/screenshots/workflow.png)
+
+**LLM Wiki** 存原文与索引，**Immich** 存原图，**Agent** 按需取材。当前工具可导入 DOCX，导出素材包和 Word 样章。
+
+<details>
+<summary>查看架构图、联调结果与能力边界</summary>
 
 企业知识可以涵盖制度、业务经验、技术资料和决策记录。**这个仓库首先实现了其中一条可运行的路径，从 DOCX 原件到可追溯的文字、表格和图片。** 仓库名里的 DOCX 表示当前导入器的输入格式，输出由具体任务和 Agent 可用工具决定。
 
@@ -157,8 +181,7 @@ python dwi.py doctor "$KEY" --image "$N"
 | 使用人员检索 | 通过 Wiki API 定位内容，核对版本和上下文。按需通过 Immich MCP 取回原图，用 SHA-256 验证文件与索引一致 |
 | Agent 交付 | 可以直接回答问题，也可导出含块号和图片路径的素材包，或生成 Word 样章。课件、网页、报表等取决于配套工具 |
 
-<details>
-<summary>查看图文入库与使用流程图、联调结果和格式限制</summary>
+### 图文入库流程与实测范围
 
 <p align="center"><img src="docs/knowledge-flow.svg" width="660" alt="企业资料解析后将原图保存到 Immich，文字、表格与图片索引发布到 Wiki，Agent 检索后按需取图并组织回答"></p>
 
@@ -166,26 +189,24 @@ python dwi.py doctor "$KEY" --image "$N"
 
 当前读取常规正文、内置标题、简单表格和嵌入的 PNG/JPEG。单个 DOCX 上限 128 MiB，解压总量 256 MiB，单图 16 MiB，网关可能另有限制。重组内容时无法完整还原复杂版式、修订、浮动位置、合并单元格或页眉页脚。导入缓存使用单进程写入，本地发布需要支持硬链接的文件系统。参见[批量操作与限制](docs/operations.md)。
 
-</details>
 
 维护人员接手已经入库的资料时，可用 `python dwi.py doctor KEY --source "原件.docx"` 比对原始文档与索引，并逐张校验原图。需先在虚拟环境中配置只读连接，用实际索引键替换 `KEY`。详见[交接核验步骤](docs/field-guide.md)。
 
 **能力边界。** 本仓库没有内置 ERP、CRM、审批或实时数据连接器，也不自动判定制度是否有效。接入其他数据源需要适配器和授权。统一身份、细粒度权限、审计、撤权及备份恢复由企业按[架构与验收清单](docs/architecture.md)落实。
 
-## 私有化部署与试点验收
+</details>
+
+<details>
+<summary>查看私有化部署与试点验收要点</summary>
 
 私有知识回答的是“企业依据什么做判断”，私有化部署回答的是“数据在哪里处理、谁可以访问”。即使 Wiki 和图库都在内网，云端模型仍可能收到正文、截图和提示词。上线前应核查编译、检索、推理、日志、缓存和导出文件的去向。详见[数据安全说明](SECURITY.md)。
 
 建议用一组真实问题做前后对照。记录查找和审核用时、可追溯到原件的结论比例、过期条款误用次数，以及缺少依据时是否正确暂停。将首次整理成本与日常维护、模型和存储费用分开。用不同账号验证越权和撤权，不以回答流畅度代替安全验收。
 
-[下载单页 HTML 交互指南](https://github.com/Runaway520/docx-wiki-immich/raw/refs/heads/main/docs/index.html) · [Agent 安装与运行](AGENTS.md) · [部署服务](docs/deploy.md) · [核查与交付](docs/evidence.md)
-
-保存 `index.html` 后双击即可浏览。若浏览器显示源码，请在[文件页](docs/index.html)选择 **Download raw file**。交互示例离线运行，接入企业服务仍需单独配置。
-
-本仓库使用 [MIT 许可证](LICENSE)。第三方软件、服务及用户资料各自遵循原许可。
+</details>
 
 ## 致谢与引用
 
-特别感谢 [nashsu/llm_wiki](https://github.com/nashsu/llm_wiki) 的作者和贡献者开源 LLM Wiki。本项目借鉴了其将原始资料整理为结构化 Wiki 的思路，并通过 LLM Wiki 的 HTTP API 检索知识、读取原始索引。DOCX 图文关联、Immich 原图取用和素材包导出由本仓库的工具完成。
+感谢 [nashsu/llm_wiki](https://github.com/nashsu/llm_wiki) 的作者和贡献者。本项目借鉴其结构化知识整理思路，通过 Wiki API 检索原文，并结合 [Immich](https://github.com/immich-app/immich) 和 [ImmichMCP](https://github.com/barryw/ImmichMCP) 取回原图。
 
-[LLM Wiki 中文说明](https://github.com/nashsu/llm_wiki/blob/main/README_CN.md) · [Immich](https://docs.immich.app/install/docker-compose/) · [ImmichMCP](https://github.com/barryw/ImmichMCP) · [Codex MCP](https://developers.openai.com/codex/mcp/) · [python-docx](https://python-docx.readthedocs.io/)
+[LLM Wiki 中文说明](https://github.com/nashsu/llm_wiki/blob/main/README_CN.md) · [python-docx](https://python-docx.readthedocs.io/) · [数据安全](SECURITY.md) · [MIT 许可证](LICENSE)
