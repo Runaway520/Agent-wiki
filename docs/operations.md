@@ -11,6 +11,7 @@
 | Windows 登录后离线 | 核对当前账号的 AgentWikiMCP、AgentWikiDesktop 登录项、Pythonw 路径与状态目录 windows.json，检查管理员是否禁用了登录项 | 重新登录后访问 /health |
 | Mac 无 GUI、权限或签名问题 | 核对登录用户与 launchctl print gui/UID，检查 LaunchAgents、DMG、签名和系统策略。已装原版时只部署 MCP | 用户登录后验证实际进程 |
 | Linux systemctl --user 不通 | 切回真实属主会话，检查用户总线、dbus-user-session 与 linger。核对包仓库中的 WebKit GTK 和 libappindicator 兼容性 | 不以 root 运行桌面 |
+| 管理员关闭 noVNC 后员工无法查询 | 检查员工 MCP 地址是否误用了管理隧道，再检查 agent-wiki 用户服务与项目目录权限。不要给员工开通 VNC | 断开维护隧道后，员工仍能查到获准样例并取图 |
 | VNC 黑屏、无网页 | 先查 aw-desktop、aw-browser 两个用户服务，X 会话、Openbox、回环端口和隧道。检查发行版的 TigerVNC 程序名与 noVNC 目录 | 桌面显示项目，公网无 VNC 监听 |
 | 端口或安装目录已存在 | 识别占用者与已有服务。如果已健康则复用。有残留时备份，在新位置验证，禁止杀进程或覆盖旧配置 | 健康端点的 mode 为 markdown |
 | 聊天成功，摄取失败 | 核对单独的 Ingest 路由、配额、模型名、文件权限、源监听和自动摄取。用小文件重试 | 活动面板完成，来源页包含可验证正文 |

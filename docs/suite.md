@@ -68,6 +68,14 @@ Invoke-WikiManager issue reader reader01 | Set-Content -Encoding ascii -LiteralP
 python3 deploy.py auto --project "$PROJECT" --origin "$ORIGIN"
 ~~~
 
+### Linux 服务器维护（仅管理员）
+
+Linux 服务器建议搭配 noVNC，管理员可在浏览器中维护 LLM Wiki 桌面。员工照常通过 MCP 查询，无需安装或登录 noVNC。
+
+- **已有服务器**　先识别项目属主、现有图形会话和受控维护入口。已有 noVNC 时复用。若需新增，先确认维护的是运行 LLM Wiki 的同一桌面，避免重复启动实例。已有可用桌面时无需为员工接入另装 noVNC。
+- **无桌面新装**　以下 Debian / Ubuntu 步骤由 TigerVNC 提供桌面，noVNC 提供浏览器访问。默认脚本将 VNC 5909 和网页 6080 限制在服务器回环地址。管理员通过下方 SSH 隧道连接，不将桌面作为员工 MCP 入口，不向公网开放这两个端口。
+- **交付验收**　管理员确认浏览器内能打开正确项目，再关闭浏览器、断开管理隧道。保留服务器桌面会话和 MCP 服务运行。员工从独立客户端用个人 reader 身份查询已发布样例并核对原图。记录结果，员工说明中只交付 MCP 接入信息，不附管理链接或密码。
+
 **全新 Linux，Debian / Ubuntu 系。** 固定版本提供 amd64 和 arm64 deb。先检查 apt 仓库、磁盘、Python、用户 systemd 会话。具备相应授权时按需补包，sudo -n 失败不得在聊天索要密码。只有缺少桌面时才安装第二行的软件。若 git 或 Python 不存在，先补齐再执行第 1 节。
 
 ~~~bash
