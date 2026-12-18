@@ -1,14 +1,30 @@
-# Agent-Wiki · 企业私有知识库
+[![Agent-Wiki 企业私有知识库 · 让 AI 按企业规则回答](docs/screenshots/overview.png)](https://runaway520.github.io/Agent-wiki/)
 
-**LLM Wiki 负责把企业资料写成 Wiki。Agent-Wiki 顺着 Markdown 的图片引用找到对应文件，让员工用自己的智能体查证、取图、组装材料。**
+<p align="center">
+  <a href="https://runaway520.github.io/Agent-wiki/"><strong>在线浏览交互指南 ↗</strong></a>　·
+  <a href="https://github.com/Runaway520/Agent-wiki/raw/refs/heads/main/docs/index.html">下载离线 HTML</a>　·
+  <a href="https://runaway520.github.io/Agent-wiki/#practice">Agent 快速接入</a>　·
+  <a href="docs/suite.md">私有化部署</a>　·
+  <a href="docs/knowledge.md">知识建设指南</a>
+</p>
 
-[在线指南](https://runaway520.github.io/Agent-wiki/)　·　[复制部署提示词](https://runaway520.github.io/Agent-wiki/#deploy)　·　[下载当前集成源码](https://github.com/Runaway520/Agent-wiki/archive/refs/heads/main.zip)　·　[六个 Wiki 安装包](https://github.com/Runaway520/Agent-wiki/releases/tag/wiki-v0.6.13)　·　[三端测试](https://github.com/Runaway520/Agent-wiki/actions/workflows/platform-check.yml)
+**Agent-Wiki · 企业私有知识库**
 
-## 为什么要建
+给 LLM Wiki 增加图文关联与只读 MCP。正文、表格、原图都放在同一个项目，按章节找图，按文件摘要验证。无需部署独立图库。
 
-同事接手一个项目，往往能搜到旧文档，却不清楚哪份是现行版、表里的数值适用于谁、配图是否属于这一节。把这些依据保存在企业自己的 Wiki 里，通用模型就能结合内部资料回答，使用者也能回到具体页面核实。
+**大模型提供通用能力，知识库让 Agent 依据企业的制度、数据和经验回答问题。**
 
-[![企业知识应用场景](docs/screenshots/scenarios.png)](https://runaway520.github.io/Agent-wiki/#scenes)
+> 点击封面打开在线指南，点击下方截图直达对应章节。离线使用时，下载 `index.html` 后双击打开。
+
+## 为什么要建设企业私有知识库
+
+[![怎样用企业知识库写 IDC 机房方案，从提出需求到核对图文出处](docs/screenshots/decision.png)](https://runaway520.github.io/Agent-wiki/#why)
+
+**[复制示例提示词](examples/idc/checks.md)**　｜　**[接入企业知识库](docs/reader.md)**
+
+## 同一套方法可以用在哪里
+
+[![十二个业务场景，示例为数据分析：核对统计口径，解释两份报表的活跃客户数差异](docs/screenshots/scenarios.png)](https://runaway520.github.io/Agent-wiki/#scenes)
 
 ## 先按角色选入口
 
