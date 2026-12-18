@@ -114,7 +114,7 @@ python install.py
 
 摄取会把知识写进 Wiki 页面，不会改变模型参数。选型时用同一组业务问题试答，先核查资料是否完整、智能体是否找对图文，再比较回答质量与调用成本。
 
-[数据与权限](docs/architecture.md) · [运维、限额和旧版迁移](docs/operations.md) · [Agent 任务示例](docs/agents.md) · [Codex Skill](.agents/skills/enterprise-wiki/SKILL.md) · [验收范围](docs/evidence.md)
+[数据与权限](docs/architecture.md) · [运维、限额和旧版迁移](docs/operations.md) · [Agent 任务示例](docs/agents.md) · [Codex Skill](.agents/skills/agent-wiki/SKILL.md) · [验收范围](docs/evidence.md)
 
 </details>
 

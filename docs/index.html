@@ -309,7 +309,7 @@ Agent-Wiki</a>
 <li><span><svg class="icon" aria-hidden="true"><use href="#search"/></svg></span><strong>Agent 查资料</strong><p>查 Wiki 原文，取同版原图</p></li>
 <li><span><svg class="icon" aria-hidden="true"><use href="#check"/></svg></span><strong>复核方案</strong><p>核对产品、服务范围和配图</p></li>
 </ol>
-<pre class="cmd prompt" data-label="发给 Codex 的提示词">$enterprise-wiki 客户计划新建 IDC 机房，希望集中查看设备状态，异常时通知值班员。
+<pre class="cmd prompt" data-label="发给 Codex 的提示词">$agent-wiki 客户计划新建 IDC 机房，希望集中查看设备状态，异常时通知值班员。
 请根据知识库中的产品和服务资料写一页方案，配一张获准使用的相关原图。
 另列资料出处和待确认项。没有合适的原图就标明缺图。</pre>
 <div class="docs"><a href="#practice">查看接入步骤 ↓</a><a href="https://github.com/Runaway520/Agent-wiki/blob/main/examples/idc/checks.md" target="_blank" rel="noopener">用仓库示例试写 ↗</a></div>
@@ -357,7 +357,7 @@ py -3 install.py</pre></div>
 <p>出现 <code>Withdrawal OK</code> 代表撤回后，旧编号已无法获取这份样例的配图。真实摄取还需在原版活动面板验证。</p>
 </div></div>
 <div id="quick-ask"><h3>连接后，给 Agent 一项明确的任务</h3><p>在 Codex 中打开包含项目 Skill 的完整仓库。确认只读权限和可用项目后，将主题替换为自己库中的内容。</p>
-<pre class="cmd prompt" data-label="Codex">$enterprise-wiki 检查 Wiki，检索“新员工入职”。先确认生效日期和适用地区，再整理首周事项并注明出处。只在必要时取用对应图片，缺失的规定单独列出，不代为提交申请。</pre>
+<pre class="cmd prompt" data-label="Codex">$agent-wiki 检查 Wiki，检索“新员工入职”。先确认生效日期和适用地区，再整理首周事项并注明出处。只在必要时取用对应图片，缺失的规定单独列出，不代为提交申请。</pre>
 <p>使用其他 Agent 时，可以按授权执行相同的本地命令或读取素材包。<a href="https://github.com/Runaway520/Agent-wiki/blob/main/docs/reader.md" target="_blank" rel="noopener">查看只读配置与故障排查</a></p></div>
 </div></section>
 <section class="area pale" id="team"><div class="wrap">

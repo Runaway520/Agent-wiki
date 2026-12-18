@@ -13,7 +13,7 @@ bearer_token_env_var = "AGENT_WIKI_TOKEN"
 tool_timeout_sec = 120
 ~~~
 
-其他客户端需要支持 Streamable HTTP 与个人 Bearer 令牌。优先使用内网 HTTPS，127.0.0.1 仅限同机。可选使用 [enterprise-wiki Skill](../.agents/skills/enterprise-wiki/SKILL.md)。参考 [Codex MCP 配置](https://developers.openai.com/codex/mcp/)。
+其他客户端需要支持 Streamable HTTP 与个人 Bearer 令牌。优先使用内网 HTTPS，127.0.0.1 仅限同机。可选使用 [agent-wiki Skill](../.agents/skills/agent-wiki/SKILL.md)。参考 [Codex MCP 配置](https://developers.openai.com/codex/mcp/)。
 
 ## 直接发给智能体
 

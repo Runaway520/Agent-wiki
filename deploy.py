@@ -20,7 +20,19 @@ FILES = ["platform_install.py","installers/manifest.json","installers/LICENSE-LL
          "deploy.py","desktop.py","install.py","try_wiki.py","reader.py","wiki_pages.py","test_pages.py","test_platform.py","requirements.txt","requirements-server.txt","test_native.py","test_suite.py",
          "check_http.py","LICENSE","README.md","docs/suite.md","docs/agent-deploy.txt",
          "console/admin.js","console/index.html","console/style.css","server/https.conf",
-         "client/http.example.toml","docs/builder.md","docs/reader.md","docs/operations.md","docs/index.html","SECURITY.md","AGENTS.md",".agents/skills/enterprise-wiki/SKILL.md"]
+         "client/http.example.toml","docs/builder.md","docs/reader.md","docs/operations.md","docs/index.html","SECURITY.md","AGENTS.md",".agents/skills/agent-wiki/SKILL.md",
+         ".agents/skills/agent-wiki/agents/openai.yaml",
+         ".agents/skills/agent-wiki/references/mcp.md",
+         ".agents/skills/agent-wiki/references/admin.md",
+         ".agents/skills/agent-wiki/references/generation.md",
+         ".agents/skills/agent-wiki/scripts/check_setup.py",
+         ".agents/skills/agent-wiki/references/suite.md",
+         ".agents/skills/agent-wiki/references/operations.md",
+         ".agents/skills/agent-wiki/references/builder.md",
+         ".agents/skills/agent-wiki/references/knowledge.md",
+         ".agents/skills/agent-wiki/references/reader.md",
+         ".agents/skills/agent-wiki/assets/http.example.toml",
+         ".agents/skills/agent-wiki/assets/agent-deploy.txt"]
 
 
 def run(*cmd):
