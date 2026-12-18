@@ -1,45 +1,36 @@
-# 使用人员接入
+# 03 · 员工查 Wiki、核图并导出 Word
 
-> 网页上传、审核、个人令牌、HTTPS MCP 与可选视觉检索请先看 [团队整合版](suite.md)。下文涉及命令行和 SSH 的操作独立于网页审核权限。
+仅需要员工网络能访问的 MCP 地址、一个个人 reader 令牌、获准的资料范围和测试主题。不需要安装 LLM Wiki、开通服务器账户或取得完整项目目录。管理令牌不能用作读者凭据。
 
-向维护人员领取只读项目范围、已核验的 SSH 别名和测试关键词。请勿在提示词中粘贴密码或 API 令牌。
+## Codex 或其他 MCP 客户端
 
-## Codex
+由 Agent 在客户端安全凭据环境中配置 AGENT_WIKI_TOKEN，禁止写进聊天、源码或命令历史。把下面内容合并到当前用户 ~/.codex/config.toml。Windows 的 ~ 指用户主目录。修改示例域名，保留其他配置，不重复定义 agent_wiki。重启或重新加载客户端后核对工具列表。
 
-将[示例配置](../client/config.example.toml)的对应段合并到自己的 MCP 设置。示例假定管理员已为 wiki-reader 设置[受限固定命令](deploy.md)。本机可直接指定 Python 和脚本的绝对路径。重新载入后确认出现以下五个工具。
+~~~toml
+[mcp_servers.agent_wiki]
+url = "https://knowledge.example.org/mcp"
+bearer_token_env_var = "AGENT_WIKI_TOKEN"
+tool_timeout_sec = 120
+~~~
 
-| 工具 | 用途 |
-| --- | --- |
-| search_knowledge | 按字面关键词找标题、段落和表格。query 必填，可指定 key 和 offset |
-| search_images | 用章节及同节前后各两个块内的正文找候选图，不识别图中像素 |
-| get_context | 给定 key、number，查看相邻块。radius 默认 2，最大 10 |
-| get_materials | 按同一个 key 和升序 numbers 返回至多 64 个块，含图片引用 |
-| get_image | 用 key 和图片块号 number 取回校验过的 MCP image 内容 |
+其他客户端需要支持 Streamable HTTP 与个人 Bearer 令牌。优先使用内网 HTTPS，127.0.0.1 仅限同机。可选使用 [enterprise-wiki Skill](../.agents/skills/enterprise-wiki/SKILL.md)。参考 [Codex MCP 配置](https://developers.openai.com/codex/mcp/)。
 
-搜索每页最多 20 项。nextOffset 非空时可继续查询。位置、版本和图文关系请用 get_context 核对。只按图片说明无法确认授权。
+## 直接发给智能体
 
-> $enterprise-wiki 搜索“主机监控”，先核对文档版本和图片上下文，选择同一版正文、表格和一张原图。列出来源和缺项，不上传资料。
+> 用 agent_wiki 检索“主机监控”。先列出获准的 Wiki 页面和版本，核对正文、采样次数表与配图。若图片只有图集归属，先核对原图与用途。生成一页可编辑的 Word，把原图放在对应段落下，另附来源页、行号、图片摘要及待确认项。没有证据的内容不要补写。
 
-## 生成 Word
+1. search_knowledge 搜文字与简单表格，search_images 搜图注、标题与附近文字。一次 20 项，按 nextOffset 翻页。用 key 限定一个已核准的页面版本。
+2. get_context 查看附近内容。注意 source 是 Wiki 文件路径，line 或 pos 是源文件行号，number 才是调用时的块号。gallery=true 只代表来源页图集，不证明它属于业务小节。
+3. get_materials 取同页升序的块号列表。get_image 只取选中的图片，按 sha256 验证。页面或图片换版后重新检索。找不到合适的图时明确标缺，不能拿相似图顶替。
 
-导出端按[安装步骤](field-guide.md)准备虚拟环境。先用本地演示的 project 目录验证。下面的 PROJECT 请换成实际目录。终端命令的双横线后是服务启动命令。
+## 可复现的文件交付
 
-```bash
-source .venv/bin/activate
-PROJECT=/path/to/demo/run-xxxx/project
-python aw_client.py --search 主机监控 --images -- python agent_wiki.py --project "$PROJECT" serve
-read -r KEY
-python aw_client.py --key "$KEY" --number 4 -- python agent_wiki.py --project "$PROJECT" serve
-python aw_client.py --key "$KEY" --out ./work/result-01 --blocks 1 2 3 4 -- python agent_wiki.py --project "$PROJECT" serve
-```
+仅当 Agent 需要在本地生成文件时才安装客户端依赖。使用独立 Python 3.12 虚拟环境并安装 requirements-server.txt，将 AGENT_WIKI_URL 设置为完整 MCP 地址，令牌由进程安全注入。终端输出含内部原文，只保存在受控目录。
 
-read 等待输入上一步得到的完整 aw- 键。上面的块号只对应合成样例。真实远程项目请先检索，再用命中的 KEY 和块号替换。输出路径必须尚不存在。
+~~~bash
+python reader.py search 主机监控
+python reader.py context "$KEY" 4
+python reader.py export "$KEY" ./delivery 1 2 3 4
+~~~
 
-```bash
-python aw_client.py --search 主机监控 -- ssh -T -o BatchMode=yes wiki-reader
-python aw_client.py --search 主机监控 --images -- ssh -T -o BatchMode=yes wiki-reader
-python aw_client.py --key "$KEY" --number "$N" -- ssh -T -o BatchMode=yes wiki-reader
-python aw_client.py --key "$KEY" --out ./work/result-02 --blocks 1 2 3 4 -- ssh -T -o BatchMode=yes wiki-reader
-```
-
-请将 N 设为需要核对的块号，正式导出前替换末行的示例数字。Word 是按所选块编排的样章，不会自动生成产品承诺。图片可能超过某些客户端的单条消息限制，批量取图优先使用 aw_client.py。
+请用本次查询得到的 key 与块号替换示例。Windows PowerShell 使用 $Key，输出目录必须尚不存在。检查 delivery/report.docx 中可编辑文字、表格、图像及 delivery/bundle.json 的来源和摘要。WebP 转 PNG 插入 Word，原文件仍在 images/。导出工具一次处理一个页面，跨页组装和其他格式由智能体执行。交付前核实使用权限、版本、敏感信息及版式。
