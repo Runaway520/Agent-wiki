@@ -1,0 +1,53 @@
+name: Mirror official LLM Wiki 0.6.13 installers
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/wiki-installers.yml', 'installers/manifest.json']
+permissions:
+  contents: write
+concurrency:
+  group: wiki-installers-0613
+  cancel-in-progress: false
+jobs:
+  mirror:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Fetch upstream artifacts and verify pinned SHA-256
+        env:
+          REPO: ${{ github.repository }}
+          REV: ${{ github.sha }}
+        run: |
+          set -eu
+          curl -fLsS --retry 3 "https://raw.githubusercontent.com/$REPO/$REV/installers/manifest.json" -o manifest.json
+          mkdir mirror
+          cd mirror
+          python3 - <<'PY'
+          import json, re, subprocess
+          with open("SHA256SUMS.txt","w") as out:
+              assets=json.load(open("../manifest.json"))
+              assert len(assets)==6
+              for name,sha in assets.values():
+                  assert re.fullmatch(r'LLM[.A-Za-z0-9_-]+\.(msi|deb|dmg|rpm)',name)
+                  assert re.fullmatch(r'[a-f0-9]{64}',sha)
+                  subprocess.run(["curl","-fLsS","--retry","3","https://github.com/nashsu/llm_wiki/releases/download/v0.6.13/"+name,"-o",name],check=True)
+                  print(sha+"  "+name,file=out)
+          PY
+          sha256sum -c SHA256SUMS.txt
+          src=e08cfce65aad8b76b13546a081c1a8d4422b70c3
+          curl -fLsS --retry 3 "https://codeload.github.com/nashsu/llm_wiki/tar.gz/$src" -o llm-wiki-0.6.13-source.tar.gz
+          tar -xOzf llm-wiki-0.6.13-source.tar.gz "llm_wiki-$src/LICENSE" > LLM-Wiki-GPL-3.0.txt
+          test -s LLM-Wiki-GPL-3.0.txt
+          sha256sum llm-wiki-0.6.13-source.tar.gz LLM-Wiki-GPL-3.0.txt >> SHA256SUMS.txt
+      - name: Publish only the checked artifacts and corresponding upstream source
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          REV: ${{ github.sha }}
+        run: |
+          set -eu
+          gh release create wiki-v0.6.13 mirror/* --target "$REV" --latest=false \
+            --title "LLM Wiki 0.6.13 · Windows / macOS / Linux" \
+            --notes 'Unmodified official packages from https://github.com/nashsu/llm_wiki/releases/tag/v0.6.13 . Copyright (C) 2024-2026 Yong Su. GPL-3.0. Corresponding source and license attached. Use deploy.py from the Agent-Wiki main branch for integration.'

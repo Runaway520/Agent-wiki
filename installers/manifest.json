@@ -1,0 +1,26 @@
+{
+  "windows-x64": [
+    "LLM.Wiki_0.6.13_x64_en-US.msi",
+    "0af5bb664e9ef16ba7414664e5a124d693a39ec74b41caf50519443c93c4cd16"
+  ],
+  "macos-arm64": [
+    "LLM.Wiki_0.6.13_aarch64.dmg",
+    "4fc06c63b07191d02d1c6b3814b304763e66140e66caf97535b880a4302b7971"
+  ],
+  "linux-deb-x64": [
+    "LLM.Wiki_0.6.13_amd64.deb",
+    "eeeef272f40deddb9cb5dccd0fb7fb95f2298f11a6717bd429fcab4662b53725"
+  ],
+  "linux-deb-arm64": [
+    "LLM.Wiki_0.6.13_arm64.deb",
+    "be652bc4ee7e4fc0d92a250c45e3f1a2e2cbbda529b10c36137569ad93843f8e"
+  ],
+  "linux-rpm-x64": [
+    "LLM.Wiki-0.6.13-1.x86_64.rpm",
+    "8c5a2ac264c835c25d6368c70d26924db70390eef0a8f42fbde23e2529552c43"
+  ],
+  "linux-rpm-arm64": [
+    "LLM.Wiki-0.6.13-1.aarch64.rpm",
+    "6664ccf464b52f050c5ab0ba1d6d25a255ebc1774efc2b7ab384216556fd6fd9"
+  ]
+}
