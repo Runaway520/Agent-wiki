@@ -199,6 +199,27 @@ pre{font-size:13px;padding:14px}.docs{font-size:14px;gap:13px}.sectionhead{gap:1
 @media(max-width:900px){.howsteps{gap:20px}.howsteps li{grid-template-columns:36px 1fr;gap:3px 9px}.howsteps li>span{height:36px;border-radius:10px}.howsteps li>span .icon{width:21px;height:21px}.howsteps li+li:before{display:none}}
 @media(max-width:740px){.howsteps{grid-template-columns:1fr;margin:22px 0;gap:17px}.howsteps li{align-items:center;column-gap:14px}.howsteps strong{font-size:17px}#why .codebar,#why pre{padding-inline:14px}#why pre{font-size:15px}#why h2{text-wrap:balance}}
 .platforms,.buildsteps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:25px 0}.platforms article,.buildsteps>div{background:white;border:1px solid #d5e5ff;border-radius:15px;padding:21px}.platforms b,.buildsteps b{display:block;color:#102e5b;font-size:20px}.platforms span{display:block;margin:8px 0;color:#115add;font-weight:600}.platforms p,.buildsteps p{margin:8px 0;font-size:15px;line-height:1.65}.buildsteps{grid-template-columns:repeat(2,minmax(0,1fr))}#deploy pre{max-height:none;white-space:pre-wrap;overflow-wrap:anywhere}@media(max-width:720px){.platforms,.buildsteps{grid-template-columns:1fr;gap:10px}}
+
+#models{position:relative;padding:0}
+#models .wrap{border-top:1px solid var(--line);padding-block:58px 64px}
+.model-layout{display:grid;grid-template-columns:34% 1fr;gap:7%;align-items:center}
+#models h2{margin:14px 0 18px;line-height:1.4;font-size:clamp(26px,2.35vw,35px);text-wrap:balance}
+#models h2 span{color:var(--blue);display:block}
+#models .label{justify-content:flex-start}#models .intro{max-width:24em;line-height:1.9;text-wrap:pretty}
+.model-list{margin:0;padding:0;list-style:none}
+.model-list li{display:grid;grid-template-columns:48px 1fr;gap:18px;align-items:start;padding:19px 0}
+.model-list li+li{border-top:1px solid var(--line)}
+.model-icon{width:48px;height:48px;display:grid;place-items:center;border-radius:14px;background:#ebf3ff;color:var(--blue)}
+.model-icon svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+.model-list h3{font-size:19px;line-height:1.45;display:flex;align-items:center;flex-wrap:wrap;gap:3px 12px}
+.model-list h3 span{border-left:1px solid #b7cef3;padding-left:12px;line-height:1.18;color:#1057d5;font-size:16px;font-weight:600}
+.model-list p{font-size:15px;margin-top:5px;text-wrap:pretty}
+.model-test{display:flex;gap:18px;align-items:baseline;margin-top:23px;padding:16px 21px;background:var(--pale);border-radius:10px;color:#304c71;font-size:15px}
+.model-test strong{flex:none;color:var(--deep);font-weight:700}
+@media(min-width:801px) and (max-width:1000px){#nav{gap:11px}#nav a{font-size:14px;white-space:nowrap}.bar .wrap{gap:12px}.model-layout{grid-template-columns:35% 1fr;gap:5%}}
+@media(min-width:801px) and (max-width:870px){#nav{gap:9px}.bar .wrap{gap:8px}.bar .github{padding-inline:7px;gap:5px}.bar .github .icon:last-child{display:none}.bar .brand{gap:7px}}
+@media(max-width:800px){#models .wrap{padding-block:40px}.model-layout{grid-template-columns:1fr;gap:8px}#models .intro{max-width:none}#models h2{margin:10px 0 12px}#models h2 span{display:inline}.model-test{display:block;margin-top:10px}.model-test strong{display:block;margin-bottom:4px}}
+@media(max-width:550px){#models h2 span{display:block}.model-list li{grid-template-columns:36px 1fr;gap:12px}.model-icon{width:36px;height:36px;border-radius:11px}.model-icon svg{width:23px;height:23px}.model-list h3{font-size:17px;gap:6px 9px}.model-list h3 span{font-size:14px;padding-left:9px}.model-test{padding:15px}}
 </style>
 </head>
 <body id="top">
@@ -227,7 +248,7 @@ pre{font-size:13px;padding:14px}.docs{font-size:14px;gap:13px}.sectionhead{gap:1
 <a class="brand" href="#top" aria-label="图文知识库首页">
 <svg viewBox="0 0 40 42" aria-hidden="true"><path fill="#0d56e7" d="m2 24 18 9 18-9v6L20 40 2 30Z"/><path fill="#3c92ff" d="m2 15 18 9 18-9v6L20 31 2 21Z"/><path fill="#125ff3" d="M20 2 39 12 20 22 1 12Z"/><path fill="#73beff" d="M20 2 39 12 20 12 1 12Z"/><path fill="#fff" d="m20 8 8 4-8 4-8-4Z"/></svg>
 Agent-Wiki</a>
-<nav id="nav" aria-label="页面目录"><a href="#why" class="active">建设原因</a><a href="#scenes">作用与场景</a><a href="#deploy">Agent 部署</a><a href="#team">岗位实操</a><a href="#concept">架构原理</a><a href="#flow">流程演示</a></nav>
+<nav id="nav" aria-label="页面目录"><a href="#why" class="active">建设原因</a><a href="#scenes">作用与场景</a><a href="#deploy">Agent 部署</a><a href="#team">岗位实操</a><a href="#concept">架构原理</a><a href="#models">模型选型</a><a href="#flow">流程演示</a></nav>
 <a class="github" href="https://github.com/Runaway520/Agent-wiki" target="_blank" rel="noopener"><svg class="icon"><use href="#github"/></svg>GitHub<svg class="icon"><use href="#arrow"/></svg></a>
 <button class="menu" aria-label="展开或收起目录" aria-controls="nav" aria-expanded="false"><svg class="icon"><use href="#menu"/></svg></button>
 </div></header>
@@ -479,6 +500,21 @@ tool_timeout_sec = 120</pre></div></details>
 <div class="choices" role="group" aria-label="目标格式"><button aria-pressed="true">Word 方案</button><button aria-pressed="false">PPT 汇报</button><button aria-pressed="false">Excel 报表</button><button aria-pressed="false">HTML 网页</button><button aria-pressed="false">PDF 手册</button><button aria-pressed="false">知识问答</button></div>
 <p id="formatTip" aria-live="polite"></p>
 <p class="under">原版负责摄取。员工可按同一 Wiki 页选择块号，导出素材包与 Word。其他格式取决于智能体的工具。</p></div></div></section>
+<section class="area" id="models" aria-labelledby="models-title"><div class="wrap">
+<div class="model-layout">
+<div><div class="label">模型选型与使用建议</div>
+<h2 id="models-title">建库用强模型，<span>日常查询看性价比</span></h2>
+<p class="intro">摄取像整理笔记，调用像开卷答题。LLM Wiki 更新的是知识页面，模型参数保持不变。</p></div>
+<ul class="model-list">
+<li><div class="model-icon" aria-hidden="true"><svg viewBox="0 0 28 28"><path d="M3 6q6-2.5 11 1.5Q19 3.5 25 6v16q-6-2.5-11 1.5Q9 19.5 3 22Z" fill="#fff"/><path d="M14 7.5v16M6.5 10q2-.5 4 .6m-4 3.4q2-.5 4 .6M17.5 10.6q2-1.1 4-.6m-4 4.6q2-1.1 4-.6"/></svg></div>
+<div><h3>知识摄取<span>优先用旗舰模型</span></h3><p>对照多份资料，区分版本和例外条件，把结论和出处一起写进 Wiki。</p></div></li>
+<li><div class="model-icon" aria-hidden="true"><svg viewBox="0 0 28 28"><circle cx="12" cy="12" r="8.4" fill="#fff"/><path d="m18 18 6 6M8.5 10.5H16m-7.5 4h5"/></svg></div>
+<div><h3>日常调用<span>先试高性价比模型</span></h3><p>查参数、找配图、整理常见问答时，优先复用已核实的页面。</p></div></li>
+<li><div class="model-icon" aria-hidden="true"><svg viewBox="0 0 28 28"><path d="M7 4H4v20h16v-3M10 3h14v14H10Z" fill="#fff"/><path d="m13 10 2.6 2.6 5-5M8 20h7"/></svg></div>
+<div><h3>复杂任务<span>按需切换强推理模型</span></h3><p>写技术方案或投标响应时，逐条比对需求和证据，标出冲突与待确认项。</p></div></li>
+</ul></div>
+<p class="model-test"><strong>怎么判断模型够不够用？</strong><span>用同一组问题试答。先检查资料是否完整、智能体有没有找对图文，再比较回答质量和调用成本。</span></p>
+</div></section>
 <section id="flow" class="area pale"><div class="wrap">
 <div class="sectionhead"><div><div class="label">图文流程演示</div><h2>一张图如何被再次使用？</h2><p class="intro">选择任一步骤，看看一张监控图怎样跟着原文一起被找回来。</p></div>
 <button class="play" id="playButton" aria-pressed="false"><svg class="icon"><use href="#play"/></svg>自动演示</button></div>
