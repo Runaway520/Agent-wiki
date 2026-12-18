@@ -124,6 +124,8 @@ python install.py
 
 ## 致谢与引用
 
+感谢 Andrej Karpathy 在 [《LLM Wiki》](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f) 中分享的知识库构建方法。让大模型持续整理资料、关联知识、更新页面，为 Agent-Wiki 的设计提供了启发。
+
 感谢 [nashsu/llm_wiki](https://github.com/nashsu/llm_wiki) 的作者和贡献者。Agent-Wiki 是独立增强服务，直接使用 LLM Wiki 项目目录，保留原文、章节和原图的对应关系。
 
 [LLM Wiki 中文说明](https://github.com/nashsu/llm_wiki/blob/main/README_CN.md) · [python-docx](https://python-docx.readthedocs.io/) · [数据安全](SECURITY.md) · [企业内部使用许可](LICENSE) · [LLM Wiki 原版 GPL-3.0 许可](installers/LICENSE-LLM-Wiki.txt) · [原版对应源码和校验值](https://github.com/Runaway520/Agent-wiki/releases/tag/wiki-v0.6.13)
