@@ -7,3 +7,7 @@
 知识摄取只进 LLM Wiki。按 docs/builder.md 核查活动面板与实际生成的 Markdown。Agent-Wiki 只读页面与图片授权，补链需要明确编辑授权和版本校验。不要启动旧版图库、DOCX 旁路或 SSH 服务。员工读取遵循 .agents/skills/enterprise-wiki/SKILL.md。
 
 改动后运行 python -m unittest、python try_wiki.py，并在隔离环境用官方 SDK 执行 python check_http.py。分别报告模拟样例、桌面实机和员工网络验证。
+
+## 首页与介绍页维护
+
+除非仓库所有者明确要求修改介绍或排版，保留 README.md 和 docs/index.html 的项目介绍、封面、导航、业务案例、章节顺序和视觉样式。技术更新优先写入对应的部署、建设和使用文档。需要修正失效命令或链接时，只改相关操作内容，保留原有介绍。同步 GitHub Pages 时核对线上页面与仓库 HTML 一致。
