@@ -2,7 +2,6 @@
 
 <p align="center">
   <a href="https://runaway520.github.io/Agent-wiki/"><strong>在线浏览交互指南 ↗</strong></a>　·　
-  <a href="https://github.com/Runaway520/Agent-wiki/raw/refs/heads/main/docs/index.html">下载离线 HTML</a>　·　
   <a href="#agent-快速接入">Agent 快速接入</a>　·　
   <a href="docs/suite.md">私有化部署</a>　·　
   <a href="docs/knowledge.md">知识建设指南</a>
