@@ -57,8 +57,6 @@
 
 **[复制 AI 部署提示词 ↗](https://runaway520.github.io/Agent-wiki/#deploy)　｜　[下载源码包](https://github.com/Runaway520/Agent-wiki/archive/refs/heads/main.zip)　｜　[三端部署](docs/suite.md)　｜　[员工配置](client/http.example.toml)**
 
-[![图文管理后台，演示文件分别处于已发布和待审核状态](docs/screenshots/console.png)](https://runaway520.github.io/Agent-wiki/#deploy)
-
 <details>
 <summary>给部署 Agent 的完整提示词</summary>
 
