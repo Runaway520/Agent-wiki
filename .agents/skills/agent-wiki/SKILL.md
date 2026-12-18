@@ -11,7 +11,7 @@ description: 部署和维护 Agent-Wiki 与 LLM Wiki，配置 Codex 远程 MCP�
 
 - 查资料、做方案。优先使用已连接的 agent_wiki。先读 [MCP 调用](references/mcp.md)，按需读 [材料交付](references/generation.md)。不要求员工下载服务端。
 - 首次接入。按 [客户端配置](references/reader.md) 合并 [配置模板](assets/http.example.toml)，保留其他服务。用获准的个人 reader 凭据验证工具发现和实际查询。
-- 部署。读 [三端安装](references/suite.md)、[故障与回滚](references/operations.md) 和 [部署任务](assets/agent-deploy.txt)。先 doctor 和 plan，复用已有实例。只有授权安装时执行 auto。验证桌面摄取、管理发布、员工网络三段。
+- 部署。读 [三端安装](references/suite.md)、[故障与回滚](references/operations.md) 和 [部署任务](assets/agent-deploy.txt)。先 doctor 和 plan，复用已有实例。只有授权安装时执行 auto。安装后执行安装手册第 3 节的 API + MCP 设置和令牌验证。无法操作时主动指引用户在本机完成，绝不索取明文令牌。分别验证原版 MCP、桌面摄取、管理发布和员工 MCP。
 - 建库。按 [知识范围](references/knowledge.md) 和 [资料摄取与配图](references/builder.md) 在原版的资料源导入。先用一份样例验收，按 [批量与权限](references/admin.md) 分批核对、发布或撤回。
 - 运维。先读 [故障与回滚](references/operations.md)。核查服务、模型、目录和授权，备份后只修复已定位的问题，复测并记录结果。
 
