@@ -10,28 +10,7 @@
 
 **Agent-Wiki · 企业私有知识库**
 
-维护人员上传 Word，核对正文、表格与原图后一键发布。员工在 Codex 配置一次 MCP 地址和个人令牌，即可从同一个 LLM Wiki 项目取材。无需单独部署图库。
-
-**[复制 AI 部署提示词 ↗](https://runaway520.github.io/Agent-wiki/#deploy)　｜　[下载源码包](https://github.com/Runaway520/Agent-wiki/archive/refs/heads/main.zip)　｜　[三端部署](docs/suite.md)　｜　[员工配置](client/http.example.toml)**
-
-[![图文管理后台，演示文件分别处于已发布和待审核状态](docs/screenshots/console.png)](https://runaway520.github.io/Agent-wiki/#deploy)
-
-<details>
-<summary>给部署 Agent 的完整提示词</summary>
-
-~~~text
-请全程代我部署 https://github.com/Runaway520/Agent-wiki 。先读 AGENTS.md、docs/suite.md 和 docs/operations.md，记录提交号。复用已有 LLM Wiki，禁止覆盖项目。自动识别 目标机的 Windows、Linux 或 macOS、图形会话、系统权限、网络、现有模型配置与密钥来源。先执行 deploy.py doctor 和 plan，只在新装时按 CPU 与包格式优先从本仓库 Releases 下载并验证原版 0.6.13，执行 deploy.py auto，按手册配置自启、私有访问和个人令牌。
-使用获准的桌面控制工具打开项目，设置模型并验证摄取。先在隔离项目导入合成 Word，检查活动面板、Wiki 正文和 Markdown 图片引用。只发布授权页面，验证员工能查表、取正确图片、生成 Word，撤回后旧编号失效。再按授权处理正式资料。
-遇到故障先读脱敏日志，查询对应版本官方文档，在授权内修复并复测。不得把内部资料、密钥或地址发到网络。无需我执行命令。缺少无法自行取得的授权、凭据或登录会话时，继续完成其他工作，最后一次列出阻塞项。交付入口、配置位置、验收证据、未验证项和回滚方式，绝不回显密钥。
-~~~
-
-</details>
-
-已有项目直接接入。新装请按系统选择 [Windows、Linux 或 macOS 安装包](https://github.com/Runaway520/Agent-wiki/releases/tag/wiki-v0.6.13)。[部署任务](docs/agent-deploy.txt) · [故障处理](docs/operations.md) · [三端测试](https://github.com/Runaway520/Agent-wiki/actions/workflows/platform-check.yml)
-
 **大模型提供通用能力，知识库让 Agent 依据企业的制度、数据和经验回答问题。**
-
-> 点击封面打开在线指南，点击下方截图直达对应章节。离线使用时，下载 `index.html` 后双击打开。
 
 ## 为什么要建设企业私有知识库
 
@@ -75,6 +54,23 @@
 </details>
 
 ## Agent 快速接入
+
+**[复制 AI 部署提示词 ↗](https://runaway520.github.io/Agent-wiki/#deploy)　｜　[下载源码包](https://github.com/Runaway520/Agent-wiki/archive/refs/heads/main.zip)　｜　[三端部署](docs/suite.md)　｜　[员工配置](client/http.example.toml)**
+
+[![图文管理后台，演示文件分别处于已发布和待审核状态](docs/screenshots/console.png)](https://runaway520.github.io/Agent-wiki/#deploy)
+
+<details>
+<summary>给部署 Agent 的完整提示词</summary>
+
+~~~text
+请全程代我部署 https://github.com/Runaway520/Agent-wiki 。先读 AGENTS.md、docs/suite.md 和 docs/operations.md，记录提交号。复用已有 LLM Wiki，禁止覆盖项目。自动识别 目标机的 Windows、Linux 或 macOS、图形会话、系统权限、网络、现有模型配置与密钥来源。先执行 deploy.py doctor 和 plan，只在新装时按 CPU 与包格式优先从本仓库 Releases 下载并验证原版 0.6.13，执行 deploy.py auto，按手册配置自启、私有访问和个人令牌。
+使用获准的桌面控制工具打开项目，设置模型并验证摄取。先在隔离项目导入合成 Word，检查活动面板、Wiki 正文和 Markdown 图片引用。只发布授权页面，验证员工能查表、取正确图片、生成 Word，撤回后旧编号失效。再按授权处理正式资料。
+遇到故障先读脱敏日志，查询对应版本官方文档，在授权内修复并复测。不得把内部资料、密钥或地址发到网络。无需我执行命令。缺少无法自行取得的授权、凭据或登录会话时，继续完成其他工作，最后一次列出阻塞项。交付入口、配置位置、验收证据、未验证项和回滚方式，绝不回显密钥。
+~~~
+
+</details>
+
+已有项目直接接入。新装请按系统选择 [Windows、Linux 或 macOS 安装包](https://github.com/Runaway520/Agent-wiki/releases/tag/wiki-v0.6.13)。[部署任务](docs/agent-deploy.txt) · [故障处理](docs/operations.md) · [三端测试](https://github.com/Runaway520/Agent-wiki/actions/workflows/platform-check.yml)
 
 [![从本地合成样例到企业只读查询，选择 Windows、Linux、macOS 或 AI Agent 安装](docs/screenshots/agent.png)](https://runaway520.github.io/Agent-wiki/#practice)
 
