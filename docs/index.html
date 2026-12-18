@@ -329,9 +329,16 @@ Agent-Wiki</a>
 <div class="label">部署到团队服务器</div><h2>一套 Wiki，两个工作入口</h2>
 <p class="intro">维护人员在 LLM Wiki 导入 Word，核对图文后发布。员工在 Codex 配置一次 HTTPS 地址和个人令牌，按需取回原文、表格和原图。</p>
 <div class="rolesjump"><a class="btn primary" href="https://github.com/Runaway520/Agent-wiki/archive/refs/heads/main.zip">下载源码 ZIP</a><a class="btn light" href="https://github.com/Runaway520/Agent-wiki/blob/main/docs/suite.md">查看部署手册 ↗</a><a class="btn light" href="#team">查看两类人员操作 ↓</a></div>
-<div class="codearea"><pre id="deployPrompt" class="cmd prompt" data-label="复制给部署 Agent">请全程代我部署 https://github.com/Runaway520/Agent-wiki 。先读 AGENTS.md、docs/suite.md 和 docs/operations.md，记录提交号。复用已有 LLM Wiki，禁止覆盖项目。自动识别 目标机的 Windows、Linux 或 macOS、图形会话、系统权限、网络、现有模型配置与密钥来源。先执行 deploy.py doctor 和 plan，只在新装时按 CPU 与包格式优先从本仓库 Releases 下载并验证原版 0.6.13，执行 deploy.py auto，按手册配置自启、私有访问和个人令牌。
-使用获准的桌面控制工具打开项目，设置模型并验证摄取。先在隔离项目导入合成 Word，检查活动面板、Wiki 正文和 Markdown 图片引用。只发布授权页面，验证员工能查表、取正确图片、生成 Word，撤回后旧编号失效。再按授权处理正式资料。
-遇到故障先读脱敏日志，查询对应版本官方文档，在授权内修复并复测。不得把内部资料、密钥或地址发到网络。无需我执行命令。缺少无法自行取得的授权、凭据或登录会话时，继续完成其他工作，最后一次列出阻塞项。交付入口、配置位置、验收证据、未验证项和回滚方式，绝不回显密钥。</pre></div>
+<div class="codearea"><pre id="deployPrompt" class="cmd prompt" data-label="复制给部署 Agent">请用 $agent-wiki 在我授权的目标机上部署 LLM Wiki 和图文 MCP，完成一次从文档入库到员工取图的验收。
+
+1. 加载 Skill。复用可信的项目源码，若没有就从 https://github.com/Runaway520/Agent-wiki 克隆到新目录。记录提交号，阅读 AGENTS.md 和 SECURITY.md。若客户端未识别 $agent-wiki，直接读取仓库内 .agents/skills/agent-wiki/SKILL.md，按任务加载对应手册，无需等我安装 Skill。
+2. 检查并部署。识别系统、CPU、桌面会话、权限和已有项目。按安装手册用 Python 3.12 先运行 deploy.py doctor 和 deploy.py plan。备份后复用现有 Wiki，仅新装时下载并校验匹配的安装包。按目标系统执行 deploy.py auto，配置自启和私有访问。不得覆盖已有项目。
+3. 接通服务。使用获准的模型和凭据，在 LLM Wiki 验证摄取配置。分别配置管理员和员工权限，在员工客户端接入 agent_wiki，确认能发现 MCP 工具。密钥只通过安全渠道配置，不回显。
+4. 验收。在隔离项目从“资料源”导入合成 Word，检查活动结果、正文、表格及 Markdown 配图。确认发布前员工不可见，发布后能检索、取图并导出 Word。比对图片摘要，撤回样例后验证旧编号失效。未经授权不处理正式资料。
+
+遇到问题先查脱敏日志和对应版本的官方文档，在授权内修复并复测。交付访问入口、配置位置、样章路径、各项实测结果和回滚方法。缺少授权或环境条件时，先完成其余步骤，再列出阻塞项。仅通过本地样例时，不得宣称远程验收通过。
+
+最后请主动告诉用户：“有不懂的地方，直接问我就行。比如‘怎么导入第一份资料？’‘怎么让同事查到这张图？’‘怎么用知识库写一份方案？’我会根据你的权限和当前部署情况，一步步带你操作。”</pre></div>
 
 <p>已有项目直接复用。新装请按系统选择 <a href="https://github.com/Runaway520/Agent-wiki/releases/tag/wiki-v0.6.13">Windows、Linux 或 macOS 安装包</a>。桌面操作、模型和网络访问需要相应授权。<a href="https://github.com/Runaway520/Agent-wiki/blob/main/docs/operations.md">故障处理 ↗</a></p>
 </div></section>
