@@ -326,8 +326,8 @@ Agent-Wiki</a>
 <details><summary>私有化部署后，资料会离开内网吗？</summary><p>仅将 Wiki 和 MCP 部署在内网还无法保证数据不出域。应核查编译、模型推理、智能体、导出文件和日志的去向。对有保密要求的资料，只使用获准环境。统一身份、审批、审计与跨项目隔离需要企业另行落实和验证。</p></details>
 </div></div></section>
 <section class="area pale" id="deploy"><div class="wrap">
-<div class="label">部署到团队服务器</div><h2>一套 Wiki，两个工作入口</h2>
-<p class="intro">维护人员在 LLM Wiki 导入 Word，核对图文后发布。员工在 Codex 配置一次 HTTPS 地址和个人令牌，按需取回原文、表格和原图。</p>
+<div class="label">部署与接入</div><h2>团队共享，或在个人电脑上使用</h2>
+<p class="intro"><strong>团队使用</strong>　企业可以把知识库部署在 Linux 服务器上，员工用自己电脑上的 Codex 等智能体，通过 MCP 接口按权限查询文字、表格和原图。<br><strong>个人使用</strong>　个人也可以把知识库装在自己的电脑上，智能体通过本机的 MCP 接口调用自己的资料。</p>
 <div class="rolesjump"><a class="btn primary" href="https://github.com/Runaway520/Agent-wiki/archive/refs/heads/main.zip">下载源码 ZIP</a><a class="btn light" href="https://github.com/Runaway520/Agent-wiki/blob/main/docs/suite.md">查看部署手册 ↗</a><a class="btn light" href="#team">查看两类人员操作 ↓</a></div>
 <div class="codearea"><pre id="deployPrompt" class="cmd prompt" data-label="复制给部署 Agent">请用 $agent-wiki 在我授权的目标机上部署 LLM Wiki 和图文 MCP，完成一次从文档入库到员工取图的验收。
 
