@@ -13,6 +13,7 @@ from urllib.parse import unquote, urlsplit
 from flask import Flask, abort, jsonify, request, Response, send_file
 import agent_wiki as aw
 from library import Library, Vision
+from wiki_pages import WikiLibrary, MIME, link
 
 LIMIT = aw.MAX
 VERSIONS = ("2025-03-26", "2025-06-18", "2025-11-25")
@@ -30,6 +31,13 @@ def rpc(lib, m):
     if type(mid) not in (str,int) or not isinstance(params,dict):
         return error(-32602,"Invalid parameters")
     specs = dict(aw.SPECS)
+    if isinstance(lib,WikiLibrary):
+        for name,desc in {
+            "search_knowledge":"Search approved LLM Wiki Markdown. Return path, line, section and version.",
+            "search_images":"Find native Markdown images by alt, section or filename. Gallery membership alone does not prove which section the figure illustrates.",
+            "get_image":"Return the exact SHA-256 checked file referenced by a published Markdown image. The Wiki media file may differ from the original source document."
+        }.items():
+            specs[name]=(desc,*specs[name][1:])
     if lib.vision:
         specs["search_visual"] = ("Semantic search of AI captions. Candidates only. Verify using get_context and get_image.",
                                   *aw.SPECS["search_images"][1:])
@@ -37,7 +45,7 @@ def rpc(lib, m):
         v = params.get("protocolVersion")
         result = dict(protocolVersion=v if v in VERSIONS else VERSIONS[-1],
                       capabilities={"tools":{"listChanged":False}},
-                      serverInfo=dict(name="agent-wiki", version="2.0.0"))
+                      serverInfo=dict(name="agent-wiki", version="3.0.0"))
     elif method == "ping":
         result = {}
     elif method == "tools/list":
@@ -54,7 +62,7 @@ def rpc(lib, m):
                 result = lib.search(name, a)
             else:
                 aw.require(a["key"] in lib.active())
-                result = aw.invoke(lib.root,name,a)
+                result = lib.invoke(name,a) if isinstance(lib,WikiLibrary) else aw.invoke(lib.root,name,a)
         except Exception:
             result = dict(isError=True,content=[dict(type="text",text="Unavailable, unapproved or invalid request.")])
     else:
@@ -98,7 +106,7 @@ def create(lib, origin, wiki=""):
 
     @app.get("/health")
     def health():
-        return {"ok":True}
+        return {"ok":True,"mode":"markdown" if isinstance(lib,WikiLibrary) else "legacy"}
 
     @app.get("/")
     @app.get("/admin.js")
@@ -126,6 +134,8 @@ def create(lib, origin, wiki=""):
 
     @app.post("/api/upload")
     def upload():
+        if isinstance(lib,WikiLibrary):
+            abort(405)
         name = unquote(request.headers.get("X-Filename",""))
         if not re.fullmatch(r'[^/\\:*?"<>|\x00-\x1f]{1,120}\.docx',name,re.I) or name.startswith((".", "~")):
             abort(400)
@@ -149,15 +159,17 @@ def create(lib, origin, wiki=""):
     def review(key):
         if key not in lib.active(False):
             abort(404)
-        return dict(blocks=list(aw.contexts(aw.load(lib.root,key))))
+        return dict(blocks=list(aw.contexts((lib.load_page(key,False) if isinstance(lib,WikiLibrary) else aw.load(lib.root,key)))))
 
     @app.get("/api/image/<key>/<int:number>")
     def image(key,number):
         if key not in lib.active(False):
             abort(404)
-        b = aw.pick(aw.load(lib.root,key),[number])[0]
+        b = aw.pick((lib.load_page(key,False) if isinstance(lib,WikiLibrary) else aw.load(lib.root,key)),[number])[0]
         if "sha256" not in b:
             abort(404)
+        if isinstance(lib,WikiLibrary):
+            return Response(lib.original(b),mimetype=MIME[Path(b["path"]).suffix.lower()])
         return Response(aw.original(lib.root,b),mimetype="image/png" if b["ext"]==".png" else "image/jpeg")
 
     def loop(label, fn, seconds):
@@ -188,24 +200,41 @@ def main():
     issue.add_argument("role",choices=("admin","reader"))
     issue.add_argument("name")
     sub.add_parser("revoke").add_argument("name")
-    sub.add_parser("adopt").add_argument("key")
+    sub.add_parser("scan")
+    for cmd in ("release","withdraw"):
+        sub.add_parser(cmd).add_argument("key")
+    ref=sub.add_parser("link")
+    ref.add_argument("page")
+    ref.add_argument("media")
+    ref.add_argument("--after",type=int,required=True)
+    ref.add_argument("--alt",required=True)
+    ref.add_argument("--expect",required=True)
     run = sub.add_parser("serve")
     run.add_argument("--port",type=int,default=8765)
     run.add_argument("--watch",action="store_true")
     run.add_argument("--origin",default=os.getenv("AW_ORIGIN"))
     run.add_argument("--wiki",default=os.getenv("AW_WIKI_URL",""))
     a = p.parse_args()
-    lib = Library(a.project,a.state,Vision() if a.cmd=="serve" and os.getenv("AW_ENABLE_VISION")=="1" else None)
+    lib = WikiLibrary(a.project,a.state,Vision() if a.cmd=="serve" and os.getenv("AW_ENABLE_VISION")=="1" else None)
     if a.cmd=="issue":
         print(lib.issue(a.name,a.role))
     elif a.cmd=="revoke":
         with lib.db() as d:
             d.execute("DELETE FROM users WHERE name=?",(a.name,))
-    elif a.cmd=="adopt":
-        print(lib.index(a.key))
+    elif a.cmd=="scan":
+        lib.scan()
+        print(json.dumps(dict(pages=list(lib.active(False).values()),errors=lib.failures),ensure_ascii=False))
+        if lib.failures:
+            raise SystemExit(2)
+    elif a.cmd in ("release","withdraw"):
+        lib.release(a.key,a.cmd=="release")
+    elif a.cmd=="link":
+        link(lib.root,a.page,a.media,a.after,a.alt,a.expect)
+        print(lib.register(a.page))
     else:
         from waitress import serve
         app = create(lib,a.origin or f"http://127.0.0.1:{a.port}",a.wiki)
+        lib.scan()
         app.workers(a.watch)
         serve(app,host="127.0.0.1",port=a.port,threads=6,max_request_body_size=LIMIT+1,
               expose_tracebacks=False,clear_untrusted_proxy_headers=True)

@@ -18,8 +18,8 @@ def main():
         venv.create(root, with_pip=True)
     if not (root / "pyvenv.cfg").is_file() or not python.is_file():
         sys.exit("Existing .venv is incomplete. Use a clean checkout.")
-    for args in (["-m", "pip", "install", "--disable-pip-version-check", "--no-cache-dir", "-r", "requirements.txt"],
-                 ["-m", "pip", "check"], ["-m", "unittest", "-v"], ["demo.py"]):
+    for args in (["-m", "pip", "install", "--disable-pip-version-check", "--no-cache-dir", "-r", "requirements-server.txt"],
+                 ["-m", "pip", "check"], ["-m", "unittest", "-v"], ["try_wiki.py"]):
         subprocess.run([str(python), *args], check=True)
 
 

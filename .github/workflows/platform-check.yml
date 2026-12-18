@@ -1,0 +1,53 @@
+name: Wiki platform checks
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['*.py', 'requirements*.txt', 'installers/manifest.json', '.github/workflows/platform-check.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2022, ubuntu-24.04, macos-15]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 14
+    env:
+      PYTHONUTF8: "1"
+      AW_MIRROR_ONLY: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Detect host and fetch a verified installer from this repository
+        run: |
+          python deploy.py doctor
+          python deploy.py plan
+          python deploy.py fetch packages
+      - name: Inspect Debian package
+        if: runner.os == 'Linux'
+        run: dpkg-deb --info packages/*.deb
+      - name: Verify macOS disk image
+        if: runner.os == 'macOS'
+        run: hdiutil verify packages/*.dmg
+      - name: Inspect Windows Installer metadata
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $path = (Get-Item packages/*.msi).FullName
+          $installer = New-Object -ComObject WindowsInstaller.Installer
+          $db = $installer.OpenDatabase($path, 0)
+          $view = $db.OpenView("SELECT Value FROM Property WHERE Property='ProductName'")
+          $view.Execute()
+          if ($view.Fetch().StringData(1) -ne 'LLM Wiki') { throw 'Unexpected MSI' }
+      - name: Run isolated tests, MCP SDK and Word export
+        run: |
+          python -m pip install -r requirements-server.txt mcp==1.30.0
+          python -m unittest test_platform test_pages test_suite test_native
+          python check_http.py
+          python try_wiki.py

@@ -1,104 +1,152 @@
-# 一套 LLM Wiki 接入图文 MCP
+# 01 · 让 Agent 部署 LLM Wiki 与图片 MCP
 
-[复制给部署 Agent 的完整任务](agent-deploy.txt) · [在线操作页](https://runaway520.github.io/Agent-wiki/#deploy) · [原版发行页](https://github.com/nashsu/llm_wiki/releases/tag/v0.6.13)
+[复制完整任务](agent-deploy.txt) · [原版 v0.6.13](https://github.com/nashsu/llm_wiki/releases/tag/v0.6.13) · [摄取与图片索引](builder.md) · [故障处理](operations.md)
 
-一个项目配一个服务。原版 LLM Wiki 管理项目，Agent-Wiki 负责网页上传、图文核对、发布和只读 HTTP MCP。两者共用文件，不需要另装图库。管理页可以打开原版 Wiki。若原版以 noVNC 展示，可选配网页快捷按钮。未修改原版桌面程序。
+目标是让已获授权的 Agent 操作系统、桌面、网络和测试工具。下列命令供 Agent 执行。管理员不需要照着输命令。只有终端的 Agent 可以部署 MCP，首次设置原版桌面、配置模型和检查活动面板还需要能操作目标桌面的执行环境。已有可用的原生 Wiki 时跳过所有初始化。
 
-## 1　选安装方式
+## 1　发现环境并留后路
 
-目标环境为 x86_64 Linux、Python 3.12、venv、pip、systemd 用户会话和 HTTPS 网关。服务只监听 127.0.0.1:8765。使用独立非 root 项目属主，代码、项目、私有状态目录分开。先备份项目，检查模型是否会把文件发送到外部。仅允许可信维护员写入项目。适合先在隔离项目试点。
-
-**已有 Wiki**　从仓库下载源码，或解压整合包。进入包含 deploy.py 的目录。核对项目下的 raw/sources 和读写权限，直接到第 2 步。无需重新安装原版或改变 Wiki 模型。源码安装默认通过 pip 获取依赖。
-
-**全新安装**　在联网的同架构、同发行版和同 Python 版本构建机上，运行以下命令生成自用包。已拿到整合包可跳过构建。
+优先使用可信的现有检出。全新部署在长期路径中克隆，记录版本，检查系统、用户目录、现有项目、域名与备份。操作账号为项目属主，禁止用 root 运行桌面和 MCP。先保留有权限保护的项目及状态快照，确认可恢复。不要把项目放进代码目录，也不要向公开仓库提交资料。
 
 ~~~bash
 git clone https://github.com/Runaway520/Agent-wiki.git
 cd Agent-wiki
 git rev-parse HEAD
-python3 deploy.py bundle ../Agent-Wiki-linux
+uname -sm
+id -u
+python3 --version
+python3 deploy.py doctor
 ~~~
 
-将生成的 tar.gz 复制到目标机，核对来自可信渠道的包摘要，解压到长期使用且属主可写的独立目录。进入解压目录，执行以下命令。
+目标用 Python 3.12，系统自带版本不合适时使用批准的软件源安装独立解释器。后面的 python3 均指这一路径。doctor 只读输出诊断线索，工具缺失按实际部署分支解决。检查占用 8765 的已有服务，遇到旧版本先读[迁移步骤](operations.md)，不可重复覆盖。选用两个变量，PROJECT 是原版打开的根目录，ORIGIN 是浏览器访问管理入口的完整源地址，不含路径。取值来自已授权环境。
 
 ~~~bash
-sha256sum -c SHA256SUMS
-python3 deploy.py install-wiki
-~~~
-
-安装器只在未发现原版安装时调用 sudo apt install，并校验上游 v0.6.13 amd64 deb。先人工检查其他安装路径和服务，防止装入第二套。该版本用于兼容复现，部署前评估版本风险。安装包中包括 Python wheels 和上游 deb，系统依赖、桌面会话、网络代理和证书需另外准备。无桌面的服务器要先配置获准的图形会话。用项目属主启动原版，设置获准的模型并创建或打开项目。原版初始化和登录不能凭空代办。原版代码及许可证见 [对应源码](https://github.com/nashsu/llm_wiki/tree/v0.6.13)。公开源码仓库仅提供下载校验工具，不内嵌上游二进制。
-
-## 2　安装常驻服务
-
-以拥有项目且已登录 systemd 用户会话的账号执行。以下均为示例。不要使用 sudo 运行 deploy.py install。将域名、路径换成实际值。没有 Wiki 网页入口时去掉 --wiki。检查端口未占用，并让运维按需为该用户启用 linger，保证退出登录后服务仍运行。
-
-~~~bash
-export PROJECT=/srv/wiki/team
+export PROJECT="$HOME/Knowledge/team"
+export ORIGIN="http://127.0.0.1:8765"
 export STATE="$HOME/.local/state/agent-wiki"
-test -w "$PROJECT/raw/sources"
+python3 deploy.py doctor --project "$PROJECT"
+~~~
+
+本机验证使用以上回环地址。员工远程使用时，安装前把 ORIGIN 换成真实的 https://knowledge.example.org 并按第 5 节接入 TLS。检测到多个项目时以获授权的路径为准，不猜。项目根目录至少含 schema.md、wiki/ 和 raw/sources/。对已有项目绝不传 --new-project。
+
+## 2　按操作系统安装
+
+**Agent 必须先识别目标机。** 执行 python3 deploy.py plan 仅看匹配结果，fetch 仅下载校验，auto 负责集成安装。Windows 改为 py -3.12。优先使用整合包根目录的同名文件，其次使用[本仓库的 Releases](https://github.com/Runaway520/Agent-wiki/releases/tag/wiki-v0.6.13)，下载不可达时才尝试上游官方同名文件。需要严格只从本仓库下载时设置 AW_MIRROR_ONLY=1。校验不符立即停止。禁止不匹配时借用其他架构安装包。
+
+| 目标 | CPU | 安装文件 |
+| --- | --- | --- |
+| Windows | x64 | MSI，系统级安装 |
+| macOS | Apple Silicon | arm64 DMG，用户目录安装 |
+| Debian、Ubuntu | x64 或 ARM64 | 对应架构 DEB，由 apt-get 处理 |
+| Fedora、RHEL 系 | x64 或 ARM64 | 对应架构 RPM，由 dnf 处理 |
+
+**Windows 全新环境**　以部署用户的 PowerShell 执行。若缺 Python、Git 或 WebView2，Agent 先通过获批的软件目录或 winget 查询并安装匹配的发行包，检查 py -3.12、Git 和 WebView2。先探测已有安装、便携版和登录启动项。MSI 为所有用户安装，使用获准的安装权限。自动安装使用 msiexec /i、/qn、/norestart。用户态服务用当前用户登录项启动，退出会话后不保证在线。登录项位于 HKCU 的 Software\Microsoft\Windows\CurrentVersion\Run，名称为 AgentWikiDesktop、AgentWikiMCP。状态文件在当前用户目录的 .local\state\agent-wiki。对项目目录和凭据使用仅属主可读的 Windows ACL。
+
+~~~powershell
+$Project = Join-Path $HOME 'Knowledge\team'
+$Origin = 'http://127.0.0.1:8765'
+py -3.12 deploy.py doctor --project $Project
+py -3.12 deploy.py plan
+py -3.12 deploy.py auto --desktop gui --new-project --project $Project --origin $Origin
+Invoke-RestMethod "$Origin/health"
+~~~
+
+已有 Windows 项目只用 py -3.12 deploy.py auto --project $Project --origin $Origin。第 4 节命令可替换为下列 PowerShell 形式，签发前确认目标文件不存在且目录 ACL 仅允许部署账号，不通过聊天分发。
+
+~~~powershell
+$State = Join-Path $HOME '.local\state\agent-wiki'
+function Invoke-WikiManager { & .\.server\Scripts\python.exe suite.py --project $Project --state $State @args }
+Invoke-WikiManager scan
+$Vault = New-Item -ItemType Directory -Path (Join-Path $HOME ([guid]::NewGuid().ToString()))
+Invoke-WikiManager issue admin maintainer01 | Set-Content -Encoding ascii -LiteralPath (Join-Path $Vault.FullName 'admin.token')
+Invoke-WikiManager issue reader reader01 | Set-Content -Encoding ascii -LiteralPath (Join-Path $Vault.FullName 'reader.token')
+~~~
+
+**已有原版和项目，Linux 或 Mac 都走这条最短路径。** 先确认原版能打开并写入该项目。无须二次安装、再次导入资料或另建模型库。已有的管理桌面网页可用 --wiki https://desktop.example.org/vnc.html 添加快捷入口，此参数不会创建桌面。
+
+~~~bash
+python3 deploy.py auto --project "$PROJECT" --origin "$ORIGIN"
+~~~
+
+**全新 Linux，Debian / Ubuntu 系。** 固定版本提供 amd64 和 arm64 deb。先检查 apt 仓库、磁盘、Python、用户 systemd 会话。具备相应授权时按需补包，sudo -n 失败不得在聊天索要密码。只有缺少桌面时才安装第二行的软件。若 git 或 Python 不存在，先补齐再执行第 1 节。
+
+~~~bash
+sudo -n apt-get update
+sudo -n apt-get install -y git python3 python3-venv python3-pip curl ca-certificates dbus-user-session
+sudo -n apt-get install -y tigervnc-standalone-server tigervnc-tools openbox novnc websockify dbus-x11 fonts-noto-cjk
 systemctl --user list-jobs
 loginctl show-user "$USER" -p Linger
-python3 deploy.py install --project "$PROJECT" --origin https://knowledge.example.org --wiki https://desktop.example.org/vnc.html
-systemctl --user status agent-wiki
-curl -fsS http://127.0.0.1:8765/health
 ~~~
 
-需要从原版接收导入时，在首次 install 命令末尾加 **--watch**。它会扫描 raw/sources 下所有历史和新增 DOCX，间隔约十秒，两次状态相同后解析。先确认目录范围。原版必须实际保留 DOCX 文件。若只保存转写结果，请走管理页上传。监听会为原件另写 aw-*.md，原版可能将两者都编译，建议先在测试项目观察模型消耗。新旧版本需单独审核。变更或删除受监听原件会停止通过该记录取材，衍生文件仍会保留。
+没有桌面时执行以下命令。已有本地图形桌面改为 --desktop gui。Linux 图形模式采用 XDG 登录自启。全新 headless 模式使用 systemd 用户服务启动 TigerVNC、Openbox、LLM Wiki 与 noVNC。授权允许无人登录运行时开启 linger，并检查重启后的可用性。仅在全新实例执行一次。
 
-服务使用 .server 虚拟环境，执行 pip check 与合成样例测试，在 ~/.config/systemd/user 下创建用户单元。安装器拒绝覆盖已有单元、环境或状态库。后续用 systemctl --user edit --full agent-wiki 调整 ExecStart，随后 daemon-reload 和 restart。目录不要移动。
+~~~bash
+python3 deploy.py auto --desktop headless --new-project --project "$PROJECT" --origin "$ORIGIN"
+sudo -n loginctl enable-linger "$USER"
+systemctl --user is-active aw-desktop aw-browser agent-wiki
+curl -fsS http://127.0.0.1:6080/vnc.html -o /dev/null
+~~~
 
-## 3　给两类人员分配入口
+在获准的管理终端建立隧道，使用已有且已验证主机密钥的 SSH 别名。打开本地浏览器 http://127.0.0.1:16080/vnc.html ，由可控浏览器 Agent 安全填入远端 ~/.local/state/agent-wiki-desktop/initial-password 中的 VNC 凭据。限制为属主可读，移交到批准的秘密库。无需打开公网 VNC。桌面控制等同于项目属主权限，禁止向员工提供。
 
-将 [Nginx 示例](../server/https.conf) 适配到独立域名，换成真实证书、管理 IP，先检查 nginx -t 再经授权 reload。后台路径仅开放给管理网段。员工仅在企业内网或 VPN 访问 /mcp。不要把原版 API、桌面、项目目录或 8765 直接暴露给员工。多层代理须核实真实客户端 IP 及访问控制，禁止记录 Authorization。原版 noVNC 管理网页若需要“上传 Word”，可在现有受保护的 HTML location 内引入 [可选按钮片段](../server/wiki-button.conf)，替换目标链接，保留现有认证、代理头和 WebSocket 配置。在网关验证替换与 CSP，失败时直接打开独立管理入口。
+~~~bash
+ssh -N -o ExitOnForwardFailure=yes -L 127.0.0.1:16080:127.0.0.1:6080 wiki-admin
+~~~
 
-每人一个名字。以下命令只在安全终端运行，令牌仅显示一次。自动化时将标准输出直接放入批准的密钥库或权限为 600 的新文件，禁止回显到聊天。服务数据库只记录令牌摘要。
+**Fedora / RHEL 系**　先通过 dnf 确认 Python 3.12、pip、git、GTK 与 WebKitGTK 的可用性。使用已有图形会话时执行上一节 auto 命令并改用 --desktop gui。RPM 依赖由 dnf 求解。无桌面自动化脚本按 Debian 的 TigerVNC 命令与路径编写，其他发行版先查询相应发行版官方说明，建立受管图形会话后按已有入口接入。不要在不兼容的包管理器上尝试跨平台安装。
+
+**全新 macOS，Apple Silicon。** 通过受信软件源准备 Git、Python 3.12。已授权使用 Homebrew 且有缺项时可执行 brew install python@3.12 git。以已登录的图形用户运行。安装器校验官方 arm64 DMG、签名和 Gatekeeper 评估，再安装到 ~/Applications。不得绕过系统安全提示。Intel Mac 没有本项目固定版本的自动安装包，先验证可用的原版，再按已有项目接入。
+
+~~~bash
+uname -m
+launchctl print "gui/$(id -u)" >/dev/null
+python3 deploy.py auto --desktop gui --new-project --project "$PROJECT" --origin "$ORIGIN"
+launchctl print "gui/$(id -u)/org.agentwiki.desktop"
+launchctl print "gui/$(id -u)/org.agentwiki.mcp"
+~~~
+
+Mac 使用当前用户的 LaunchAgents，登录后启动。退出图形会话会影响可用性。Mac 本地直接打开原版，浏览器可访问 MCP 的审核入口。若要远程操作原版桌面，使用现有受管的远程桌面方案，不把桌面服务开放到公网。
+
+**各平台共同的执行边界。** auto 复用原版，或在明确选定全新桌面时下载校验官方安装包。--new-project 只在新目录写入兼容的项目骨架。auto 在 .server 中安装依赖并做合成测试，注册 MCP 自启，默认每 10 秒扫描已生成的 Markdown。桌面内的打开项目、模型、资料摄取、TLS 与员工授权由 Agent 继续执行以下步骤。需要拆分排错时，可分别使用 deploy.py install-wiki、init、desktop、install --watch，先查看各子命令 --help。禁止重复运行安装器覆盖现有状态。
+
+## 3　接通原版模型，确认项目
+
+1. Agent 使用获准的桌面会话，在原版欢迎页点“打开项目”，选 PROJECT。兼容骨架还需要在原版中打开登记。如果未建立骨架，也可以用原版“创建新项目”选择模板和父目录，之后只走已有项目分支。核对标题、根目录及 purpose.md 与 schema.md。
+2. 在设置中先复用已批准的模型。缺失时选与企业模型服务匹配的 Provider，从批准的配置或秘密管理器读取 API 地址、模型 ID 和凭据。按服务商要求核对是否包含 /v1。不要猜模型名。若启用了独立路由，分别验证 Chat 和 Ingest。向量、视觉及网络检索均非首次验收的必要条件。
+3. 在聊天中用无敏感信息的短问题验证响应，再去“资料源”导入[合成样例](builder.md)。观察活动面板，检查是否真实产生含正文的来源页。只有聊天成功不能证明摄取模型可用。
+4. 若资料由受控程序放入 raw/sources/，在设置中同时核实目录监听、自动摄取和允许的文件范围。优先使用资料源导入，避免同一文件走两个入口。MCP 的 --watch 只观察 wiki/ 下的 Markdown，不能触发原版推理。
+5. 可选核查原版“设置 → API + MCP”。需要本机 API 时启用鉴权并将令牌留在本机。通过 /api/v1/health 校验进程，随后用授权的项目列表和页面读取得到二次证据。API 关闭不妨碍图片服务读取文件。原版 rescan 只是触发重扫，必须继续验证实际页面。
+
+## 4　项目授权与最小权限
+
+先在隔离环境完成下列步骤。shell 函数仅在当前会话生效。每人一个独立名字，重复签发会失败。优先把输出流直接交给批准的秘密管理器。下例使用私有新目录暂存，令牌绝不写入仓库、终端记录或聊天。
 
 ~~~bash
 aw() { .server/bin/python suite.py --project "$PROJECT" --state "$STATE" "$@"; }
-aw issue admin maintainer01
-aw issue reader reader01
+umask 077
+SECRETS=$(mktemp -d "$HOME/.aw-credentials.XXXXXXXX")
+aw issue admin maintainer01 > "$SECRETS/maintainer01"
+aw issue reader reader01 > "$SECRETS/reader01"
+aw scan
 ~~~
 
-删除个人授权用 `aw revoke reader01`，轮换时再签发。不要共用令牌。管理令牌不能调用 MCP，员工令牌不能登录后台。一个实例的员工共享已发布范围。不同权限范围须分项目、服务账号、状态目录、端口和域名部署，当前安装器每个系统用户只管理一个实例。
+管理员可核对和发布，员工只能调用已发布内容。撤销个人令牌用 aw revoke reader01。一个服务内所有读者共享相同发布范围。不同范围请分别部署到独立的项目、系统用户、端口与访问域名，当前安装器每用户一个实例。员工无需 Wiki API Token、SSH、VNC、目录读权限或管理令牌。
 
-## 4　上传、核对、发布
+## 5　接入员工并验收
 
-1. 维护员打开 https://knowledge.example.org/ ，使用管理令牌，点击“上传 Word”。支持多选，一份最多 16 MiB。上传前先确认资料可进入 Wiki 和上游模型处理范围。
-2. 选“核对图文”，查看块号、章节、表格，点“查看原图”。点击“发布”后员工才能用 HTTP MCP 读取。重复上传同名同内容文件沿用原记录。新文件名或新内容会产生独立版本，替代时主动撤回旧版。旧版已用 agent_wiki.py 入库的资料可通过 `aw adopt aw-完整摘要` 逐个登记后审核。
-3. 管理页原件在项目 .agent-wiki/originals/，结构索引在 .agent-wiki/，Markdown 在 raw/sources/，去重后的原图在 wiki/media/agent-wiki/。项目外的 $STATE/library.sqlite3 保存授权、发布状态、检索缓存和可选图像描述。备份两处，并保护数据库和模型凭据。
-4. **待审核只限制新 HTTP MCP**。上传即写入 Wiki，原版可能自动编译。原生文件权限、原版 API、旧版 SSH/stdio 通道不会继承发布状态，不能同时授予受限读者。撤回不会删除 Wiki 文件、历史缓存或员工已下载的副本。停用旧入口前先盘点依赖。
+1. 本机访问管理入口 ORIGIN，MCP 地址为 ORIGIN/mcp。健康检查应返回 ok 为 true、mode 为 markdown。服务进程始终只监听 127.0.0.1:8765。
+2. 远程环境由 Agent 从已授权的 DNS、证书和网关资源中配置独立 HTTPS 域名。适配 [Nginx 模板](../server/https.conf)，替换域名、证书和管理网段。管理端仅对管理员开放，/mcp 限公司网络或 VPN，保留 Authorization 并禁止敏感头日志。备份网关配置，检查 nginx -t 成功再平滑重载。不得覆盖其他站点。没有远程授权则继续回环验收，不能宣称远程可用。
+3. 依次执行[建设者教程](builder.md)和[员工教程](reader.md)。验证无令牌返回 401，员工访问审核接口返回 403，未发布页不可见，发布后查到正文和表格，下载的图片与 Wiki 文件 SHA-256 相同，撤回后旧编号失效。最后从真实员工网络重新执行。分别列出已验收和阻塞项目。
+4. 交付项目根目录、服务名、版本、管理入口和 MCP 地址，单独安全分发个人凭据。说明如何停用、回滚和更新。删除测试数据前确认范围，不自动删除生产资料。
 
-## 5　员工只配置一次
-
-在 Codex 进程环境用安全方式设置 AGENT_WIKI_TOKEN，值为个人只读令牌。把以下内容合并到 ~/.codex/config.toml，已有同名配置时只保留一个。重启客户端，检查工具列表。无需 SSH、Wiki 管理账号或本地安装服务。参考 [Codex MCP](https://developers.openai.com/codex/mcp/)。
-
-~~~toml
-[mcp_servers.agent_wiki]
-url = "https://knowledge.example.org/mcp"
-bearer_token_env_var = "AGENT_WIKI_TOKEN"
-tool_timeout_sec = 120
+~~~bash
+curl -fsS http://127.0.0.1:8765/health
+.server/bin/python -m unittest test_pages test_platform
+.server/bin/python try_wiki.py
 ~~~
 
-> 请检索主机监控，核对版本和章节，列出原表格并取回对应原图。标明索引键和块号。若资料没有覆盖，明确列出待确认项。
+## 6　构建私用整合包
 
-search_knowledge 查询文字和表格，search_images 查章节及邻近文字，get_context 和 get_materials 取原文块，get_image 返回校验过的原图。只读范围是已发布的增强文档，未接入任意 Wiki 页面。输出 Word 等文件需要客户端具备相应工具，旧版 aw_client.py 面向 stdio。勿将大批原图塞入上下文。原图过大时客户端可能拒收。
+在匹配目标操作系统、CPU 架构和 Python 版本的可信构建机执行 `python3 deploy.py bundle ../Agent-Wiki-kit`。将生成的 tar.gz 放到目标机，先核对来自可信渠道的外部摘要，解压后运行 Linux 的 `sha256sum -c SHA256SUMS` 或 Mac 的 `shasum -a 256 -c SHA256SUMS`。Windows 用 Get-FileHash -Algorithm SHA256 逐项与 SHA256SUMS 比对。从解压目录执行同一套命令。包内有上游安装文件和 Python wheels，系统包、桌面授权、模型及证书另从授权环境取得。请保留上游软件的[源码与许可](https://github.com/nashsu/llm_wiki/tree/v0.6.13)。
 
-## 6　按需启用图片理解
-
-默认不调用模型。仅在图像、查询词和描述可发送到指定服务时，在 $STATE/model.env 中配置下列环境变量，文件权限 600。使用同一获准的兼容端点提供 /chat/completions 视觉输入和 /embeddings。需要认证时在该私有文件另设 AW_MODEL_KEY。重启用户服务并刷新客户端工具列表。
-
-~~~ini
-AW_ENABLE_VISION=1
-AW_MODEL_URL=https://models.example.org/v1
-AW_VISION_MODEL=replace-with-vision-model
-AW_EMBED_MODEL=replace-with-embedding-model
-~~~
-
-后台按图像摘要和模型版本缓存已发布图片的描述及向量。search_visual 对查询词和描述向量计算余弦相似度，结果供人工核图，不能当作产品事实。关闭开关并重启可停止新增请求，旧缓存仍会保留。当前使用 SQLite 与逐项比对，未做万图并发压测。模型异常检查管理页状态、模型名称和服务日志。
-
-## 7　验收、排错与回滚
-
-- 运行 `.server/bin/python -m unittest test_native test_suite`。另建测试环境安装 requirements-server.txt 和 mcp==1.30.0 后运行 `python check_http.py`，它在回环端口使用官方 SDK 和临时项目。不能据此宣称真实 TLS 和模型已验收。
-- 在隔离环境运行 `.server/bin/python demo.py`，上传 demo/run-*/sample.docx。未发布时员工查不到。发布后应查到“采样次数”、两处“监控”图片引用，取回原图与 DOCX 中 word/media 的 PNG 摘要一致。撤回后用原编号取图应失败。无令牌返回 401，员工访问管理 API 返回 403。经真实网关用员工客户端再测一次。
-- 401 检查令牌及代理转发，403 检查角色、来源和管理网段。405 常见于用浏览器 GET 打开 /mcp。413 检查大小。422 检查 Word 内嵌图和磁盘权限。查看 `journalctl --user -u agent-wiki -n 50`，不要将私有日志公开。
-- 停止或回滚时先关闭该域名代理入口，恢复旧网关配置。执行 `systemctl --user disable --now agent-wiki`。保留项目和状态备份。升级时先在隔离副本验证，切换前备份原单元、环境和数据库。停服务不会撤销已写入 Wiki 的文件。
+参考 [原版快速开始](https://github.com/nashsu/llm_wiki/blob/v0.6.13/README_CN.md#快速开始)、[项目目录定义](https://github.com/nashsu/llm_wiki/blob/v0.6.13/src-tauri/src/commands/project.rs)、[TigerVNC 参数](https://manpages.ubuntu.com/manpages/noble/en/man1/tigervncserver.1.html)、[noVNC](https://github.com/novnc/noVNC)、[Apple 登录代理说明](https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/CreatingLaunchdJobs.html)。

@@ -38,6 +38,7 @@ async function review(doc){
   for(const b of data.blocks){
     detail.append(node("small","#"+b.number+"　"+b.section));
     if(b.sha256){
+      detail.append(node("p",(b.gallery?"来源页图集 · ":"")+(b.alt||"无图注")+" · 第 "+b.pos+" 行"));
       const btn=button("查看原图",async()=>{
         const url=URL.createObjectURL(await api("image/"+doc.key+"/"+b.number,{},true));
         urls.push(url);const img=new Image();img.src=url;img.alt=b.section;btn.replaceWith(img);

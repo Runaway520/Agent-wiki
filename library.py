@@ -203,7 +203,7 @@ class Library:
             aw.require(type(live) is bool)
             if live:
                 aw.require(key in self.active(False))
-                for b in aw.load(self.root, key)["blocks"]:
+                for b in (self.load_page(key) if hasattr(self,"load_page") else aw.load(self.root,key))["blocks"]:
                     if "sha256" in b:
                         aw.original(self.root,b)
             with self.db() as d:
@@ -213,7 +213,7 @@ class Library:
         if not self.vision:
             return
         for key in self.active():
-            for b in aw.load(self.root, key)["blocks"]:
+            for b in (self.load_page(key) if hasattr(self,"load_page") else aw.load(self.root,key))["blocks"]:
                 if "sha256" not in b:
                     continue
                 pair = b["sha256"], self.vision.version
@@ -222,7 +222,7 @@ class Library:
                         continue
                 if key not in self.active():
                     break
-                caption, vec = self.vision.describe(aw.original(self.root,b))
+                caption, vec = self.vision.describe(self.original(b) if hasattr(self,"original") else aw.original(self.root,b))
                 with self.db() as d:
                     d.execute("INSERT OR IGNORE INTO captions VALUES(?,?,?,?)",
                               (*pair,caption,json.dumps(vec)))

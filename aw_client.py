@@ -54,9 +54,18 @@ class Client:
                 if "sha256" in b:
                     raw = self.call("get_image", key=key, number=b["number"])
                     require(digest(raw) == b["sha256"])
-                    b["file"] = "images/" + Path(media(b)).name
+                    require(b["ext"] in (".png",".jpg",".gif",".webp"))
+                    b["file"] = "images/" + b["sha256"] + b["ext"]
                     put(stage, b["file"], raw)
-                    report.add_picture(str(stage / b["file"]), width=Cm(15))
+                    if b["ext"]==".webp":
+                        from PIL import Image
+                        import io
+                        png=io.BytesIO()
+                        with Image.open(io.BytesIO(raw)) as im:
+                            im.save(png,"PNG")
+                        report.add_picture(png,width=Cm(15))
+                    else:
+                        report.add_picture(str(stage / b["file"]), width=Cm(15))
                 elif "rows" in b:
                     t = report.add_table(rows=len(b["rows"]), cols=max(map(len, b["rows"])))
                     t.style = "Table Grid"
