@@ -4,7 +4,7 @@
 
 主动检查用户已授权的系统凭据、桌面和基础设施接口。故障时查对应版本官方说明，最小化修复并复测。能自行解决的不交还用户。授权不足时完成无关步骤，准确报告未覆盖项。禁止规避操作系统控制或自动公开项目。
 
-知识摄取只进 LLM Wiki。按 docs/builder.md 核查活动面板与实际生成的 Markdown。Agent-Wiki 只读页面与图片授权，补链需要明确编辑授权和版本校验。不要启动旧版图库、DOCX 旁路或 SSH 服务。知识库各角色统一使用 .agents/skills/agent-wiki/SKILL.md。
+不在 LLM Wiki 中配置或更改大语言模型、服务商、模型接口、API Key 或令牌。不得索取、生成或写入这些凭据。知识摄取只进 LLM Wiki。按 docs/builder.md 核查活动面板与实际生成的 Markdown。Agent-Wiki 只读页面与图片授权，补链需要明确编辑授权和版本校验。不要启动旧版图库、DOCX 旁路或 SSH 服务。知识库各角色统一使用 .agents/skills/agent-wiki/SKILL.md。
 
 改动后运行 python -m unittest、python try_wiki.py，并在隔离环境用官方 SDK 执行 python check_http.py。分别报告模拟样例、桌面实机和员工网络验证。
 

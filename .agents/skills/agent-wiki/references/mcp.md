@@ -1,6 +1,6 @@
 # 只读 MCP 调用
 
-以下仅适用于员工端 agent_wiki。原版 llm-wiki 使用独立的本机 MCP 程序与 LLM_WIKI_API_TOKEN，见[三端安装第 3 节](suite.md)。两套令牌不能混用。
+以下仅适用于员工端 agent_wiki。原版 llm-wiki 使用独立的本机 MCP 程序与已有访问授权，见[三端安装第 3 节](suite.md)。两套令牌不能混用。
 
 客户端使用 Streamable HTTP。服务名 agent_wiki，路径 /mcp，个人 reader Bearer 令牌从安全环境注入。首次连接由 SDK 完成 initialize、notifications/initialized、tools/list。原始 HTTP 客户端发送 JSON，Accept 为 application/json, text/event-stream，后续沿用协商的 MCP-Protocol-Version。优先直接调用已注册工具。
 
