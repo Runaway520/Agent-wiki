@@ -18,9 +18,10 @@ from platform_install import ASSETS, asset, current, windows_install, windows_lo
 UNIT = "agent-wiki.service"
 FILES = ["platform_install.py","installers/manifest.json","installers/LICENSE-LLM-Wiki.txt","win_launch.py","agent_wiki.py","aw_client.py","docx_source.py","demo.py","library.py","suite.py",
          "deploy.py","desktop.py","install.py","try_wiki.py","reader.py","wiki_pages.py","test_pages.py","test_platform.py","requirements.txt","requirements-server.txt","test_native.py","test_suite.py",
-         "check_http.py","LICENSE","README.md","docs/suite.md","docs/agent-deploy.txt",
+         "check_http.py","LICENSE","LICENSE-MIT-HISTORICAL.txt","README.md","docs/suite.md","docs/agent-deploy.txt",
          "console/admin.js","console/index.html","console/style.css","server/https.conf",
          "client/http.example.toml","docs/builder.md","docs/reader.md","docs/operations.md","docs/index.html","SECURITY.md","AGENTS.md",".agents/skills/agent-wiki/SKILL.md",
+         ".agents/skills/agent-wiki/LICENSE",
          ".agents/skills/agent-wiki/agents/openai.yaml",
          ".agents/skills/agent-wiki/references/mcp.md",
          ".agents/skills/agent-wiki/references/admin.md",

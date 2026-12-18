@@ -125,4 +125,10 @@ python install.py
 
 感谢 [nashsu/llm_wiki](https://github.com/nashsu/llm_wiki) 的作者和贡献者。Agent-Wiki 是独立增强服务，直接使用 LLM Wiki 项目目录，保留原文、章节和原图的对应关系。
 
-[LLM Wiki 中文说明](https://github.com/nashsu/llm_wiki/blob/main/README_CN.md) · [python-docx](https://python-docx.readthedocs.io/) · [数据安全](SECURITY.md) · [MIT](LICENSE) · [LLM Wiki 原版 GPL-3.0 许可](installers/LICENSE-LLM-Wiki.txt) · [原版对应源码和校验值](https://github.com/Runaway520/Agent-wiki/releases/tag/wiki-v0.6.13)
+[LLM Wiki 中文说明](https://github.com/nashsu/llm_wiki/blob/main/README_CN.md) · [python-docx](https://python-docx.readthedocs.io/) · [数据安全](SECURITY.md) · [企业内部使用许可](LICENSE) · [LLM Wiki 原版 GPL-3.0 许可](installers/LICENSE-LLM-Wiki.txt) · [原版对应源码和校验值](https://github.com/Runaway520/Agent-wiki/releases/tag/wiki-v0.6.13)
+
+## 使用许可
+
+**允许企业免费部署和内部商用，禁止未经书面授权对外商业化。** 企业可在内网或私有云部署、修改，员工可远程使用，也可以把生成的方案、标书和报告交付客户。不得转售软件、打包销售、提供商业托管或收费部署服务。
+
+Agent-Wiki 自有内容采用[源码可用许可](LICENSE)。[历史 MIT 授权](LICENSE-MIT-HISTORICAL.txt)继续有效。LLM Wiki 及其他第三方组件遵循各自许可。
