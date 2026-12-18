@@ -58,6 +58,12 @@
 
 [知识建设模板](docs/knowledge.md) · [图片补链](docs/builder.md) · [授权边界](SECURITY.md) · [原理与接口](docs/architecture.md)
 
+## 模型选型与使用建议
+
+[![知识摄取优先用旗舰模型，日常调用先试高性价比模型，复杂任务按需切换强推理模型](docs/screenshots/models.png)](https://runaway520.github.io/Agent-wiki/#models)
+
+摄取会把知识写进 Wiki 页面，不会改变模型参数。选型时用同一组业务问题试答，先核查资料是否完整、智能体是否找对图文，再比较回答质量与调用成本。
+
 ## 先在本机试一次
 
 用 Python 3.12 在源码目录运行 `python install.py`。安装器创建隔离环境，用合成 Markdown 和图片演示发布、检索、导出、撤回。打开输出目录的 `materials/report.docx` 核对表格与原图。这一步不会安装 Wiki 桌面，也不代表真实模型已完成摄取。
