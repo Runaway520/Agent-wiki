@@ -53,6 +53,10 @@
 
 ## Agent 快速接入
 
+**团队使用**　企业可以把知识库部署在 Linux 服务器上，员工用自己电脑上的 Codex 等智能体，通过 MCP 接口按权限查询文字、表格和原图。
+
+**个人使用**　个人也可以把知识库装在自己的电脑上，智能体通过本机的 MCP 接口调用自己的资料。
+
 **[复制 AI 部署提示词 ↗](https://runaway520.github.io/Agent-wiki/#deploy)　｜　[下载源码包](https://github.com/Runaway520/Agent-wiki/archive/refs/heads/main.zip)　｜　[三端部署](docs/suite.md)　｜　[员工配置](client/http.example.toml)**
 
 <details>
