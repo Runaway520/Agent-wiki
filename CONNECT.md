@@ -27,7 +27,12 @@ if ($LASTEXITCODE -ne 0) { throw 'windows_python_310_required' }
 $bootstrap = Join-Path ([IO.Path]::GetTempPath()) ('wiki-' + [guid]::NewGuid().ToString('N') + '.py')
 try {
     $source = 'https://raw.githubusercontent.com/Runaway520/Agent-wiki/07eeff1a9d5165621f10177cbd5de9806b3265d4/invite_reader.py'
-    Invoke-WebRequest -UseBasicParsing -Uri $source -OutFile $bootstrap -TimeoutSec 45 -ErrorAction Stop
+    try {
+        Invoke-WebRequest -UseBasicParsing -Uri $source -OutFile $bootstrap -TimeoutSec 45 -ErrorAction Stop
+    } catch {
+        curl.exe --fail --silent --show-error --retry 2 --max-time 45 --output $bootstrap $source
+        if ($LASTEXITCODE -ne 0) { throw 'bootstrap_download_failed' }
+    }
     if ((Get-FileHash -LiteralPath $bootstrap -Algorithm SHA256).Hash -ne 'e053aebe278d3b53c82b226f3e325be52d5ca48acffcc0d9ea556e89871b218e') { throw 'bootstrap_integrity_error' }
     $fragment | & $python @prefix -B $bootstrap
     if ($LASTEXITCODE -ne 0) { throw 'reader_not_ready' }
