@@ -1,0 +1,21 @@
+# 仅供初始化使用。主机由用户提供，端口按部署调整。
+knowledge_base:
+  initialized: false
+  connection_mode: auto
+  server_ip: ""
+  project_name: ""
+  project_id: ""
+  llm_wiki:
+    port: 19828
+    token_env: LLM_WIKI_API_TOKEN
+  agent_wiki:
+    host: ""
+    port: 443
+    path: /mcp
+    token_env: AGENT_WIKI_TOKEN
+  ssh:
+    enabled: false
+    port: 22
+    username: ""
+    remote_host: localhost
+    password_env: AGENT_WIKI_SSH_PASSWORD

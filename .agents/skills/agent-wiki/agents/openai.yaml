@@ -1,4 +1,4 @@
 interface:
   display_name: "Agent-Wiki 企业知识库"
-  short_description: "部署和维护企业知识库，摄取资料、核对原图并生成有依据的图文材料"
+  short_description: "初始化并复用知识库连接，检索原文、核对图片，生成有依据的材料"
   default_prompt: "用 $agent-wiki 检索主机监控，核对表格和原图，整理一页带来源的方案。"
